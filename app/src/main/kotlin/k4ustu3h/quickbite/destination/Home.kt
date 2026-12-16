@@ -10,7 +10,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import k4ustu3h.quickbite.R
 
 @Composable
 fun Home() {
@@ -22,7 +24,7 @@ fun Home() {
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = "QuickBite")
+            Text(text = stringResource(R.string.app_name))
             Text(text = "Jabalpur")
         }
     }
