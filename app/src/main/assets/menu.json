@@ -1,0 +1,673 @@
+{
+  "city": "Jabalpur",
+  "restaurants": [
+    {
+      "id": "rst_101",
+      "name": "Biryani Junction",
+      "cuisines": [
+        "Biryani",
+        "Mughlai",
+        "North Indian"
+      ],
+      "rating": 4.4,
+      "ratingCount": "5K+",
+      "deliveryTimeMins": "30-35",
+      "costForTwo": 400,
+      "area": "Civil Lines",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg",
+      "isPureVeg": false,
+      "dishes": [
+        {
+          "id": "dsh_1001",
+          "name": "Veg Dum Biryani",
+          "description": "Basmati rice slow-cooked with seasonal vegetables, mint and saffron. Served with raita.",
+          "pricePaise": 24900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.3,
+          "category": "Biryani",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/tytyxu1515363282.jpg"
+        },
+        {
+          "id": "dsh_1002",
+          "name": "Chicken 65",
+          "description": "Crispy, spicy fried chicken tossed with curry leaves and green chillies.",
+          "pricePaise": 19900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 4.1,
+          "category": "Starters",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg"
+        },
+        {
+          "id": "dsh_1003",
+          "name": "Hyderabadi Chicken Dum Biryani",
+          "description": "Aromatic long-grain basmati layered with marinated chicken, caramelized onions and whole spices.",
+          "pricePaise": 29900,
+          "isVeg": false,
+          "isBestseller": true,
+          "rating": 4.6,
+          "category": "Biryani",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg"
+        },
+        {
+          "id": "dsh_1004",
+          "name": "Mutton Seekh Kebab",
+          "description": "Char-grilled spiced minced mutton skewers served with mint chutney and onion rings.",
+          "pricePaise": 32900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 4.4,
+          "category": "Starters",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/qpxvuq1511798906.jpg"
+        },
+        {
+          "id": "dsh_1005",
+          "name": "Mirchi Ka Salan",
+          "description": "Tangy peanut, sesame and tamarind gravy simmered with green chillies.",
+          "pricePaise": 12000,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.0,
+          "category": "Sides",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg"
+        },
+        {
+          "id": "dsh_1006",
+          "name": "Double Ka Meetha",
+          "description": "Hyderabadi bread pudding soaked in saffron cardamom syrup and topped with khoya.",
+          "pricePaise": 11000,
+          "isVeg": true,
+          "isBestseller": false,
+          "category": "Desserts",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/uyqrrv1511553350.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rst_102",
+      "name": "Udupi Tiffin House",
+      "cuisines": [
+        "South Indian"
+      ],
+      "rating": 4.6,
+      "ratingCount": "10K+",
+      "deliveryTimeMins": "20-25",
+      "costForTwo": 250,
+      "area": "Napier Town",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg",
+      "isPureVeg": true,
+      "dishes": [
+        {
+          "id": "dsh_2001",
+          "name": "Masala Dosa",
+          "description": "Crisp rice-lentil crepe with spiced potato filling, sambar and coconut chutney.",
+          "pricePaise": 9000,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.7,
+          "category": "Dosa",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg"
+        },
+        {
+          "id": "dsh_2002",
+          "name": "Ghee Podi Idli",
+          "description": "Soft steamed idlis tossed in aromatic roasted lentil gun-powder and pure ghee.",
+          "pricePaise": 11000,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.6,
+          "category": "Idli & Vada",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg"
+        },
+        {
+          "id": "dsh_2003",
+          "name": "Medu Vada (2 Pcs)",
+          "description": "Golden crispy lentil doughnuts served hot with tiffin sambar and tomato chutney.",
+          "pricePaise": 7500,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.5,
+          "category": "Idli & Vada",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/lpd4wy1614347943.jpg"
+        },
+        {
+          "id": "dsh_2004",
+          "name": "Mysore Rava Dosa",
+          "description": "Lacy semolina crepe smeared with spicy red garlic chutney and roasted crisp.",
+          "pricePaise": 13500,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.4,
+          "category": "Dosa",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg"
+        },
+        {
+          "id": "dsh_2005",
+          "name": "Onion Uttapam",
+          "description": "Thick fermented rice pancake topped with finely chopped onions, coriander and green chillies.",
+          "pricePaise": 12000,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.3,
+          "category": "Uttapam",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/tytyxu1515363282.jpg"
+        },
+        {
+          "id": "dsh_2006",
+          "name": "Filter Coffee",
+          "description": "Traditional South Indian decoction coffee frothed with hot milk in a brass davara.",
+          "pricePaise": 6000,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.8,
+          "category": "Beverages",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/uyqrrv1511553350.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rst_103",
+      "name": "Narmada Dhaba & Tandoor",
+      "cuisines": [
+        "North Indian",
+        "Tandoor",
+        "Punjabi"
+      ],
+      "rating": 4.3,
+      "ratingCount": "3.2K+",
+      "deliveryTimeMins": "25-30",
+      "costForTwo": 500,
+      "area": "Vijay Nagar",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg",
+      "isPureVeg": false,
+      "dishes": [
+        {
+          "id": "dsh_3001",
+          "name": "Paneer Butter Masala",
+          "description": "Soft cottage cheese cubes simmered in a velvety tomato, cashew and butter gravy.",
+          "pricePaise": 25900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.5,
+          "category": "Main Course",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/tytyxu1515363282.jpg"
+        },
+        {
+          "id": "dsh_3002",
+          "name": "Kadai Paneer",
+          "description": "Paneer tossed with bell peppers, onions and freshly pounded coriander-red chilli masala.",
+          "pricePaise": 26900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.3,
+          "category": "Main Course",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg"
+        },
+        {
+          "id": "dsh_3003",
+          "name": "Butter Chicken",
+          "description": "Tandoor-roasted chicken tikka finished in a rich smoked tomato and cream makhani gravy.",
+          "pricePaise": 33900,
+          "isVeg": false,
+          "isBestseller": true,
+          "rating": 4.6,
+          "category": "Main Course",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg"
+        },
+        {
+          "id": "dsh_3004",
+          "name": "Tandoori Chicken (Half)",
+          "description": "Juicy bone-in chicken marinated overnight in hung curd and Kashmiri spices, clay-oven roasted.",
+          "pricePaise": 31900,
+          "isVeg": false,
+          "isBestseller": true,
+          "rating": 4.4,
+          "category": "Tandoor",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg"
+        },
+        {
+          "id": "dsh_3005",
+          "name": "Dal Tadka",
+          "description": "Yellow toor dal tempered with desi ghee, cumin, garlic and dried red chillies.",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.2,
+          "category": "Dal",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg"
+        },
+        {
+          "id": "dsh_3006",
+          "name": "Butter Garlic Naan",
+          "description": "Leavened clay-oven flatbread brushed with melted butter and roasted garlic.",
+          "pricePaise": 6500,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.4,
+          "category": "Breads",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/lpd4wy1614347943.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rst_104",
+      "name": "Sadar Wok Express",
+      "cuisines": [
+        "Chinese",
+        "Asian",
+        "Tibetan"
+      ],
+      "rating": 3.8,
+      "ratingCount": "1.4K+",
+      "deliveryTimeMins": "35-40",
+      "costForTwo": 350,
+      "area": "Sadar Bazaar",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg",
+      "isPureVeg": false,
+      "dishes": [
+        {
+          "id": "dsh_4001",
+          "name": "Chilli Paneer Dry",
+          "description": "Crispy batter-fried paneer cubes wok-tossed with soy, garlic, green chillies and capsicum.",
+          "pricePaise": 21900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.1,
+          "category": "Starters",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg"
+        },
+        {
+          "id": "dsh_4002",
+          "name": "Veg Hakka Noodles",
+          "description": "Street-style wok-tossed noodles with julienned cabbage, carrots, spring onions and soy.",
+          "pricePaise": 16900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 3.9,
+          "category": "Noodles",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg"
+        },
+        {
+          "id": "dsh_4003",
+          "name": "Chicken Manchurian Gravy",
+          "description": "Tender chicken dumplings simmered in a spicy ginger-garlic soy gravy.",
+          "pricePaise": 23900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 3.8,
+          "category": "Main Course",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/qpxvuq1511798906.jpg"
+        },
+        {
+          "id": "dsh_4004",
+          "name": "Schezwan Egg Fried Rice",
+          "description": "Smoky wok-fried rice tossed with scrambled egg and fiery house-made Schezwan sauce.",
+          "pricePaise": 18900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 3.9,
+          "category": "Rice",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/qrqywr1503066605.jpg"
+        },
+        {
+          "id": "dsh_4005",
+          "name": "Honey Chilli Potato",
+          "description": "Crunchy potato fingers glazed in sweet chilli-honey sauce and toasted sesame seeds.",
+          "pricePaise": 15900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.0,
+          "category": "Starters",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg"
+        },
+        {
+          "id": "dsh_4006",
+          "name": "Hot & Sour Veg Soup",
+          "description": "Peppery broth loaded with shredded vegetables, mushrooms and crunchy fried noodles.",
+          "pricePaise": 11500,
+          "isVeg": true,
+          "isBestseller": false,
+          "category": "Soups",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rst_105",
+      "name": "Marble Rocks Pizza Co.",
+      "cuisines": [
+        "Pizzas",
+        "Italian",
+        "Pastas"
+      ],
+      "rating": 4.2,
+      "ratingCount": "2.8K+",
+      "deliveryTimeMins": "25-30",
+      "costForTwo": 550,
+      "area": "Wright Town",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
+      "isPureVeg": false,
+      "dishes": [
+        {
+          "id": "dsh_5001",
+          "name": "Classic Margherita Pizza",
+          "description": "Hand-stretched sourdough crust topped with San Marzano tomato sauce, mozzarella and fresh basil.",
+          "pricePaise": 24900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.4,
+          "category": "Pizzas",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/lpd4wy1614347943.jpg"
+        },
+        {
+          "id": "dsh_5002",
+          "name": "Peppy Paneer Pizza",
+          "description": "Spiced tandoori paneer cubes, crisp capsicum, red paprika and melted mozzarella.",
+          "pricePaise": 34900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.5,
+          "category": "Pizzas",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/tytyxu1515363282.jpg"
+        },
+        {
+          "id": "dsh_5003",
+          "name": "Spicy Arrabiata Penne",
+          "description": "Al dente penne tossed in a garlicky roasted tomato sauce with chilli flakes and olives.",
+          "pricePaise": 26900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.2,
+          "category": "Pastas",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg"
+        },
+        {
+          "id": "dsh_5004",
+          "name": "Smoked BBQ Chicken Pizza",
+          "description": "Char-grilled chicken chunks, sweet corn, red onions and smoky barbecue glaze.",
+          "pricePaise": 39900,
+          "isVeg": false,
+          "isBestseller": true,
+          "rating": 4.3,
+          "category": "Pizzas",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/qrqywr1503066605.jpg"
+        },
+        {
+          "id": "dsh_5005",
+          "name": "Chicken Alfredo Pasta",
+          "description": "Creamy parmesan and garlic sauce folded over fettuccine with herb-seared chicken.",
+          "pricePaise": 32900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 4.1,
+          "category": "Pastas",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/qpxvuq1511798906.jpg"
+        },
+        {
+          "id": "dsh_5006",
+          "name": "Cheesy Garlic Breadsticks",
+          "description": "Freshly baked herb butter breadsticks stuffed with gooey mozzarella and served with jalapeno dip.",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.3,
+          "category": "Sides",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rst_106",
+      "name": "Sattvik Thali Ghar",
+      "cuisines": [
+        "Thalis",
+        "North Indian",
+        "Home Food"
+      ],
+      "rating": 4.5,
+      "ratingCount": "4.1K+",
+      "deliveryTimeMins": "25-30",
+      "costForTwo": 300,
+      "area": "Gorakhpur",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg",
+      "isPureVeg": true,
+      "dishes": [
+        {
+          "id": "dsh_6001",
+          "name": "Matar Paneer",
+          "description": "Homestyle cottage cheese and sweet green peas cooked in spiced onion-tomato gravy.",
+          "pricePaise": 21900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.6,
+          "category": "Sabzi",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/tytyxu1515363282.jpg"
+        },
+        {
+          "id": "dsh_6002",
+          "name": "Rajma Chawal Bowl",
+          "description": "Slow-simmered Jammu red kidney bean curry served over steamed jeera rice with pickled onions.",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.5,
+          "category": "Combos",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg"
+        },
+        {
+          "id": "dsh_6003",
+          "name": "Deluxe Sattvik Thali",
+          "description": "Matar Paneer, Dal Fry, seasonal dry sabzi, 4 butter phulkas, jeera rice, raita and a sweet.",
+          "pricePaise": 28900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.7,
+          "category": "Thalis",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg"
+        },
+        {
+          "id": "dsh_6004",
+          "name": "Dal Fry",
+          "description": "Comforting yellow lentils slow-cooked with ginger, tomatoes and aromatic cumin tempering.",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.4,
+          "category": "Dal",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg"
+        },
+        {
+          "id": "dsh_6005",
+          "name": "Aloo Paratha Combo (2 Pcs)",
+          "description": "Whole wheat flatbreads stuffed with spiced mashed potato, served with curd and mango pickle.",
+          "pricePaise": 13900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.3,
+          "category": "Combos",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg"
+        },
+        {
+          "id": "dsh_6006",
+          "name": "Roasted Boondi Raita",
+          "description": "Chilled whisked yoghurt mixed with crispy gram-flour pearls and roasted cumin.",
+          "pricePaise": 7900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.2,
+          "category": "Sides",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/uyqrrv1511553350.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rst_107",
+      "name": "Grill & Wings Hub",
+      "cuisines": [
+        "Burgers",
+        "American",
+        "Fast Food"
+      ],
+      "rating": 3.7,
+      "ratingCount": "950+",
+      "deliveryTimeMins": "30-35",
+      "costForTwo": 450,
+      "area": "Madan Mahal",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/qrqywr1503066605.jpg",
+      "isPureVeg": false,
+      "dishes": [
+        {
+          "id": "dsh_7001",
+          "name": "Double Crispy Chicken Burger",
+          "description": "Two crunchy spiced chicken fillets layered with cheddar, jalapenos and chipotle mayo.",
+          "pricePaise": 24900,
+          "isVeg": false,
+          "isBestseller": true,
+          "rating": 4.0,
+          "category": "Burgers",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/qrqywr1503066605.jpg"
+        },
+        {
+          "id": "dsh_7002",
+          "name": "Smoky BBQ Chicken Wings (6 Pcs)",
+          "description": "Tender chicken wings glazed in hickory barbecue sauce and served with ranch dip.",
+          "pricePaise": 26900,
+          "isVeg": false,
+          "isBestseller": true,
+          "rating": 3.9,
+          "category": "Wings",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg"
+        },
+        {
+          "id": "dsh_7003",
+          "name": "Peri Peri Grilled Chicken Wrap",
+          "description": "Flame-grilled peri peri chicken, lettuce and garlic aioli rolled in a toasted tortilla.",
+          "pricePaise": 18900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 3.8,
+          "category": "Wraps",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/xxrxux1503070723.jpg"
+        },
+        {
+          "id": "dsh_7004",
+          "name": "Cajun Chicken Popcorn",
+          "description": "Bite-sized crispy chicken nuggets dusted in bold Cajun seasoning.",
+          "pricePaise": 16900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 3.7,
+          "category": "Sides",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/qpxvuq1511798906.jpg"
+        },
+        {
+          "id": "dsh_7005",
+          "name": "Loaded Chicken Cheese Fries",
+          "description": "Golden crinkle fries topped with minced spiced chicken, liquid cheddar and scallions.",
+          "pricePaise": 20900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 3.9,
+          "category": "Sides",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg"
+        },
+        {
+          "id": "dsh_7006",
+          "name": "Flame Grilled Chicken Steak",
+          "description": "Herb-marinated chicken breast served with peppercorn jus and sauteed veggies.",
+          "pricePaise": 38900,
+          "isVeg": false,
+          "isBestseller": false,
+          "rating": 4.1,
+          "category": "Mains",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg"
+        }
+      ]
+    },
+    {
+      "id": "rst_108",
+      "name": "Mahakoshal Sweet & Cafe",
+      "cuisines": [
+        "Desserts",
+        "Bakery",
+        "Cafe"
+      ],
+      "rating": 3.9,
+      "ratingCount": "1.8K+",
+      "deliveryTimeMins": "20-25",
+      "costForTwo": 280,
+      "area": "Adhartal",
+      "imageUrl": "https://www.themealdb.com/images/media/meals/uyqrrv1511553350.jpg",
+      "isPureVeg": true,
+      "dishes": [
+        {
+          "id": "dsh_8001",
+          "name": "Belgian Chocolate Brownie",
+          "description": "Dense fudgy dark chocolate walnut brownie served warm with rich chocolate fudge drizzle.",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.5,
+          "category": "Desserts",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/uyqrrv1511553350.jpg"
+        },
+        {
+          "id": "dsh_8002",
+          "name": "Warm Gulab Jamun (2 Pcs)",
+          "description": "Soft khoya dumplings deep-fried golden and soaked in rose-cardamom sugar syrup.",
+          "pricePaise": 8500,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.4,
+          "category": "Indian Sweets",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/lpd4wy1614347943.jpg"
+        },
+        {
+          "id": "dsh_8003",
+          "name": "Cheese Corn Grilled Sandwich",
+          "description": "Toasted sourdough bread filled with sweet corn, melted mozzarella, oregano and chilli flakes.",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.0,
+          "category": "Cafe Snacks",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/vtqxtu1511784197.jpg"
+        },
+        {
+          "id": "dsh_8004",
+          "name": "Hazelnut Cold Coffee",
+          "description": "Chilled espresso blended with roasted hazelnut syrup, creamy milk and ice.",
+          "pricePaise": 13500,
+          "isVeg": true,
+          "isBestseller": true,
+          "rating": 4.3,
+          "category": "Beverages",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/uyqrrv1511553350.jpg"
+        },
+        {
+          "id": "dsh_8005",
+          "name": "Classic Cinnamon Roll",
+          "description": "Soft baked brioche swirl spiced with Ceylon cinnamon and glazed with vanilla icing.",
+          "pricePaise": 11500,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.1,
+          "category": "Bakery",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/lpd4wy1614347943.jpg"
+        },
+        {
+          "id": "dsh_8006",
+          "name": "Kesar Pista Rasmalai (2 Pcs)",
+          "description": "Delicate cottage cheese discs steeped in chilled saffron and pistachio milk.",
+          "pricePaise": 11000,
+          "isVeg": true,
+          "isBestseller": false,
+          "rating": 4.2,
+          "category": "Indian Sweets",
+          "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg"
+        }
+      ]
+    }
+  ]
+}
