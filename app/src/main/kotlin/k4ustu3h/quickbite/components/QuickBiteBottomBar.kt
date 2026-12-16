@@ -11,8 +11,14 @@ import androidx.compose.runtime.Composable
 fun QuickBiteBottomBar(selectedTab: QuickBiteTab, onTabSelected: (QuickBiteTab) -> Unit) {
     NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
         QuickBiteTab.entries.forEach { tab ->
+            val isSelected = tab == selectedTab
             NavigationBarItem(
-                icon = { Icon(tab.icon, contentDescription = tab.label) },
+                icon = {
+                    Icon(
+                        imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
+                        contentDescription = tab.label
+                    )
+                },
                 label = { Text(tab.label) },
                 onClick = { onTabSelected(tab) },
                 selected = tab == selectedTab,
