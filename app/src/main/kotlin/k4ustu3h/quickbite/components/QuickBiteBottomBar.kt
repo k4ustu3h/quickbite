@@ -8,14 +8,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 
 @Composable
-fun QuickBiteBottomBar() {
+fun QuickBiteBottomBar(selectedTab: QuickBiteTab, onTabSelected: (QuickBiteTab) -> Unit) {
     NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
         QuickBiteTab.entries.forEach { tab ->
             NavigationBarItem(
                 icon = { Icon(tab.icon, contentDescription = tab.label) },
                 label = { Text(tab.label) },
-                onClick = {},
-                selected = tab == QuickBiteTab.HOME,
+                onClick = { onTabSelected(tab) },
+                selected = tab == selectedTab,
             )
         }
     }
