@@ -1,16 +1,12 @@
 package k4ustu3h.quickbite.ui.theme.icon
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-@Suppress("CheckReturnValue")
-public val FavoritesFilled: ImageVector
+val FavoritesFilled: ImageVector
     get() {
         if (_FavoritesFilled != null) {
             return _FavoritesFilled!!
@@ -20,42 +16,33 @@ public val FavoritesFilled: ImageVector
             defaultWidth = 24.dp,
             defaultHeight = 24.dp,
             viewportWidth = 24f,
-            viewportHeight = 24f,
+            viewportHeight = 24f
         ).apply {
-            path(
-                fill = SolidColor(Color.Black),
-                fillAlpha = 1f,
-                stroke = null,
-                strokeAlpha = 1f,
-                strokeLineWidth = 1f,
-                strokeLineCap = StrokeCap.Butt,
-                strokeLineJoin = StrokeJoin.Bevel,
-                strokeLineMiter = 1f,
-                pathFillType = PathFillType.NonZero,
-            ) {
+            path(fill = SolidColor(Color.Black)) {
                 moveTo(11.29f, 20.2f)
-                quadTo(10.93f, 20.08f, 10.65f, 19.8f)
-                lineTo(8.93f, 18.23f)
-                quadTo(6.28f, 15.8f, 4.14f, 13.41f)
-                quadTo(2f, 11.02f, 2f, 8.15f)
+                quadToRelative(-0.36f, -0.13f, -0.64f, -0.4f)
+                lineToRelative(-1.72f, -1.57f)
+                quadToRelative(-2.65f, -2.43f, -4.79f, -4.82f)
+                reflectiveQuadTo(2f, 8.15f)
                 quadTo(2f, 5.8f, 3.58f, 4.22f)
                 reflectiveQuadTo(7.5f, 2.65f)
                 quadToRelative(1.33f, 0f, 2.5f, 0.56f)
                 reflectiveQuadToRelative(2f, 1.54f)
-                quadTo(12.83f, 3.77f, 14f, 3.21f)
-                reflectiveQuadTo(16.5f, 2.65f)
+                quadToRelative(0.83f, -0.98f, 2f, -1.54f)
+                reflectiveQuadToRelative(2.5f, -0.56f)
                 quadToRelative(2.35f, 0f, 3.93f, 1.57f)
                 reflectiveQuadTo(22f, 8.15f)
                 quadToRelative(0f, 2.88f, -2.13f, 5.28f)
                 reflectiveQuadToRelative(-4.82f, 4.83f)
                 lineToRelative(-1.7f, 1.55f)
                 quadToRelative(-0.28f, 0.27f, -0.64f, 0.4f)
-                reflectiveQuadTo(12f, 20.33f)
-                reflectiveQuadTo(11.29f, 20.2f)
-                close()
+                reflectiveQuadToRelative(-0.71f, 0.12f)
+                reflectiveQuadToRelative(-0.71f, -0.13f)
             }
         }.build()
+
         return _FavoritesFilled!!
     }
 
+@Suppress("ObjectPropertyName")
 private var _FavoritesFilled: ImageVector? = null
