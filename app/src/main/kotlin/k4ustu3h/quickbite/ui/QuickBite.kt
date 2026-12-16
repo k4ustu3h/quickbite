@@ -1,5 +1,6 @@
 package k4ustu3h.quickbite.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -23,18 +24,24 @@ fun QuickBite() {
                 selectedTab = selectedTab, onTabSelected = { selectedTab = it })
         }, modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
-        when (selectedTab) {
-            QuickBiteTab.HOME -> Text(
-                text = "Hello!", modifier = Modifier.padding(innerPadding)
-            )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            when (selectedTab) {
+                QuickBiteTab.HOME -> Text(
+                    text = "Hello!",
+                )
 
-            QuickBiteTab.FAVORITES -> Text(
-                text = "Your favorite dishes will show up here", modifier = Modifier.padding(innerPadding)
-            )
+                QuickBiteTab.FAVORITES -> Text(
+                    text = "Your favorite dishes will show up here",
+                )
 
-            QuickBiteTab.CART -> Text(
-                text = "Empty Cart", modifier = Modifier.padding(innerPadding)
-            )
+                QuickBiteTab.CART -> Text(
+                    text = "Empty Cart",
+                )
+            }
         }
     }
 }
