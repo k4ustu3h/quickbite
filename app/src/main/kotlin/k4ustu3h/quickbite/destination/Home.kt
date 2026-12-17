@@ -13,9 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.R
+import k4ustu3h.quickbite.state.MenuUiState
 
 @Composable
-fun Home() {
+fun Home(uiState: MenuUiState, onRetry: () -> Unit) {
+    val city = (uiState as? MenuUiState.Success)?.menuData?.city ?: ""
+
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -25,7 +28,7 @@ fun Home() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(text = stringResource(R.string.app_name))
-            Text(text = "Jabalpur")
+            Text(text = city)
         }
     }
 }
