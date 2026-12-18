@@ -37,7 +37,11 @@ fun QuickBite(menuViewModel: MenuViewModel = viewModel()) {
                 .padding(innerPadding)
         ) {
             when (selectedTab) {
-                QuickBiteTab.HOME -> Home(uiState = menuUiState, onRetry = menuViewModel::loadMenu)
+                QuickBiteTab.HOME -> Home(
+                    uiState = menuUiState,
+                    onRetry = menuViewModel::loadMenu,
+                    onRestaurantClick = {})
+
                 QuickBiteTab.FAVORITES -> Favorites()
                 QuickBiteTab.CART -> Cart()
             }
