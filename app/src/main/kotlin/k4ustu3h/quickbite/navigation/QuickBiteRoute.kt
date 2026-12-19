@@ -1,0 +1,17 @@
+package k4ustu3h.quickbite.navigation
+
+import kotlinx.serialization.Serializable
+
+sealed interface QuickBiteRoute
+
+@Serializable
+data object HomeRoute : QuickBiteRoute
+
+@Serializable
+data object FavoritesRoute : QuickBiteRoute
+
+@Serializable
+data object CartRoute : QuickBiteRoute
+
+@Serializable
+data class MenuRoute(val restaurantId: String) : QuickBiteRoute
