@@ -26,11 +26,15 @@ import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
+import k4ustu3h.quickbite.state.CartViewModel
 import k4ustu3h.quickbite.state.MenuUiState
 import k4ustu3h.quickbite.state.MenuViewModel
 
 @Composable
-fun QuickBite(menuViewModel: MenuViewModel = viewModel()) {
+fun QuickBite(
+    menuViewModel: MenuViewModel = viewModel(),
+    cartViewModel: CartViewModel = viewModel(),
+) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -43,6 +47,7 @@ fun QuickBite(menuViewModel: MenuViewModel = viewModel()) {
     }
 
     val menuUiState by menuViewModel.uiState.collectAsStateWithLifecycle()
+    val cartUiState by cartViewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
         bottomBar = {
@@ -100,7 +105,7 @@ fun QuickBite(menuViewModel: MenuViewModel = viewModel()) {
                         isFavorite = false,
                         onBackClick = { navController.navigateUp() },
                         onFavoriteClick = {},
-                        onAddDishClick = {})
+                        onAddDishClick = { dish -> cartViewModel.addDish(restaurant, dish) })
                 }
             }
         }

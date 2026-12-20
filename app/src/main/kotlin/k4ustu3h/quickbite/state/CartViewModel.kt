@@ -1,0 +1,89 @@
+package k4ustu3h.quickbite.state
+
+import androidx.lifecycle.ViewModel
+import k4ustu3h.quickbite.data.model.Dish
+import k4ustu3h.quickbite.data.model.Restaurant
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+class CartViewModel : ViewModel() {
+    private val _uiState = MutableStateFlow(CartUiState())
+    val uiState: StateFlow<CartUiState> = _uiState.asStateFlow()
+
+    fun addDish(restaurant: Restaurant, dish: Dish) {
+        _uiState.update { state ->
+            if (state.items.isNotEmpty() && state.restaurantId != restaurant.id) {
+                return@update state.copy(
+                    pendingSwitch = PendingRestaurantSwitch(
+                        newRestaurant = restaurant, dish = dish
+                    )
+                )
+            }
+            val existing = state.items.find { it.dish.id == dish.id }
+            val updatedItems = if (existing != null) {
+                state.items.map { item ->
+                    if (item.dish.id == dish.id) item.copy(quantity = item.quantity + 1) else item
+                }
+            } else {
+                state.items + CartItem(dish = dish, quantity = 1)
+            }
+            state.copy(
+                restaurantId = restaurant.id,
+                restaurantName = restaurant.name,
+                items = updatedItems,
+                pendingSwitch = null
+            )
+        }
+
+    }
+
+    fun incrementDish(dishId: String) {
+        _uiState.update { state ->
+            state.copy(
+                items = state.items.map { item ->
+                    if (item.dish.id == dishId) item.copy(quantity = item.quantity + 1) else item
+                })
+        }
+    }
+
+    fun decrementDish(dishId: String) {
+        _uiState.update { state ->
+            val updatedItems = state.items.mapNotNull { item ->
+                when {
+                    item.dish.id != dishId -> item
+                    item.quantity > 1 -> item.copy(quantity = item.quantity - 1)
+                    else -> null
+                }
+            }
+
+            if (updatedItems.isEmpty()) {
+                CartUiState()
+            } else {
+                state.copy(items = updatedItems)
+            }
+        }
+    }
+
+    fun confirmRestaurantSwitch() {
+        _uiState.update { state ->
+            val pending = state.pendingSwitch ?: return@update state
+            CartUiState(
+                restaurantId = pending.newRestaurant.id,
+                restaurantName = pending.newRestaurant.name,
+                items = listOf(CartItem(dish = pending.dish, quantity = 1))
+            )
+        }
+    }
+
+    fun dismissRestaurantSwitch() {
+        _uiState.update { state ->
+            state.copy(pendingSwitch = null)
+        }
+    }
+
+    fun clearCart() {
+        _uiState.value = CartUiState()
+    }
+}
