@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -27,17 +30,25 @@ import k4ustu3h.quickbite.components.DishRow
 import k4ustu3h.quickbite.components.VegMarker
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant
+import k4ustu3h.quickbite.state.CartUiState
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Favorites
 import k4ustu3h.quickbite.ui.theme.icon.FavoritesFilled
+import k4ustu3h.quickbite.util.formatAsRupees
 
 @Composable
 fun Menu(
+    cartUiState: CartUiState,
     restaurant: Restaurant,
     isFavorite: Boolean,
     onBackClick: () -> Unit,
     onFavoriteClick: () -> Unit,
+    onConfirmRestaurantSwitch: () -> Unit,
+    onDecrementDish: (String) -> Unit,
+    onDismissRestaurantSwitch: () -> Unit,
+    onIncrementDish: (String) -> Unit,
+    onViewCartClick: () -> Unit,
     onAddDishClick: (Dish) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -77,7 +88,10 @@ fun Menu(
         }
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .fillMaxWidth()
+                .weight(1f),
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
             item(key = "header") {
@@ -106,6 +120,9 @@ fun Menu(
                     DishRow(
                         dish = dish,
                         onAddClick = { onAddDishClick(dish) },
+                        onDecrementClick = { onDecrementDish(dish.id) },
+                        onIncrementClick = { onIncrementDish(dish.id) },
+                        quantity = cartUiState.quantityOf(dish.id)
                     )
                     if (index < dishes.lastIndex) {
                         HorizontalDivider(
@@ -116,6 +133,29 @@ fun Menu(
                 }
             }
         }
+        if (!cartUiState.isEmpty) {
+            FlexibleBottomAppBar {
+                Row {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("${cartUiState.totalItemCount} item(s)")
+                        Text(
+                            fontWeight = FontWeight.Bold,
+                            text = cartUiState.itemTotalPaise.formatAsRupees()
+                        )
+                    }
+                    Button(modifier = Modifier.weight(1f), onClick = onViewCartClick) {
+                        Text("View Cart")
+                    }
+                }
+            }
+        }
+    }
+    if (cartUiState.pendingSwitch != null) {
+        AlertDialog(
+            onDismissRequest = onDismissRestaurantSwitch,
+            title = { Text("The cart already has items from ${cartUiState.restaurantName}") },
+            confirmButton = { Button(onConfirmRestaurantSwitch) { Text("Replace") } },
+            dismissButton = { Button(onDismissRestaurantSwitch) { Text("Cancel") } })
     }
 }
 
@@ -224,10 +264,17 @@ private fun MenuPreview() {
                     ),
                 ),
             ),
+            cartUiState = CartUiState(),
             isFavorite = true,
+            modifier = Modifier,
             onBackClick = {},
             onFavoriteClick = {},
             onAddDishClick = {},
+            onConfirmRestaurantSwitch = {},
+            onDecrementDish = {},
+            onDismissRestaurantSwitch = {},
+            onIncrementDish = {},
+            onViewCartClick = {},
         )
     }
 }

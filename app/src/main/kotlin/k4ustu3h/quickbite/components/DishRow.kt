@@ -33,6 +33,9 @@ fun DishRow(
     dish: Dish,
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onDecrementClick: () -> Unit,
+    onIncrementClick: () -> Unit,
+    quantity: Int,
 ) {
     val placeholderColor = MaterialTheme.colorScheme.surfaceVariant
     val placeholderPainter = remember(placeholderColor) { ColorPainter(placeholderColor) }
@@ -113,12 +116,16 @@ fun DishRow(
                     .clip(RoundedCornerShape(12.dp)),
             )
 
-            FilledTonalButton(
-                onClick = onAddClick,
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                modifier = Modifier.width(100.dp),
-            ) {
-                Text(text = "ADD")
+            if (quantity == 0) {
+                FilledTonalButton(
+                    onClick = onAddClick,
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                    modifier = Modifier.width(100.dp),
+                ) {
+                    Text(text = "ADD")
+                }
+            } else {
+                QuantityStepper(quantity = quantity, onDecrementClick, onIncrementClick)
             }
         }
     }
@@ -142,6 +149,9 @@ private fun DishRowPreview() {
                     imageUrl = "",
                 ),
                 onAddClick = {},
+                onDecrementClick = {},
+                onIncrementClick = {},
+                quantity = 2
             )
             DishRow(
                 dish = Dish(
@@ -156,6 +166,9 @@ private fun DishRowPreview() {
                     imageUrl = "",
                 ),
                 onAddClick = {},
+                onDecrementClick = {},
+                onIncrementClick = {},
+                quantity = 0
             )
         }
     }

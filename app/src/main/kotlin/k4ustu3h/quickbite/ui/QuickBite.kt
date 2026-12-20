@@ -101,6 +101,20 @@ fun QuickBite(
                     (menuUiState as? MenuUiState.Success)?.menuData?.restaurants?.find { it.id == args.restaurantId }
                 if (restaurant != null) {
                     Menu(
+                        cartUiState = cartUiState,
+                        onConfirmRestaurantSwitch = cartViewModel::confirmRestaurantSwitch,
+                        onDecrementDish = cartViewModel::decrementDish,
+                        onDismissRestaurantSwitch = cartViewModel::dismissRestaurantSwitch,
+                        onIncrementDish = cartViewModel::incrementDish,
+                        onViewCartClick = {
+                            navController.navigate(CartRoute) {
+                                popUpTo(navController.graph.findStartDestination().id) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
                         restaurant = restaurant,
                         isFavorite = false,
                         onBackClick = { navController.navigateUp() },
