@@ -94,14 +94,13 @@ fun QuickBite(menuViewModel: MenuViewModel = viewModel()) {
                 val args = entry.toRoute<MenuRoute>()
                 val restaurant =
                     (menuUiState as? MenuUiState.Success)?.menuData?.restaurants?.find { it.id == args.restaurantId }
-                if (restaurant != null){
+                if (restaurant != null) {
                     Menu(
-                        restaurant = restaurant
-                        ,isFavorite = false,
-                        onBackClick = { navController.navigateUp() }
-                        , onFavoriteClick = {},
-                        onAddDishClick = {}
-                    )
+                        restaurant = restaurant,
+                        isFavorite = false,
+                        onBackClick = { navController.navigateUp() },
+                        onFavoriteClick = {},
+                        onAddDishClick = {})
                 }
             }
         }

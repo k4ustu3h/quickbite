@@ -20,17 +20,17 @@ class MenuViewModel(application: Application) : AndroidViewModel(application) {
         loadMenu()
     }
 
-    public fun loadMenu() {
+    fun loadMenu() {
         _uiState.value = MenuUiState.Loading
         viewModelScope.launch {
             repository.loadMenu().onSuccess { menuData ->
-                    _uiState.value = MenuUiState.Success(menuData)
+                _uiState.value = MenuUiState.Success(menuData)
 
-                }.onFailure { error ->
-                    _uiState.value = MenuUiState.Error(
-                        error.message ?: "Could not load restaurants. Please try again."
-                    )
-                }
+            }.onFailure { error ->
+                _uiState.value = MenuUiState.Error(
+                    error.message ?: "Could not load restaurants. Please try again."
+                )
+            }
         }
     }
 }
