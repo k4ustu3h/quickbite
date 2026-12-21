@@ -1,5 +1,7 @@
 package k4ustu3h.quickbite.components
 
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
@@ -8,16 +10,24 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 
 @Composable
-fun QuickBiteBottomBar(selectedTab: QuickBiteTab, onTabSelected: (QuickBiteTab) -> Unit) {
+fun QuickBiteBottomBar(
+    cartItemCount: Int = 0, selectedTab: QuickBiteTab, onTabSelected: (QuickBiteTab) -> Unit
+) {
     NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
         QuickBiteTab.entries.forEach { tab ->
             val isSelected = tab == selectedTab
             NavigationBarItem(
                 icon = {
-                    Icon(
-                        imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                        contentDescription = tab.label
-                    )
+                    BadgedBox(badge = {
+                        if (tab == QuickBiteTab.CART && cartItemCount > 0) {
+                            Badge { Text(if (cartItemCount > 99) "99+" else cartItemCount.toString()) }
+                        }
+                    }) {
+                        Icon(
+                            imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
+                            contentDescription = tab.label
+                        )
+                    }
                 },
                 label = { Text(tab.label) },
                 onClick = { onTabSelected(tab) },

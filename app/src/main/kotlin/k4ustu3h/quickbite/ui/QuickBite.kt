@@ -53,6 +53,7 @@ fun QuickBite(
         bottomBar = {
             if (selectedTab != null) {
                 QuickBiteBottomBar(
+                    cartItemCount = cartUiState.totalItemCount,
                     selectedTab = selectedTab,
                     onTabSelected = { tab ->
                         val route: QuickBiteRoute = when (tab) {
