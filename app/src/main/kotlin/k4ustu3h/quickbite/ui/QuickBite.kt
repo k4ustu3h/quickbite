@@ -26,6 +26,7 @@ import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
+import k4ustu3h.quickbite.state.CartUiState
 import k4ustu3h.quickbite.state.CartViewModel
 import k4ustu3h.quickbite.state.MenuUiState
 import k4ustu3h.quickbite.state.MenuViewModel
@@ -94,7 +95,25 @@ fun QuickBite(
                 Favorites()
             }
             composable<CartRoute> {
-                Cart()
+                Cart(
+                    cartUiState = cartUiState,
+                    onBrowseRestaurantsClick = {
+                        navController.navigate(HomeRoute) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onClearCart = cartViewModel::clearCart,
+                    onDecrementDish = cartViewModel::decrementDish,
+                    onIncrementDish = cartViewModel::incrementDish,
+                    onPlaceOrderClick = {},
+                    onRestaurantClick = { restaurantId ->
+                        navController.navigate(MenuRoute(restaurantId))
+                    },
+                )
             }
             composable<MenuRoute> { entry ->
                 val args = entry.toRoute<MenuRoute>()
