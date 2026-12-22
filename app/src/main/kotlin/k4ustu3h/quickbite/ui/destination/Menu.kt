@@ -1,4 +1,4 @@
-package k4ustu3h.quickbite.destination
+package k4ustu3h.quickbite.ui.destination
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues

@@ -17,10 +17,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import k4ustu3h.quickbite.components.core.QuickBiteBottomBar
 import k4ustu3h.quickbite.components.QuickBiteTab
-import k4ustu3h.quickbite.destination.Cart
-import k4ustu3h.quickbite.destination.Favorites
-import k4ustu3h.quickbite.destination.Home
-import k4ustu3h.quickbite.destination.Menu
+import k4ustu3h.quickbite.ui.destination.Cart
+import k4ustu3h.quickbite.ui.destination.Favorites
+import k4ustu3h.quickbite.ui.destination.Home
+import k4ustu3h.quickbite.ui.destination.Menu
 import k4ustu3h.quickbite.navigation.CartRoute
 import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
