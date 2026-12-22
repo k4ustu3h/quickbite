@@ -1,4 +1,4 @@
-package k4ustu3h.quickbite.components
+package k4ustu3h.quickbite.components.core
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row

@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import k4ustu3h.quickbite.components.VegMarker
+import k4ustu3h.quickbite.components.core.VegMarker
 import k4ustu3h.quickbite.data.model.Restaurant
 
 

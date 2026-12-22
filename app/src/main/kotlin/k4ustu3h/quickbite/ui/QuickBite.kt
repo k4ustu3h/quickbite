@@ -15,7 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import k4ustu3h.quickbite.components.QuickBiteBottomBar
+import k4ustu3h.quickbite.components.core.QuickBiteBottomBar
 import k4ustu3h.quickbite.components.QuickBiteTab
 import k4ustu3h.quickbite.destination.Cart
 import k4ustu3h.quickbite.destination.Favorites
@@ -26,7 +26,6 @@ import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
-import k4ustu3h.quickbite.state.CartUiState
 import k4ustu3h.quickbite.state.CartViewModel
 import k4ustu3h.quickbite.state.MenuUiState
 import k4ustu3h.quickbite.state.MenuViewModel

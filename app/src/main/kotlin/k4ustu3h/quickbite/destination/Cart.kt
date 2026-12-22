@@ -24,8 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.components.cart.BillRow
-import k4ustu3h.quickbite.components.QuantityStepper
-import k4ustu3h.quickbite.components.VegMarker
+import k4ustu3h.quickbite.components.core.QuantityStepper
+import k4ustu3h.quickbite.components.core.VegMarker
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.state.CartItem
 import k4ustu3h.quickbite.state.CartUiState
