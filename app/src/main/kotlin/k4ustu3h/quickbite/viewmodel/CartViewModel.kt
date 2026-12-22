@@ -1,7 +1,9 @@
 package k4ustu3h.quickbite.viewmodel
 
 import androidx.lifecycle.ViewModel
+import k4ustu3h.quickbite.data.model.CartItem
 import k4ustu3h.quickbite.data.model.Dish
+import k4ustu3h.quickbite.data.model.PendingRestaurantSwitch
 import k4ustu3h.quickbite.data.model.Restaurant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
