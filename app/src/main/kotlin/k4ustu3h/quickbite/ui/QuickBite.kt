@@ -15,18 +15,19 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import k4ustu3h.quickbite.navigation.CartRoute
+import k4ustu3h.quickbite.navigation.FavoritesRoute
+import k4ustu3h.quickbite.navigation.HomeRoute
+import k4ustu3h.quickbite.navigation.MenuRoute
+import k4ustu3h.quickbite.navigation.QuickBiteRoute
 import k4ustu3h.quickbite.ui.components.core.QuickBiteBottomBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteTab
 import k4ustu3h.quickbite.ui.destination.Cart
 import k4ustu3h.quickbite.ui.destination.Favorites
 import k4ustu3h.quickbite.ui.destination.Home
 import k4ustu3h.quickbite.ui.destination.Menu
-import k4ustu3h.quickbite.navigation.CartRoute
-import k4ustu3h.quickbite.navigation.FavoritesRoute
-import k4ustu3h.quickbite.navigation.HomeRoute
-import k4ustu3h.quickbite.navigation.MenuRoute
-import k4ustu3h.quickbite.navigation.QuickBiteRoute
 import k4ustu3h.quickbite.viewmodel.CartViewModel
+import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
 import k4ustu3h.quickbite.viewmodel.MenuUiState
 import k4ustu3h.quickbite.viewmodel.MenuViewModel
 
@@ -34,6 +35,7 @@ import k4ustu3h.quickbite.viewmodel.MenuViewModel
 fun QuickBite(
     menuViewModel: MenuViewModel = viewModel(),
     cartViewModel: CartViewModel = viewModel(),
+    favoritesViewModel: FavoritesViewModel = viewModel()
 ) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -48,6 +50,7 @@ fun QuickBite(
 
     val menuUiState by menuViewModel.uiState.collectAsStateWithLifecycle()
     val cartUiState by cartViewModel.uiState.collectAsStateWithLifecycle()
+    val favoritesIds by favoritesViewModel.favoriteIds.collectAsStateWithLifecycle()
 
     Scaffold(
         bottomBar = {
@@ -135,9 +138,9 @@ fun QuickBite(
                             }
                         },
                         restaurant = restaurant,
-                        isFavorite = false,
+                        isFavorite = restaurant.id in favoritesIds,
                         onBackClick = { navController.navigateUp() },
-                        onFavoriteClick = {},
+                        onFavoriteClick = { favoritesViewModel.toggleFavorite(restaurant.id) },
                         onAddDishClick = { dish -> cartViewModel.addDish(restaurant, dish) })
                 }
             }
