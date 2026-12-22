@@ -1,4 +1,4 @@
-package k4ustu3h.quickbite.components.home
+package k4ustu3h.quickbite.ui.components.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

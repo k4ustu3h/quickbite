@@ -1,4 +1,4 @@
-package k4ustu3h.quickbite.components.cart
+package k4ustu3h.quickbite.ui.components.cart
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
