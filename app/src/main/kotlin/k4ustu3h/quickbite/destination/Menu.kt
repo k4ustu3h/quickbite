@@ -1,6 +1,5 @@
 package k4ustu3h.quickbite.destination
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -28,7 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.components.DishRow
-import k4ustu3h.quickbite.components.VegMarker
+import k4ustu3h.quickbite.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant
 import k4ustu3h.quickbite.state.CartUiState
@@ -160,59 +158,6 @@ fun Menu(
             title = { Text("The cart already has items from ${cartUiState.restaurantName}") },
             confirmButton = { Button(onConfirmRestaurantSwitch) { Text("Replace") } },
             dismissButton = { Button(onDismissRestaurantSwitch) { Text("Cancel") } })
-    }
-}
-
-@Composable
-private fun RestaurantHeader(
-    restaurant: Restaurant,
-    modifier: Modifier = Modifier,
-) {
-    Card(modifier = modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = restaurant.name,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
-                )
-                if (restaurant.isPureVeg) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        VegMarker(isVeg = true)
-                        Text(
-                            text = "Pure Veg",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-
-            Text(
-                text = "${restaurant.cuisines.joinToString(", ")} · ${restaurant.area}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Text(
-                text = "★ ${restaurant.rating} (${restaurant.ratingCount}) · ${restaurant.deliveryTimeMins} mins · ₹${restaurant.costForTwo} for two",
-                style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.Medium,
-            )
-        }
     }
 }
 
