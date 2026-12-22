@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import k4ustu3h.quickbite.components.DishRow
+import k4ustu3h.quickbite.components.menu.DishRow
 import k4ustu3h.quickbite.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant

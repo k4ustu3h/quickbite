@@ -1,4 +1,4 @@
-package k4ustu3h.quickbite.components
+package k4ustu3h.quickbite.components.menu
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,6 +24,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import k4ustu3h.quickbite.components.QuantityStepper
+import k4ustu3h.quickbite.components.VegMarker
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
 import k4ustu3h.quickbite.util.formatAsRupees
