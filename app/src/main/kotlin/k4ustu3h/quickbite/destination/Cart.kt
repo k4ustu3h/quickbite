@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import k4ustu3h.quickbite.components.cart.BillRow
 import k4ustu3h.quickbite.components.QuantityStepper
 import k4ustu3h.quickbite.components.VegMarker
 import k4ustu3h.quickbite.data.model.Dish
@@ -246,30 +247,6 @@ fun Cart(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun BillRow(
-    label: String,
-    value: String,
-    bold: Boolean = false,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = label,
-            style = if (bold) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
-            fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
-        )
-        Text(
-            text = value,
-            style = if (bold) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
-            fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium,
-        )
     }
 }
 
