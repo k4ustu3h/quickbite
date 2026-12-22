@@ -1,4 +1,4 @@
-package k4ustu3h.quickbite.state
+package k4ustu3h.quickbite.viewmodel
 
 import k4ustu3h.quickbite.data.model.MenuData
 

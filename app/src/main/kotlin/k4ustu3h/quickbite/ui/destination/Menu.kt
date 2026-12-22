@@ -29,7 +29,7 @@ import k4ustu3h.quickbite.ui.components.menu.DishRow
 import k4ustu3h.quickbite.ui.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant
-import k4ustu3h.quickbite.state.CartUiState
+import k4ustu3h.quickbite.viewmodel.CartUiState
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Favorites

@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.R
 import k4ustu3h.quickbite.ui.components.home.RestaurantCard
-import k4ustu3h.quickbite.state.MenuUiState
+import k4ustu3h.quickbite.viewmodel.MenuUiState
 
 @Composable
 fun Home(uiState: MenuUiState, onRetry: () -> Unit, onRestaurantClick: (String) -> Unit) {

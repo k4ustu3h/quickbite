@@ -26,9 +26,9 @@ import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
-import k4ustu3h.quickbite.state.CartViewModel
-import k4ustu3h.quickbite.state.MenuUiState
-import k4ustu3h.quickbite.state.MenuViewModel
+import k4ustu3h.quickbite.viewmodel.CartViewModel
+import k4ustu3h.quickbite.viewmodel.MenuUiState
+import k4ustu3h.quickbite.viewmodel.MenuViewModel
 
 @Composable
 fun QuickBite(
