@@ -1,4 +1,4 @@
-package k4ustu3h.quickbite.ui.components
+package k4ustu3h.quickbite.ui.components.core
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import k4ustu3h.quickbite.ui.theme.icon.Cart
