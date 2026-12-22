@@ -23,7 +23,13 @@ import k4ustu3h.quickbite.ui.components.home.RestaurantCard
 import k4ustu3h.quickbite.viewmodel.MenuUiState
 
 @Composable
-fun Home(uiState: MenuUiState, onRetry: () -> Unit, onRestaurantClick: (String) -> Unit) {
+fun Home(
+    favoriteIds: Set<String>,
+    onFavoriteClick: (String) -> Unit,
+    onRestaurantClick: (String) -> Unit,
+    onRetry: () -> Unit,
+    uiState: MenuUiState
+) {
     val city = (uiState as? MenuUiState.Success)?.menuData?.city ?: ""
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -63,8 +69,8 @@ fun Home(uiState: MenuUiState, onRetry: () -> Unit, onRestaurantClick: (String) 
                 items(
                     items = uiState.menuData.restaurants, key = { it.id }) { restaurant ->
                     RestaurantCard(
-                        isFavorite = false,
-                        onFavoriteClick = {},
+                        isFavorite = restaurant.id in favoriteIds,
+                        onFavoriteClick = { onFavoriteClick(restaurant.id) },
                         onClick = { onRestaurantClick(restaurant.id) },
                         restaurant = restaurant
                     )

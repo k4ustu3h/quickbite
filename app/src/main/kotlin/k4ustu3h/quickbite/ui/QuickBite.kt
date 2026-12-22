@@ -85,7 +85,9 @@ fun QuickBite(
         ) {
             composable<HomeRoute> {
                 Home(
+                    favoriteIds = favoritesIds,
                     uiState = menuUiState,
+                    onFavoriteClick = favoritesViewModel::toggleFavorite,
                     onRetry = menuViewModel::loadMenu,
                     onRestaurantClick = { restaurantId ->
                         navController.navigate(
@@ -94,7 +96,28 @@ fun QuickBite(
                     })
             }
             composable<FavoritesRoute> {
-                Favorites()
+                Favorites(
+                    favoritesIds = favoritesIds,
+                    onBrowseRestaurantsClick = {
+                        navController.navigate(HomeRoute) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onFavoriteClick = favoritesViewModel::toggleFavorite,
+                    onRestaurantClick = { restaurantId ->
+                        navController.navigate(
+                            MenuRoute(
+                                restaurantId
+                            )
+                        )
+                    },
+                    onRetry = menuViewModel::loadMenu,
+                    uiState = menuUiState
+                )
             }
             composable<CartRoute> {
                 Cart(
