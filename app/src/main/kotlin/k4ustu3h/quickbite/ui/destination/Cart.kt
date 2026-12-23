@@ -23,41 +23,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import k4ustu3h.quickbite.data.model.CartItem
+import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.ui.components.cart.BillRow
 import k4ustu3h.quickbite.ui.components.core.QuantityStepper
 import k4ustu3h.quickbite.ui.components.core.VegMarker
-import k4ustu3h.quickbite.data.model.Dish
-import k4ustu3h.quickbite.data.model.CartItem
-import k4ustu3h.quickbite.viewmodel.CartUiState
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
 import k4ustu3h.quickbite.util.formatAsRupees
+import k4ustu3h.quickbite.viewmodel.CartUiState
 
 @Composable
 fun Cart(
     cartUiState: CartUiState,
     onBrowseRestaurantsClick: () -> Unit,
-    onClearCart: () -> Unit,
     onDecrementDish: (String) -> Unit,
     onIncrementDish: (String) -> Unit,
     onPlaceOrderClick: () -> Unit,
     onRestaurantClick: (String) -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text("Cart")
-            if (!cartUiState.isEmpty) {
-                Button(onClick = onClearCart) {
-                    Text("Clear")
-                }
-            }
-        }
-
         if (cartUiState.isEmpty) {
             Column(
                 modifier = Modifier
@@ -257,7 +241,6 @@ private fun EmptyCartPreview() {
         Cart(
             cartUiState = CartUiState(),
             onBrowseRestaurantsClick = {},
-            onClearCart = {},
             onDecrementDish = {},
             onIncrementDish = {},
             onPlaceOrderClick = {},
@@ -306,7 +289,6 @@ private fun PopulatedCartPreview() {
                 ),
             ),
             onBrowseRestaurantsClick = {},
-            onClearCart = {},
             onDecrementDish = {},
             onIncrementDish = {},
             onPlaceOrderClick = {},

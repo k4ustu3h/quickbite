@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,8 +14,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,9 +34,6 @@ import k4ustu3h.quickbite.ui.components.menu.DishRow
 import k4ustu3h.quickbite.ui.components.menu.MenuFilterBar
 import k4ustu3h.quickbite.ui.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
-import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
-import k4ustu3h.quickbite.ui.theme.icon.Favorites
-import k4ustu3h.quickbite.ui.theme.icon.FavoritesFilled
 import k4ustu3h.quickbite.util.formatAsRupees
 import k4ustu3h.quickbite.viewmodel.CartUiState
 
@@ -47,9 +41,6 @@ import k4ustu3h.quickbite.viewmodel.CartUiState
 fun Menu(
     cartUiState: CartUiState,
     restaurant: Restaurant,
-    isFavorite: Boolean,
-    onBackClick: () -> Unit,
-    onFavoriteClick: () -> Unit,
     onConfirmRestaurantSwitch: () -> Unit,
     onDecrementDish: (String) -> Unit,
     onDismissRestaurantSwitch: () -> Unit,
@@ -62,36 +53,6 @@ fun Menu(
     var vegOnly by rememberSaveable { mutableStateOf(false) }
 
     Column(modifier = modifier.fillMaxSize()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onClick = onBackClick) {
-                Icon(
-                    imageVector = ArrowBack,
-                    contentDescription = "Back",
-                )
-            }
-            Spacer(modifier = Modifier.weight(1f))
-            IconButton(onClick = onFavoriteClick) {
-                Icon(
-                    imageVector = if (isFavorite) FavoritesFilled else Favorites,
-                    contentDescription = if (isFavorite) {
-                        "Remove ${restaurant.name} from favorites"
-                    } else {
-                        "Add ${restaurant.name} to favorites"
-                    },
-                    tint = if (isFavorite) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                )
-            }
-        }
-
         val hasNonVegDishes = remember(restaurant.dishes) { restaurant.dishes.any { !it.isVeg } }
         val query = dishQuery.trim()
         val hasActiveFilters = query.isNotEmpty() || vegOnly
@@ -279,10 +240,7 @@ private fun MenuPreview() {
                 ),
             ),
             cartUiState = CartUiState(),
-            isFavorite = true,
             modifier = Modifier,
-            onBackClick = {},
-            onFavoriteClick = {},
             onAddDishClick = {},
             onConfirmRestaurantSwitch = {},
             onDecrementDish = {},

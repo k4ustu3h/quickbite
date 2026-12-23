@@ -6,6 +6,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -15,11 +16,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import k4ustu3h.quickbite.R
 import k4ustu3h.quickbite.navigation.CartRoute
 import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
+import k4ustu3h.quickbite.ui.components.core.AppBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteBottomBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteTab
 import k4ustu3h.quickbite.ui.destination.Cart
@@ -52,8 +55,25 @@ fun QuickBite(
     val cartUiState by cartViewModel.uiState.collectAsStateWithLifecycle()
     val favoritesIds by favoritesViewModel.favoriteIds.collectAsStateWithLifecycle()
 
+    val city = (menuUiState as? MenuUiState.Success)?.menuData?.city ?: ""
+
+    val atHome = currentDestination?.hasRoute<HomeRoute>()
+    val inFavorites = currentDestination?.hasRoute<FavoritesRoute>()
+    val inCart = currentDestination?.hasRoute<CartRoute>()
+
+    val title = when {
+        atHome == true -> stringResource(R.string.app_name)
+        inFavorites == true -> "Favorites"
+        inCart == true -> "Cart"
+        else -> null
+    }
+
     Scaffold(
-        bottomBar = {
+        topBar = {
+            AppBar(
+                title = title, subtitle = city
+            )
+        }, bottomBar = {
             if (selectedTab != null) {
                 QuickBiteBottomBar(
                     cartItemCount = cartUiState.totalItemCount,
