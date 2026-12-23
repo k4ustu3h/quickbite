@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -31,12 +32,16 @@ fun HomeFilterRow(
             label = { Text("Pure Veg") },
             leadingIcon = { VegMarker(isVeg = true) },
             onClick = onPureVegToggle,
-            selected = pureVegOnly
+            selected = pureVegOnly,
+            shapes = FilterChipDefaults.shapes()
         )
         FilterChip(
             label = {
                 Text("Rating 4.0+")
-            }, onClick = onTopRatedToggle, selected = topRatedOnly
+            },
+            onClick = onTopRatedToggle,
+            selected = topRatedOnly,
+            shapes = FilterChipDefaults.shapes()
         )
     }
 }
