@@ -3,25 +3,34 @@ package k4ustu3h.quickbite.ui.components.core
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
 fun AppBar(
-    title: String?,
+    title: String,
     modifier: Modifier = Modifier,
-    actions: @Composable (RowScope.() -> Unit) = {},
+    actions: @Composable RowScope.() -> Unit = {},
     navigationIcon: @Composable () -> Unit = {},
-    subtitle: String = ""
+    scrollBehavior: TopAppBarScrollBehavior? = null,
+    subtitle: String? = null
 ) {
-    TopAppBar(
-        title = {
-        if (title != null) {
-            Text(title)
-        }
-    },
-        modifier = modifier,
-        actions = actions,
-        navigationIcon = navigationIcon,
-        subtitle = { Text(subtitle) })
+    if (!subtitle.isNullOrBlank()) {
+        TopAppBar(
+            title = { Text(title) },
+            modifier = modifier,
+            actions = actions,
+            navigationIcon = navigationIcon,
+            scrollBehavior = scrollBehavior,
+            subtitle = { Text(subtitle) })
+    } else {
+        TopAppBar(
+            title = { Text(title) },
+            modifier = modifier,
+            actions = actions,
+            navigationIcon = navigationIcon,
+            scrollBehavior = scrollBehavior
+        )
+    }
 }
