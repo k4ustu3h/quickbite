@@ -1,5 +1,6 @@
 package k4ustu3h.quickbite.ui.destination
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,22 +20,28 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import k4ustu3h.quickbite.ui.components.menu.DishRow
-import k4ustu3h.quickbite.ui.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant
-import k4ustu3h.quickbite.viewmodel.CartUiState
+import k4ustu3h.quickbite.ui.components.menu.DishRow
+import k4ustu3h.quickbite.ui.components.menu.MenuFilterBar
+import k4ustu3h.quickbite.ui.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Favorites
 import k4ustu3h.quickbite.ui.theme.icon.FavoritesFilled
 import k4ustu3h.quickbite.util.formatAsRupees
+import k4ustu3h.quickbite.viewmodel.CartUiState
 
 @Composable
 fun Menu(
@@ -51,9 +58,8 @@ fun Menu(
     onAddDishClick: (Dish) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val dishesByCategory = remember(restaurant.dishes) {
-        restaurant.dishes.groupBy { it.category }
-    }
+    var dishQuery by rememberSaveable { mutableStateOf("") }
+    var vegOnly by rememberSaveable { mutableStateOf(false) }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
@@ -86,9 +92,23 @@ fun Menu(
             }
         }
 
+        val hasNonVegDishes = remember(restaurant.dishes) { restaurant.dishes.any { !it.isVeg } }
+        val query = dishQuery.trim()
+        val hasActiveFilters = query.isNotEmpty() || vegOnly
+
+        val groupedDishes = remember(restaurant.dishes, query, vegOnly) {
+            restaurant.dishes.filter { dish ->
+                val matchesQuery =
+                    query.isEmpty() || dish.name.contains(query, true) || dish.category.contains(
+                        query, true
+                    )
+                val matchesVeg = !vegOnly || dish.isVeg
+                matchesQuery && matchesVeg
+            }.groupBy { it.category }
+        }
+
         LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
                 .fillMaxWidth()
                 .weight(1f),
             contentPadding = PaddingValues(bottom = 24.dp),
@@ -100,34 +120,79 @@ fun Menu(
                 )
             }
 
-            dishesByCategory.forEach { [category, dishes] ->
-                item(key = "category_$category") {
-                    Text(
-                        text = "$category (${dishes.size})",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+            item(key = "menu_filters") {
+                MenuFilterBar(
+                    onQueryChange = { dishQuery = it },
+                    onVegOnlyToggle = { vegOnly = !vegOnly },
+                    query = dishQuery,
+                    showVegFilter = hasNonVegDishes,
+                    vegOnly = vegOnly
+                )
+            }
+
+            if (groupedDishes.isEmpty()) {
+                item(key = "empty_dishes") {
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
-                    )
-                }
-
-                itemsIndexed(
-                    items = dishes,
-                    key = { _, dish -> dish.id },
-                ) { index, dish ->
-                    DishRow(
-                        dish = dish,
-                        onAddClick = { onAddDishClick(dish) },
-                        onDecrementClick = { onDecrementDish(dish.id) },
-                        onIncrementClick = { onIncrementDish(dish.id) },
-                        quantity = cartUiState.quantityOf(dish.id)
-                    )
-                    if (index < dishes.lastIndex) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                            color = MaterialTheme.colorScheme.outlineVariant,
+                            .padding(horizontal = 24.dp, vertical = 32.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text(
+                            text = "No matching dishes",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
                         )
+                        Text(
+                            text = "Try a different search or clear your filters.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                        if (hasActiveFilters) {
+                            Button(
+                                onClick = {
+                                    dishQuery = ""
+                                    vegOnly = false
+                                },
+                            ) {
+                                Text("Clear filters")
+                            }
+                        }
+                    }
+                }
+            } else {
+                groupedDishes.forEach { [category, dishes] ->
+                    item(key = "category_$category") {
+                        Text(
+                            text = category,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
+                        )
+                    }
+
+                    itemsIndexed(
+                        items = dishes,
+                        key = { _, dish -> dish.id },
+                    ) { index, dish ->
+                        Column(modifier = Modifier.animateItem()) {
+                            DishRow(
+                                dish = dish,
+                                onAddClick = { onAddDishClick(dish) },
+                                onDecrementClick = { onDecrementDish(dish.id) },
+                                onIncrementClick = { onIncrementDish(dish.id) },
+                                quantity = cartUiState.quantityOf(dish.id)
+                            )
+                            if (index < dishes.lastIndex) {
+                                HorizontalDivider(
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                )
+                            }
+                        }
                     }
                 }
             }
