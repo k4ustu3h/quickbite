@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import k4ustu3h.quickbite.data.model.Restaurant
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Close
@@ -49,7 +50,13 @@ fun HomeSearchBar(
             onSearch = {
                 scope.launch { searchBarState.animateToCollapsed() }
             },
-            placeholder = { Text("Search restaurants, cuisines, or dishes") },
+            placeholder = {
+                Text(
+                    "Search restaurants, cuisines, or dishes",
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            },
             searchBarState = searchBarState,
             textFieldState = textFieldState,
             trailingIcon = {
