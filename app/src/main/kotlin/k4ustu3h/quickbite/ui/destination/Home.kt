@@ -33,7 +33,7 @@ import k4ustu3h.quickbite.viewmodel.MenuUiState
 
 @Composable
 fun Home(
-    favoriteIds: Set<String>,
+    favoritesIds: Set<String>,
     onFavoriteClick: (String) -> Unit,
     onRestaurantClick: (String) -> Unit,
     onRetry: () -> Unit,
@@ -144,7 +144,7 @@ fun Home(
                         items(
                             items = filteredRestaurants, key = { it.id }) { restaurant ->
                             RestaurantCard(
-                                isFavorite = restaurant.id in favoriteIds,
+                                isFavorite = restaurant.id in favoritesIds,
                                 modifier = Modifier.animateItem(),
                                 onClick = { onRestaurantClick(restaurant.id) },
                                 onFavoriteClick = { onFavoriteClick(restaurant.id) },

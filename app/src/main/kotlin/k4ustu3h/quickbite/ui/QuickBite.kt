@@ -105,7 +105,7 @@ fun QuickBite(
         ) {
             composable<HomeRoute> {
                 Home(
-                    favoriteIds = favoritesIds,
+                    favoritesIds = favoritesIds,
                     uiState = menuUiState,
                     onFavoriteClick = favoritesViewModel::toggleFavorite,
                     onRetry = menuViewModel::loadMenu,
