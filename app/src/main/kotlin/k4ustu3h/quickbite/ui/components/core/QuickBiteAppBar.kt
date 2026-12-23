@@ -2,7 +2,6 @@ package k4ustu3h.quickbite.ui.components.core
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -18,8 +17,6 @@ import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
-import k4ustu3h.quickbite.ui.theme.icon.Favorites
-import k4ustu3h.quickbite.ui.theme.icon.FavoritesFilled
 
 
 @Composable
@@ -83,24 +80,9 @@ fun QuickBiteAppBar(
                 },
                 actions = {
                     if (menuRestaurant != null) {
-                        IconButton(
-                            onClick = onToggleMenuFavorite,
-                            modifier = modifier,
-                        ) {
-                            Icon(
-                                imageVector = if (isMenuRestaurantFavorite) FavoritesFilled else Favorites,
-                                contentDescription = if (isMenuRestaurantFavorite) {
-                                    "Remove ${menuRestaurant.name} from favorites"
-                                } else {
-                                    "Add ${menuRestaurant.name} to favorites"
-                                },
-                                tint = if (isMenuRestaurantFavorite) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                            )
-                        }
+                        FavoriteIconButton(
+                            isMenuRestaurantFavorite, onToggleMenuFavorite, menuRestaurant.name
+                        )
                     }
                 },
                 scrollBehavior = scrollBehavior,

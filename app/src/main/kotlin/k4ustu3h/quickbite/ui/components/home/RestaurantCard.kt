@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,9 +25,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import k4ustu3h.quickbite.data.model.Restaurant
+import k4ustu3h.quickbite.ui.components.core.FavoriteIconButton
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
-import k4ustu3h.quickbite.ui.theme.icon.Favorites
-import k4ustu3h.quickbite.ui.theme.icon.FavoritesFilled
 
 @Composable
 fun RestaurantCard(
@@ -80,21 +77,7 @@ fun RestaurantCard(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    IconButton(onClick = onFavoriteClick) {
-                        Icon(
-                            imageVector = if (isFavorite) FavoritesFilled else Favorites,
-                            contentDescription = if (isFavorite) {
-                                "Remove ${restaurant.name} from favorites"
-                            } else {
-                                "Add ${restaurant.name} to favorites"
-                            },
-                            tint = if (isFavorite) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                        )
-                    }
+                    FavoriteIconButton(isFavorite, onFavoriteClick, restaurant.name)
                 }
 
                 Row(
