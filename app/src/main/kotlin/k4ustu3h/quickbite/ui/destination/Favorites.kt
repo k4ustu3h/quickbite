@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +51,7 @@ fun Favorites(
                 verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
             ) {
                 Text(uiState.message)
-                Button(onRetry) { Text("Retry") }
+                Button(onRetry, ButtonDefaults.shapes()) { Text("Retry") }
             }
 
             is MenuUiState.Success -> {
@@ -78,7 +79,9 @@ fun Favorites(
                             text = "Tap the heart button on a restaurant to add it here.",
                             textAlign = TextAlign.Center,
                         )
-                        Button(onBrowseRestaurantsClick) { Text("Browse Restaurants") }
+                        Button(
+                            onBrowseRestaurantsClick, ButtonDefaults.shapes()
+                        ) { Text("Browse Restaurants") }
                     }
                 } else {
                     LazyColumn(

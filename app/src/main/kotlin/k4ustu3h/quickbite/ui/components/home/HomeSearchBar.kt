@@ -9,6 +9,7 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.ExpandedFullScreenSearchBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
@@ -39,14 +40,17 @@ fun HomeSearchBar(
     val inputField = @Composable {
         SearchBarDefaults.InputField(
             leadingIcon = {
-            if (searchBarState.currentValue == SearchBarValue.Expanded) {
-                IconButton(onClick = { scope.launch { searchBarState.animateToCollapsed() } }) {
-                    Icon(imageVector = ArrowBack, contentDescription = "Back")
+                if (searchBarState.currentValue == SearchBarValue.Expanded) {
+                    IconButton(
+                        { scope.launch { searchBarState.animateToCollapsed() } },
+                        IconButtonDefaults.shapes()
+                    ) {
+                        Icon(imageVector = ArrowBack, contentDescription = "Back")
+                    }
+                } else {
+                    Icon(imageVector = Search, contentDescription = null)
                 }
-            } else {
-                Icon(imageVector = Search, contentDescription = null)
-            }
-        },
+            },
             onSearch = {
                 scope.launch { searchBarState.animateToCollapsed() }
             },
@@ -61,7 +65,7 @@ fun HomeSearchBar(
             textFieldState = textFieldState,
             trailingIcon = {
                 if (searchBarState.targetValue == SearchBarValue.Expanded) {
-                    IconButton(onClick = { textFieldState.clearText() }) {
+                    IconButton({ textFieldState.clearText() }, IconButtonDefaults.shapes()) {
                         Icon(imageVector = Close, contentDescription = "Clear search")
                     }
                 }

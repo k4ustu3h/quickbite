@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -113,10 +114,10 @@ fun Menu(
                         )
                         if (hasActiveFilters) {
                             Button(
-                                onClick = {
+                                {
                                     dishQuery = ""
                                     vegOnly = false
-                                },
+                                }, ButtonDefaults.shapes()
                             ) {
                                 Text("Clear filters")
                             }
@@ -171,7 +172,7 @@ fun Menu(
                             text = cartUiState.itemTotalPaise.formatAsRupees()
                         )
                     }
-                    Button(modifier = Modifier.weight(1f), onClick = onViewCartClick) {
+                    Button(onViewCartClick, ButtonDefaults.shapes(), Modifier.weight(1f)) {
                         Text("View Cart")
                     }
                 }
@@ -182,8 +183,16 @@ fun Menu(
         AlertDialog(
             onDismissRequest = onDismissRestaurantSwitch,
             title = { Text("The cart already has items from ${cartUiState.restaurantName}") },
-            confirmButton = { Button(onConfirmRestaurantSwitch) { Text("Replace") } },
-            dismissButton = { Button(onDismissRestaurantSwitch) { Text("Cancel") } })
+            confirmButton = {
+                Button(
+                    onConfirmRestaurantSwitch, ButtonDefaults.shapes()
+                ) { Text("Replace") }
+            },
+            dismissButton = {
+                Button(
+                    onDismissRestaurantSwitch, ButtonDefaults.shapes()
+                ) { Text("Cancel") }
+            })
     }
 }
 

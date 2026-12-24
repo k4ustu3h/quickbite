@@ -1,7 +1,9 @@
 package k4ustu3h.quickbite.ui.components.core
 
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -57,7 +59,7 @@ fun QuickBiteAppBar(
                 title = "Cart",
                 actions = {
                     if (!isCartEmpty) {
-                        TextButton(onClick = onClearCart) {
+                        TextButton(onClearCart, ButtonDefaults.shapes()) {
                             Text("Clear")
                         }
                     }
@@ -71,7 +73,7 @@ fun QuickBiteAppBar(
             AppBar(
                 title = if (isScrolled) menuRestaurant?.name.orEmpty() else "",
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onBackClick, IconButtonDefaults.shapes()) {
                         Icon(
                             imageVector = ArrowBack,
                             contentDescription = "Back",

@@ -2,6 +2,7 @@ package k4ustu3h.quickbite.ui.components.core
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -13,8 +14,7 @@ fun FavoriteIconButton(
     isFavorite: Boolean, onClick: () -> Unit, restaurantName: String, modifier: Modifier = Modifier
 ) {
     IconButton(
-        onClick = onClick,
-        modifier = modifier,
+        onClick, IconButtonDefaults.shapes(), modifier
     ) {
         Icon(
             imageVector = if (isFavorite) FavoritesFilled else Favorites,

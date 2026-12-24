@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -61,7 +62,7 @@ fun Home(
                 verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
             ) {
                 Text(text = uiState.message)
-                Button(onClick = onRetry) { Text(text = "Retry") }
+                Button(onRetry, ButtonDefaults.shapes()) { Text(text = "Retry") }
             }
 
             is MenuUiState.Success -> {
@@ -130,7 +131,7 @@ fun Home(
                                 searchTextState.clearText()
                                 pureVegOnly = false
                                 topRatedOnly = false
-                            }) { Text("Clear filters") }
+                            }, ButtonDefaults.shapes()) { Text("Clear filters") }
                         }
                     }
                 } else {

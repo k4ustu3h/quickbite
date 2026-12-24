@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.HorizontalDivider
@@ -68,7 +69,7 @@ fun Cart(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Button(onClick = onBrowseRestaurantsClick) {
+                Button(onBrowseRestaurantsClick, ButtonDefaults.shapes()) {
                     Text(text = "Browse Restaurants")
                 }
             }
@@ -233,7 +234,7 @@ fun Cart(
                             fontWeight = FontWeight.Bold,
                         )
                     }
-                    Button({ showCheckoutSheet = true }) {
+                    Button({ showCheckoutSheet = true }, ButtonDefaults.shapes()) {
                         Text("Place Order")
                     }
                 }
