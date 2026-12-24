@@ -9,15 +9,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,6 +61,8 @@ fun CheckoutBottomSheet(
         val focusManager = LocalFocusManager.current
         val isAddressError = deliveryAddress.isBlank()
 
+        val textFieldState = rememberTextFieldState()
+
         Column(
             Modifier
                 .fillMaxWidth()
@@ -86,11 +91,10 @@ fun CheckoutBottomSheet(
                 )
 
                 OutlinedTextField(
-                    deliveryAddress,
-                    onValueChange = { deliveryAddress = it },
+                    state = textFieldState,
                     modifier = Modifier.fillMaxWidth(),
-                    maxLines = 2,
                     isError = isAddressError,
+                    labelPosition = TextFieldLabelPosition.Inside(),
                     placeholder = { Text("House no., street, landmark") },
                     supportingText = if (isAddressError) {
                         { Text("Enter a delivery address to continue") }
@@ -101,9 +105,9 @@ fun CheckoutBottomSheet(
                         capitalization = KeyboardCapitalization.Words,
                         imeAction = ImeAction.Done,
                     ),
-                    keyboardActions = KeyboardActions(
-                        onDone = { focusManager.clearFocus() },
-                    ),
+                    onKeyboardAction = { focusManager.clearFocus() },
+                    lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 2),
+                    shape = OutlinedTextFieldDefaults.roundedShape,
                 )
             }
             Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
