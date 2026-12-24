@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
@@ -105,6 +105,7 @@ fun DishRow(
         }
 
         Column(
+            Modifier.width(158.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -115,7 +116,8 @@ fun DishRow(
                 error = placeholderPainter,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(100.dp)
+                    .fillMaxWidth()
+                    .height(100.dp)
                     .clip(RoundedCornerShape(12.dp)),
             )
 
@@ -124,7 +126,7 @@ fun DishRow(
                     onClick = onAddClick,
                     ButtonDefaults.shapes(),
                     contentPadding = PaddingValues(horizontal = 16.dp),
-                    modifier = Modifier.width(100.dp),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(text = "ADD")
                 }
