@@ -34,12 +34,14 @@ import k4ustu3h.quickbite.viewmodel.CartViewModel
 import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
 import k4ustu3h.quickbite.viewmodel.MenuUiState
 import k4ustu3h.quickbite.viewmodel.MenuViewModel
+import k4ustu3h.quickbite.viewmodel.OrdersViewModel
 
 @Composable
 fun QuickBite(
     menuViewModel: MenuViewModel = viewModel(),
     cartViewModel: CartViewModel = viewModel(),
     favoritesViewModel: FavoritesViewModel = viewModel(),
+    ordersViewModel: OrdersViewModel = viewModel()
 ) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -170,7 +172,16 @@ fun QuickBite(
                     },
                     onDecrementDish = cartViewModel::decrementDish,
                     onIncrementDish = cartViewModel::incrementDish,
-                    onPlaceOrderClick = {},
+                    onConfirmOrder = { address, paymentMethod ->
+                        val order = ordersViewModel.placeOrder(
+                            cartUiState = cartUiState,
+                            deliveryAddress = address,
+                            paymentMethod = paymentMethod,
+                        )
+                        if (order != null) {
+                            cartViewModel.clearCart()
+                        }
+                    },
                     onRestaurantClick = { restaurantId ->
                         navController.navigate(MenuRoute(restaurantId))
                     },

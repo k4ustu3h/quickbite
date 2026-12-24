@@ -18,6 +18,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -25,7 +29,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.data.model.CartItem
 import k4ustu3h.quickbite.data.model.Dish
+import k4ustu3h.quickbite.data.model.PaymentMethod
 import k4ustu3h.quickbite.ui.components.cart.BillRow
+import k4ustu3h.quickbite.ui.components.cart.CheckoutBottomSheet
 import k4ustu3h.quickbite.ui.components.core.QuantityStepper
 import k4ustu3h.quickbite.ui.components.core.VegMarker
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
@@ -36,11 +42,13 @@ import k4ustu3h.quickbite.viewmodel.CartUiState
 fun Cart(
     cartUiState: CartUiState,
     onBrowseRestaurantsClick: () -> Unit,
+    onConfirmOrder: (deliveryAddress: String, paymentMethod: PaymentMethod) -> Unit,
     onDecrementDish: (String) -> Unit,
     onIncrementDish: (String) -> Unit,
-    onPlaceOrderClick: () -> Unit,
     onRestaurantClick: (String) -> Unit
 ) {
+    var showCheckoutSheet by rememberSaveable { mutableStateOf(false) }
+
     Column(modifier = Modifier.fillMaxSize()) {
         if (cartUiState.isEmpty) {
             Column(
@@ -225,12 +233,24 @@ fun Cart(
                             fontWeight = FontWeight.Bold,
                         )
                     }
-                    Button(onClick = onPlaceOrderClick) {
+                    Button({ showCheckoutSheet = true }) {
                         Text("Place Order")
                     }
                 }
             }
         }
+    }
+    if (showCheckoutSheet && !cartUiState.isEmpty) {
+        CheckoutBottomSheet(
+            restaurantName = cartUiState.restaurantName.orEmpty(),
+            itemCount = cartUiState.totalItemCount,
+            grandTotalPaise = cartUiState.grandTotalPaise,
+            onDismiss = { showCheckoutSheet = false },
+            onConfirmOrder = { address, paymentMethod ->
+                showCheckoutSheet = false
+                onConfirmOrder(address, paymentMethod)
+            },
+        )
     }
 }
 
@@ -241,9 +261,9 @@ private fun EmptyCartPreview() {
         Cart(
             cartUiState = CartUiState(),
             onBrowseRestaurantsClick = {},
+            onConfirmOrder = { _, _ -> },
             onDecrementDish = {},
             onIncrementDish = {},
-            onPlaceOrderClick = {},
             onRestaurantClick = {},
         )
     }
@@ -289,9 +309,9 @@ private fun PopulatedCartPreview() {
                 ),
             ),
             onBrowseRestaurantsClick = {},
+            onConfirmOrder = { _, _ -> },
             onDecrementDish = {},
             onIncrementDish = {},
-            onPlaceOrderClick = {},
             onRestaurantClick = {},
         )
     }
