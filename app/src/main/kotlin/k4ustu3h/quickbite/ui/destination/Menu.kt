@@ -16,6 +16,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -189,7 +190,7 @@ fun Menu(
                 ) { Text("Replace") }
             },
             dismissButton = {
-                Button(
+                OutlinedButton(
                     onDismissRestaurantSwitch, ButtonDefaults.shapes()
                 ) { Text("Cancel") }
             })
