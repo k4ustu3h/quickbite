@@ -55,13 +55,11 @@ fun CheckoutBottomSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         modifier = modifier
     ) {
-        var deliveryAddress by rememberSaveable { mutableStateOf("Vijay Nagar, Jabalpur") }
+        val textFieldState = rememberTextFieldState(initialText = "Vijay Nagar, Jabalpur")
         var selectedPayment by rememberSaveable { mutableStateOf(PaymentMethod.UPI) }
 
         val focusManager = LocalFocusManager.current
-        val isAddressError = deliveryAddress.isBlank()
-
-        val textFieldState = rememberTextFieldState()
+        val isAddressError = textFieldState.text.isBlank()
 
         Column(
             Modifier
@@ -135,9 +133,9 @@ fun CheckoutBottomSheet(
                 }
             }
             Button(
-                { onConfirmOrder(deliveryAddress.trim(), selectedPayment) },
+                { onConfirmOrder(textFieldState.text.toString().trim(), selectedPayment) },
                 Modifier.fillMaxWidth(),
-                deliveryAddress.isNotBlank()
+                !isAddressError
             ) { Text("Confirm Order · ${grandTotalPaise.formatAsRupees()}") }
         }
     }
