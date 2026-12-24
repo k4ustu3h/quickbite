@@ -1,19 +1,22 @@
 package k4ustu3h.quickbite.ui.components.core
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.ShapeDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.ui.theme.icon.Add
 import k4ustu3h.quickbite.ui.theme.icon.Remove
@@ -22,28 +25,69 @@ import k4ustu3h.quickbite.ui.theme.icon.Remove
 fun QuantityStepper(
     quantity: Int, onDecrement: () -> Unit, onIncrement: () -> Unit, modifier: Modifier = Modifier
 ) {
-    Surface(
-        color = MaterialTheme.colorScheme.primaryContainer,
-        shape = CircleShape,
-        modifier = Modifier
-            .height(40.dp)
-            .width(100.dp)
+    val decInteraction = remember { MutableInteractionSource() }
+    val countInteraction = remember { MutableInteractionSource() }
+    val incInteraction = remember { MutableInteractionSource() }
+
+    ButtonGroup(
+        {},
+        modifier,
+        ButtonGroupDefaults.ExpandedRatio,
+        Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+        Alignment.CenterVertically,
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            IconButton(onClick = onDecrement) {
-                Icon(
-                    imageVector = Remove, contentDescription = "Decrease quantity"
-                )
-            }
-            Text(text = quantity.toString(), fontWeight = FontWeight.SemiBold)
-            IconButton(onClick = onIncrement) {
-                Icon(
-                    imageVector = Add, contentDescription = "Increase quantity"
-                )
-            }
-        }
+        customItem(
+            {
+                FilledTonalIconButton(
+                    onDecrement,
+                    IconButtonDefaults.shapes(
+                        ButtonGroupDefaults.connectedLeadingButtonShape,
+                        ShapeDefaults.ExtraSmall,
+                    ),
+                    Modifier.animateWidth(decInteraction),
+                    interactionSource = decInteraction,
+                ) {
+                    Icon(Remove, "Decrease")
+                }
+            },
+            {},
+        )
+
+        customItem(
+            {
+                FilledTonalButton(
+                    {},
+                    ButtonDefaults.shapes(
+                        ShapeDefaults.Small,
+                        ShapeDefaults.ExtraSmall,
+                    ),
+                    Modifier
+                        .widthIn(min = 40.dp)
+                        .animateWidth(countInteraction),
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    interactionSource = countInteraction,
+                ) {
+                    Text(quantity.toString())
+                }
+            },
+            {},
+        )
+
+        customItem(
+            {
+                FilledTonalIconButton(
+                    onIncrement,
+                    IconButtonDefaults.shapes(
+                        ButtonGroupDefaults.connectedTrailingButtonShape,
+                        ShapeDefaults.ExtraSmall,
+                    ),
+                    Modifier.animateWidth(incInteraction),
+                    interactionSource = incInteraction,
+                ) {
+                    Icon(Add, "Increase")
+                }
+            },
+            {},
+        )
     }
 }
