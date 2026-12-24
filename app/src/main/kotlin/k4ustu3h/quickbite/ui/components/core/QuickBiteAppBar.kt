@@ -1,11 +1,11 @@
 package k4ustu3h.quickbite.ui.components.core
 
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -59,7 +59,7 @@ fun QuickBiteAppBar(
                 title = "Cart",
                 actions = {
                     if (!isCartEmpty) {
-                        TextButton(onClearCart, ButtonDefaults.shapes()) {
+                        FilledTonalButton(onClearCart, ButtonDefaults.shapes()) {
                             Text("Clear")
                         }
                     }
