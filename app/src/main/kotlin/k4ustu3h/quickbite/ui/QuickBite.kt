@@ -22,6 +22,7 @@ import k4ustu3h.quickbite.navigation.CartRoute
 import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
+import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
 import k4ustu3h.quickbite.ui.components.core.QuickBiteAppBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteBottomBar
@@ -30,6 +31,7 @@ import k4ustu3h.quickbite.ui.destination.Cart
 import k4ustu3h.quickbite.ui.destination.Favorites
 import k4ustu3h.quickbite.ui.destination.Home
 import k4ustu3h.quickbite.ui.destination.Menu
+import k4ustu3h.quickbite.ui.destination.OrderConfirmation
 import k4ustu3h.quickbite.viewmodel.CartViewModel
 import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
 import k4ustu3h.quickbite.viewmodel.MenuUiState
@@ -82,6 +84,9 @@ fun QuickBite(
     } else {
         null
     }
+
+    val orders by ordersViewModel.orders.collectAsStateWithLifecycle()
+    val latestOrder by ordersViewModel.latestOrder.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -180,6 +185,9 @@ fun QuickBite(
                         )
                         if (order != null) {
                             cartViewModel.clearCart()
+                            navController.navigate(OrderConfirmationRoute(order.id)) {
+                                popUpTo<CartRoute> { inclusive = true }
+                            }
                         }
                     },
                     onRestaurantClick = { restaurantId ->
@@ -208,6 +216,18 @@ fun QuickBite(
                                 restoreState = true
                             }
                         })
+                }
+            }
+            composable<OrderConfirmationRoute> { entry ->
+                val args = entry.toRoute<OrderConfirmationRoute>()
+                val order = orders.find { it.id == args.orderId }
+                    ?: latestOrder?.takeIf { it.id == args.orderId }
+                if (order != null) {
+                    OrderConfirmation(
+                        order,
+                        { navigateToTab(HomeRoute) },
+                        {},
+                    )
                 }
             }
         }

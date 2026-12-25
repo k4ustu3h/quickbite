@@ -18,7 +18,9 @@ import k4ustu3h.quickbite.navigation.CartRoute
 import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
+import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
+import k4ustu3h.quickbite.ui.theme.icon.Close
 
 
 @Composable
@@ -89,6 +91,19 @@ fun QuickBiteAppBar(
                 },
                 scrollBehavior = scrollBehavior,
                 modifier = modifier,
+            )
+        }
+
+        currentDestination.hasRoute<OrderConfirmationRoute>() -> {
+            AppBar(
+                "Order Confirmed", modifier, navigationIcon = {
+                    IconButton(onBackClick, IconButtonDefaults.shapes()) {
+                        Icon(
+                            imageVector = Close,
+                            contentDescription = "Close",
+                        )
+                    }
+                }, scrollBehavior = scrollBehavior
             )
         }
     }
