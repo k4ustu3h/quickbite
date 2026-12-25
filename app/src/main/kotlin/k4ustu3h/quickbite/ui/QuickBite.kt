@@ -2,11 +2,19 @@ package k4ustu3h.quickbite.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -18,11 +26,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import k4ustu3h.quickbite.data.model.Order
+import k4ustu3h.quickbite.data.model.Restaurant
 import k4ustu3h.quickbite.navigation.CartRoute
 import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
+import k4ustu3h.quickbite.navigation.OrdersRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
 import k4ustu3h.quickbite.ui.components.core.QuickBiteAppBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteBottomBar
@@ -32,6 +43,7 @@ import k4ustu3h.quickbite.ui.destination.Favorites
 import k4ustu3h.quickbite.ui.destination.Home
 import k4ustu3h.quickbite.ui.destination.Menu
 import k4ustu3h.quickbite.ui.destination.OrderConfirmation
+import k4ustu3h.quickbite.ui.destination.Orders
 import k4ustu3h.quickbite.viewmodel.CartViewModel
 import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
 import k4ustu3h.quickbite.viewmodel.MenuUiState
@@ -88,6 +100,12 @@ fun QuickBite(
     val orders by ordersViewModel.orders.collectAsStateWithLifecycle()
     val latestOrder by ordersViewModel.latestOrder.collectAsStateWithLifecycle()
 
+    val navigateToOrders: () -> Unit = {
+        navController.navigate(OrdersRoute) {
+            launchSingleTop = true
+        }
+    }
+
     Scaffold(
         topBar = {
         QuickBiteAppBar(
@@ -97,6 +115,7 @@ fun QuickBite(
             isMenuRestaurantFavorite = currentMenuRestaurant != null && currentMenuRestaurant.id in favoritesIds,
             menuRestaurant = currentMenuRestaurant,
             onBackClick = { navController.navigateUp() },
+            onAvatarClick = navigateToOrders,
             onClearCart = cartViewModel::clearCart,
             onToggleMenuFavorite = {
                 currentMenuRestaurant?.let {
@@ -150,6 +169,56 @@ fun QuickBite(
                             MenuRoute(restaurantId)
                         )
                     })
+            }
+            composable<OrdersRoute> {
+                var pendingReorder by remember { mutableStateOf<Pair<Restaurant, Order>?>(null) }
+
+                Orders(orders, { orderId ->
+                    navController.navigate(OrderConfirmationRoute(orderId))
+                }, { order ->
+                    val restaurant =
+                        (menuUiState as? MenuUiState.Success)?.menuData?.restaurants?.find { it.id == order.restaurantId }
+                            ?: return@Orders
+
+                    if (cartUiState.items.isNotEmpty() && cartUiState.restaurantId != restaurant.id) {
+                        pendingReorder = restaurant to order
+                    } else {
+                        cartViewModel.reorder(restaurant, order)
+                        navigateToTab(CartRoute)
+                    }
+                }, { navigateToTab(HomeRoute) })
+
+                pendingReorder?.let { [restaurant, order] ->
+                    AlertDialog(
+                        { pendingReorder = null },
+                        title = { Text("Replace cart items?") },
+                        text = {
+                            Text(
+                                "Your cart contains items from ${cartUiState.restaurantName}. " + "Reordering will replace them with items from ${restaurant.name}."
+                            )
+                        },
+                        confirmButton = {
+                            Button(
+                                {
+                                    cartViewModel.reorder(restaurant, order)
+                                    pendingReorder = null
+                                    navigateToTab(CartRoute)
+                                },
+                                ButtonDefaults.shapes(),
+                            ) {
+                                Text("Replace")
+                            }
+                        },
+                        dismissButton = {
+                            OutlinedButton(
+                                { pendingReorder = null },
+                                ButtonDefaults.shapes(),
+                            ) {
+                                Text("Cancel")
+                            }
+                        },
+                    )
+                }
             }
             composable<FavoritesRoute> {
                 Favorites(
@@ -226,7 +295,14 @@ fun QuickBite(
                     OrderConfirmation(
                         order,
                         { navigateToTab(HomeRoute) },
-                        {},
+                        {
+                            if (!navController.popBackStack<OrdersRoute>(false)) {
+                                navController.navigate(OrdersRoute) {
+                                    popUpTo<OrderConfirmationRoute> { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            }
+                        },
                     )
                 }
             }

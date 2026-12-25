@@ -3,6 +3,7 @@ package k4ustu3h.quickbite.viewmodel
 import androidx.lifecycle.ViewModel
 import k4ustu3h.quickbite.data.model.CartItem
 import k4ustu3h.quickbite.data.model.Dish
+import k4ustu3h.quickbite.data.model.Order
 import k4ustu3h.quickbite.data.model.PendingRestaurantSwitch
 import k4ustu3h.quickbite.data.model.Restaurant
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -87,5 +88,20 @@ class CartViewModel : ViewModel() {
 
     fun clearCart() {
         _uiState.value = CartUiState()
+    }
+
+    fun reorder(restaurant: Restaurant, order: Order) {
+        val dishesById = restaurant.dishes.associateBy { it.id }
+        val restoredItems = order.items.mapNotNull { orderItem ->
+            val dish = dishesById[orderItem.dishId] ?: return@mapNotNull null
+            CartItem(dish, orderItem.quantity)
+        }
+        if (restoredItems.isEmpty()) return
+
+        _uiState.value = CartUiState(
+            restaurant.id,
+            restaurant.name,
+            restoredItems,
+        )
     }
 }

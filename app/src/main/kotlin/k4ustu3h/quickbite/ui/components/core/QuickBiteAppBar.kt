@@ -19,6 +19,7 @@ import k4ustu3h.quickbite.navigation.FavoritesRoute
 import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
+import k4ustu3h.quickbite.navigation.OrdersRoute
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Close
 
@@ -30,6 +31,7 @@ fun QuickBiteAppBar(
     isCartEmpty: Boolean,
     menuRestaurant: Restaurant?,
     isMenuRestaurantFavorite: Boolean,
+    onAvatarClick: () -> Unit,
     onBackClick: () -> Unit,
     onClearCart: () -> Unit,
     onToggleMenuFavorite: () -> Unit,
@@ -42,9 +44,23 @@ fun QuickBiteAppBar(
         currentDestination == null || currentDestination.hasRoute<HomeRoute>() -> {
             AppBar(
                 title = stringResource(R.string.app_name),
+                actions = { Avatar(onAvatarClick) },
                 subtitle = city,
                 scrollBehavior = scrollBehavior,
                 modifier = modifier,
+            )
+        }
+
+        currentDestination.hasRoute<OrdersRoute>() -> {
+            AppBar(
+                "Orders", navigationIcon = {
+                    IconButton(onBackClick, IconButtonDefaults.shapes()) {
+                        Icon(
+                            imageVector = ArrowBack,
+                            contentDescription = "Back",
+                        )
+                    }
+                }, scrollBehavior = scrollBehavior, modifier = modifier
             )
         }
 
