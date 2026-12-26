@@ -11,10 +11,15 @@ import k4ustu3h.quickbite.ui.theme.icon.FavoritesFilled
 
 @Composable
 fun FavoriteIconButton(
-    isFavorite: Boolean, onClick: () -> Unit, restaurantName: String, modifier: Modifier = Modifier
+    isFavorite: Boolean,
+    onClick: () -> Unit,
+    restaurantName: String,
+    modifier: Modifier = Modifier,
 ) {
     IconButton(
-        onClick, IconButtonDefaults.shapes(), modifier
+        onClick,
+        IconButtonDefaults.shapes(),
+        modifier,
     ) {
         Icon(
             imageVector = if (isFavorite) FavoritesFilled else Favorites,

@@ -16,7 +16,7 @@ val Favorites: ImageVector
             defaultWidth = 24.dp,
             defaultHeight = 24.dp,
             viewportWidth = 24f,
-            viewportHeight = 24f
+            viewportHeight = 24f,
         ).apply {
             path(fill = SolidColor(Color.Black)) {
                 moveTo(11.29f, 20.2f)

@@ -52,10 +52,11 @@ import k4ustu3h.quickbite.viewmodel.OrdersViewModel
 
 @Composable
 fun QuickBite(
+    modifier: Modifier = Modifier,
     menuViewModel: MenuViewModel = viewModel(),
     cartViewModel: CartViewModel = viewModel(),
     favoritesViewModel: FavoritesViewModel = viewModel(),
-    ordersViewModel: OrdersViewModel = viewModel()
+    ordersViewModel: OrdersViewModel = viewModel(),
 ) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -108,55 +109,57 @@ fun QuickBite(
 
     Scaffold(
         topBar = {
-        QuickBiteAppBar(
-            city = city,
-            currentDestination = currentDestination,
-            isCartEmpty = cartUiState.isEmpty,
-            isMenuRestaurantFavorite = currentMenuRestaurant != null && currentMenuRestaurant.id in favoritesIds,
-            menuRestaurant = currentMenuRestaurant,
-            onBackClick = { navController.navigateUp() },
-            onAvatarClick = navigateToOrders,
-            onClearCart = cartViewModel::clearCart,
-            onToggleMenuFavorite = {
-                currentMenuRestaurant?.let {
-                    favoritesViewModel.toggleFavorite(
-                        it.id
-                    )
-                }
-            },
-            scrollBehavior = scrollBehavior
-        )
-    }, bottomBar = {
-        if (selectedTab != null) {
-            QuickBiteBottomBar(
-                cartItemCount = cartUiState.totalItemCount,
-                selectedTab = selectedTab,
-                onTabSelected = { tab ->
-                    val route: QuickBiteRoute = when (tab) {
-                        QuickBiteTab.HOME -> HomeRoute
-                        QuickBiteTab.FAVORITES -> FavoritesRoute
-                        QuickBiteTab.CART -> CartRoute
-                    }
-                    navController.navigate(route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
+            QuickBiteAppBar(
+                city = city,
+                currentDestination = currentDestination,
+                isCartEmpty = cartUiState.isEmpty,
+                isMenuRestaurantFavorite = currentMenuRestaurant != null && currentMenuRestaurant.id in favoritesIds,
+                menuRestaurant = currentMenuRestaurant,
+                onBackClick = { navController.navigateUp() },
+                onAvatarClick = navigateToOrders,
+                onClearCart = cartViewModel::clearCart,
+                onToggleMenuFavorite = {
+                    currentMenuRestaurant?.let {
+                        favoritesViewModel.toggleFavorite(
+                            it.id,
+                        )
                     }
                 },
+                scrollBehavior = scrollBehavior,
             )
-        }
-    }, modifier = Modifier
+        },
+        bottomBar = {
+            if (selectedTab != null) {
+                QuickBiteBottomBar(
+                    cartItemCount = cartUiState.totalItemCount,
+                    selectedTab = selectedTab,
+                    onTabSelect = { tab ->
+                        val route: QuickBiteRoute = when (tab) {
+                            QuickBiteTab.HOME -> HomeRoute
+                            QuickBiteTab.FAVORITES -> FavoritesRoute
+                            QuickBiteTab.CART -> CartRoute
+                        }
+                        navController.navigate(route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                )
+            }
+        },
+        modifier = modifier
             .fillMaxSize()
-            .nestedScroll(scrollBehavior.nestedScrollConnection)
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
     ) { innerPadding ->
         NavHost(
             navController = navController,
             startDestination = HomeRoute,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .padding(innerPadding),
         ) {
             composable<HomeRoute> {
                 Home(
@@ -166,35 +169,41 @@ fun QuickBite(
                     onRetry = menuViewModel::loadMenu,
                     onRestaurantClick = { restaurantId ->
                         navController.navigate(
-                            MenuRoute(restaurantId)
+                            MenuRoute(restaurantId),
                         )
-                    })
+                    },
+                )
             }
             composable<OrdersRoute> {
                 var pendingReorder by remember { mutableStateOf<Pair<Restaurant, Order>?>(null) }
 
-                Orders(orders, { orderId ->
-                    navController.navigate(OrderConfirmationRoute(orderId))
-                }, { order ->
-                    val restaurant =
-                        (menuUiState as? MenuUiState.Success)?.menuData?.restaurants?.find { it.id == order.restaurantId }
-                            ?: return@Orders
+                Orders(
+                    orders,
+                    { orderId ->
+                        navController.navigate(OrderConfirmationRoute(orderId))
+                    },
+                    { order ->
+                        val restaurant =
+                            (menuUiState as? MenuUiState.Success)?.menuData?.restaurants?.find { it.id == order.restaurantId }
+                                ?: return@Orders
 
-                    if (cartUiState.items.isNotEmpty() && cartUiState.restaurantId != restaurant.id) {
-                        pendingReorder = restaurant to order
-                    } else {
-                        cartViewModel.reorder(restaurant, order)
-                        navigateToTab(CartRoute)
-                    }
-                }, { navigateToTab(HomeRoute) })
+                        if (cartUiState.items.isNotEmpty() && cartUiState.restaurantId != restaurant.id) {
+                            pendingReorder = restaurant to order
+                        } else {
+                            cartViewModel.reorder(restaurant, order)
+                            navigateToTab(CartRoute)
+                        }
+                    },
+                    { navigateToTab(HomeRoute) },
+                )
 
-                pendingReorder?.let { [restaurant, order] ->
+                pendingReorder?.let { (restaurant, order) ->
                     AlertDialog(
                         { pendingReorder = null },
                         title = { Text("Replace cart items?") },
                         text = {
                             Text(
-                                "Your cart contains items from ${cartUiState.restaurantName}. " + "Reordering will replace them with items from ${restaurant.name}."
+                                "Your cart contains items from ${cartUiState.restaurantName}. " + "Reordering will replace them with items from ${restaurant.name}.",
                             )
                         },
                         confirmButton = {
@@ -284,7 +293,8 @@ fun QuickBite(
                                 launchSingleTop = true
                                 restoreState = true
                             }
-                        })
+                        },
+                    )
                 }
             }
             composable<OrderConfirmationRoute> { entry ->

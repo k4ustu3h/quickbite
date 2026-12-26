@@ -13,5 +13,5 @@ data class Order(
     val grandTotalPaise: Int,
     val deliveryAddress: String,
     val paymentMethod: PaymentMethod,
-    val placedAtMillis: Long
+    val placedAtMillis: Long,
 )

@@ -14,5 +14,5 @@ data class Restaurant(
     val area: String,
     val imageUrl: String,
     val isPureVeg: Boolean,
-    val dishes: List<Dish>
+    val dishes: List<Dish>,
 )

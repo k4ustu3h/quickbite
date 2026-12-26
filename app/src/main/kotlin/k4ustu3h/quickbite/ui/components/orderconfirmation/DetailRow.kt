@@ -12,18 +12,23 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun DetailRow(
-    label: String, value: String, modifier: Modifier = Modifier
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier.fillMaxWidth(), Arrangement.spacedBy(2.dp)
+        modifier.fillMaxWidth(),
+        Arrangement.spacedBy(2.dp),
     ) {
         Text(
             label,
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium
+            value,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Medium,
         )
     }
 }

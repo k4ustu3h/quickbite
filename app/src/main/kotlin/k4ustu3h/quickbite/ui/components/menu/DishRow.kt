@@ -35,10 +35,10 @@ import k4ustu3h.quickbite.util.formatAsRupees
 fun DishRow(
     dish: Dish,
     onAddClick: () -> Unit,
-    modifier: Modifier = Modifier,
     onDecrementClick: () -> Unit,
     onIncrementClick: () -> Unit,
     quantity: Int,
+    modifier: Modifier = Modifier,
 ) {
     val placeholderColor = MaterialTheme.colorScheme.surfaceVariant
     val placeholderPainter = remember(placeholderColor) { ColorPainter(placeholderColor) }
@@ -157,7 +157,7 @@ private fun DishRowPreview() {
                 onAddClick = {},
                 onDecrementClick = {},
                 onIncrementClick = {},
-                quantity = 2
+                quantity = 2,
             )
             DishRow(
                 dish = Dish(
@@ -174,7 +174,7 @@ private fun DishRowPreview() {
                 onAddClick = {},
                 onDecrementClick = {},
                 onIncrementClick = {},
-                quantity = 0
+                quantity = 0,
             )
         }
     }

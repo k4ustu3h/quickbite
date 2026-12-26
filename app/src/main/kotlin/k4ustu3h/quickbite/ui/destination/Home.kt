@@ -38,7 +38,8 @@ fun Home(
     onFavoriteClick: (String) -> Unit,
     onRestaurantClick: (String) -> Unit,
     onRetry: () -> Unit,
-    uiState: MenuUiState
+    uiState: MenuUiState,
+    modifier: Modifier = Modifier,
 ) {
     val city = (uiState as? MenuUiState.Success)?.menuData?.city ?: ""
 
@@ -49,7 +50,8 @@ fun Home(
     Column(modifier = Modifier.fillMaxSize()) {
         when (uiState) {
             MenuUiState.Loading -> Box(
-                modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
             ) {
                 CircularProgressIndicator()
             }
@@ -59,7 +61,7 @@ fun Home(
                     .fillMaxSize()
                     .padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
             ) {
                 Text(text = uiState.message)
                 Button(onRetry, ButtonDefaults.shapes()) { Text(text = "Retry") }
@@ -70,16 +72,22 @@ fun Home(
                 val hasActiveFilters = query.isNotEmpty() || pureVegOnly || topRatedOnly
 
                 val filteredRestaurants = remember(
-                    uiState.menuData.restaurants, query, pureVegOnly, topRatedOnly
+                    uiState.menuData.restaurants,
+                    query,
+                    pureVegOnly,
+                    topRatedOnly,
                 ) {
                     uiState.menuData.restaurants.filter { restaurant ->
                         val matchesQuery = query.isEmpty() || restaurant.name.contains(
-                            query, true
+                            query,
+                            true,
                         ) || restaurant.area.contains(
-                            query, true
+                            query,
+                            true,
                         ) || restaurant.cuisines.any {
                             it.contains(
-                                query, true
+                                query,
+                                true,
                             )
                         } || restaurant.dishes.any { it.name.contains(query, true) }
 
@@ -94,7 +102,7 @@ fun Home(
                     modifier = Modifier.padding(horizontal = 16.dp),
                     onRestaurantClick = onRestaurantClick,
                     restaurants = uiState.menuData.restaurants,
-                    textFieldState = searchTextState
+                    textFieldState = searchTextState,
                 )
 
                 HomeFilterRow(
@@ -102,7 +110,7 @@ fun Home(
                     onPureVegToggle = { pureVegOnly = !pureVegOnly },
                     onTopRatedToggle = { topRatedOnly = !topRatedOnly },
                     pureVegOnly = pureVegOnly,
-                    topRatedOnly = topRatedOnly
+                    topRatedOnly = topRatedOnly,
                 )
                 if (filteredRestaurants.isEmpty()) {
                     Column(
@@ -112,19 +120,20 @@ fun Home(
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(
-                            12.dp, Alignment.CenterVertically
-                        )
+                            12.dp,
+                            Alignment.CenterVertically,
+                        ),
                     ) {
                         Text(
                             fontWeight = FontWeight.SemiBold,
                             style = MaterialTheme.typography.titleMedium,
-                            text = "No matching restaurants"
+                            text = "No matching restaurants",
                         )
                         Text(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodyMedium,
                             text = "Try a different search or clear your filters.",
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
                         )
                         if (hasActiveFilters) {
                             Button({
@@ -140,16 +149,15 @@ fun Home(
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        items(
-                            items = filteredRestaurants, key = { it.id }) { restaurant ->
+                        items(items = filteredRestaurants, key = { it.id }) { restaurant ->
                             RestaurantCard(
                                 isFavorite = restaurant.id in favoritesIds,
                                 modifier = Modifier.animateItem(),
                                 onClick = { onRestaurantClick(restaurant.id) },
                                 onFavoriteClick = { onFavoriteClick(restaurant.id) },
-                                restaurant = restaurant
+                                restaurant = restaurant,
                             )
                         }
                     }

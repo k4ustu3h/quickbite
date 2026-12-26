@@ -20,20 +20,21 @@ fun HomeFilterRow(
     onTopRatedToggle: () -> Unit,
     pureVegOnly: Boolean,
     topRatedOnly: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         FilterChip(
             label = { Text("Pure Veg") },
             leadingIcon = { VegMarker(isVeg = true) },
             onClick = onPureVegToggle,
             selected = pureVegOnly,
-            shapes = FilterChipDefaults.shapes()
+            shapes = FilterChipDefaults.shapes(),
         )
         FilterChip(
             label = {
@@ -41,7 +42,7 @@ fun HomeFilterRow(
             },
             onClick = onTopRatedToggle,
             selected = topRatedOnly,
-            shapes = FilterChipDefaults.shapes()
+            shapes = FilterChipDefaults.shapes(),
         )
     }
 }

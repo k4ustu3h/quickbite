@@ -33,22 +33,26 @@ fun OrderCard(
     order: Order,
     onReorderClick: () -> Unit,
     onOrderClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val visibleItems = order.items.take(MAX_PREVIEW_ITEMS)
     val remainingCount = (order.items.size - visibleItems.size).coerceAtLeast(0)
 
     Card(
-        onOrderClick, modifier.fillMaxWidth()
+        onOrderClick,
+        modifier.fillMaxWidth(),
     ) {
         Column(
             Modifier
                 .fillMaxWidth()
-                .padding(16.dp), Arrangement.spacedBy(12.dp)
+                .padding(16.dp),
+            Arrangement.spacedBy(12.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(
-                    Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically
+                    Modifier.fillMaxWidth(),
+                    Arrangement.SpaceBetween,
+                    Alignment.CenterVertically,
                 ) {
                     Text(
                         order.restaurantName,
@@ -58,19 +62,19 @@ fun OrderCard(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         order.grandTotalPaise.formatAsRupees(),
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                 }
 
                 Text(
                     "${order.id} · ${order.placedAtMillis.formatOrderTimestamp()}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
@@ -79,14 +83,14 @@ fun OrderCard(
                     Row(
                         Modifier.fillMaxWidth(),
                         Arrangement.spacedBy(8.dp),
-                        Alignment.CenterVertically
+                        Alignment.CenterVertically,
                     ) {
                         VegMarker(item.isVeg)
                         Text(
                             "${item.quantity} × ${item.name}",
                             style = MaterialTheme.typography.bodyMedium,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -95,7 +99,7 @@ fun OrderCard(
                     Text(
                         "+$remainingCount more ${if (remainingCount == 1) "item" else "items"}",
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -103,16 +107,19 @@ fun OrderCard(
             HorizontalDivider()
 
             Row(
-                Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically
+                Modifier.fillMaxWidth(),
+                Arrangement.SpaceBetween,
+                Alignment.CenterVertically,
             ) {
                 Text(
                     order.paymentMethod.label,
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 FilledTonalButton(
-                    onReorderClick, ButtonDefaults.shapes()
+                    onReorderClick,
+                    ButtonDefaults.shapes(),
                 ) {
                     Text("Reorder")
                 }
@@ -127,13 +134,18 @@ private fun OrderCardPreview() {
     QuickBiteTheme {
         OrderCard(
             Order(
-            "QB-4821", "res_1", "Biryani Junction", listOf(
-                OrderItem("dsh_1001", "Veg Dum Biryani", 24900, true, 2),
-                OrderItem("dsh_1006", "Double Ka Meetha", 11000, true, 1),
-                OrderItem("dsh_1008", "Paneer 65", 19900, true, 1),
-                OrderItem("dsh_1009", "Masala Chaas", 6000, true, 2)
-            ), 92700, 0, 97335, "Vijay Nagar, Jabalpur", PaymentMethod.UPI, 1_766_680_000_000L
-        ), {}, {}, Modifier.padding(16.dp)
+                "QB-4821", "res_1", "Biryani Junction",
+                listOf(
+                    OrderItem("dsh_1001", "Veg Dum Biryani", 24900, true, 2),
+                    OrderItem("dsh_1006", "Double Ka Meetha", 11000, true, 1),
+                    OrderItem("dsh_1008", "Paneer 65", 19900, true, 1),
+                    OrderItem("dsh_1009", "Masala Chaas", 6000, true, 2),
+                ),
+                92700, 0, 97335, "Vijay Nagar, Jabalpur", PaymentMethod.UPI, 1_766_680_000_000L,
+            ),
+            {},
+            {},
+            Modifier.padding(16.dp),
         )
     }
 }

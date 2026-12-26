@@ -32,7 +32,7 @@ fun HomeSearchBar(
     onRestaurantClick: (String) -> Unit,
     restaurants: List<Restaurant>,
     textFieldState: TextFieldState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val searchBarState = rememberSearchBarState()
     val scope = rememberCoroutineScope()
@@ -43,7 +43,7 @@ fun HomeSearchBar(
                 if (searchBarState.currentValue == SearchBarValue.Expanded) {
                     IconButton(
                         { scope.launch { searchBarState.animateToCollapsed() } },
-                        IconButtonDefaults.shapes()
+                        IconButtonDefaults.shapes(),
                     ) {
                         Icon(imageVector = ArrowBack, contentDescription = "Back")
                     }
@@ -58,7 +58,7 @@ fun HomeSearchBar(
                 Text(
                     "Search restaurants, cuisines, or dishes",
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             },
             searchBarState = searchBarState,
@@ -69,7 +69,8 @@ fun HomeSearchBar(
                         Icon(imageVector = Close, contentDescription = "Clear search")
                     }
                 }
-            })
+            },
+        )
     }
 
     SearchBar(
@@ -79,21 +80,28 @@ fun HomeSearchBar(
     )
 
     ExpandedFullScreenSearchBar(
-        inputField = inputField, state = searchBarState
+        inputField = inputField,
+        state = searchBarState,
     ) {
         val query = textFieldState.text.toString().trim()
         val matches = remember(restaurants, query) {
-            if (query.isEmpty()) emptyList()
-            else restaurants.filter { restaurant ->
-                restaurant.name.contains(
-                    query, ignoreCase = true
-                ) || restaurant.area.contains(
-                    query, ignoreCase = true
-                ) || restaurant.cuisines.any {
-                    it.contains(
-                        query, ignoreCase = true
-                    )
-                } || restaurant.dishes.any { it.name.contains(query, ignoreCase = true) }
+            if (query.isEmpty()) {
+                emptyList()
+            } else {
+                restaurants.filter { restaurant ->
+                    restaurant.name.contains(
+                        query,
+                        ignoreCase = true,
+                    ) || restaurant.area.contains(
+                        query,
+                        ignoreCase = true,
+                    ) || restaurant.cuisines.any {
+                        it.contains(
+                            query,
+                            ignoreCase = true,
+                        )
+                    } || restaurant.dishes.any { it.name.contains(query, ignoreCase = true) }
+                }
             }
         }
         LazyColumn {
@@ -106,7 +114,8 @@ fun HomeSearchBar(
                     },
                     supportingContent = {
                         Text("${restaurant.cuisines.joinToString(", ")} · ${restaurant.area}")
-                    })
+                    },
+                )
             }
         }
     }

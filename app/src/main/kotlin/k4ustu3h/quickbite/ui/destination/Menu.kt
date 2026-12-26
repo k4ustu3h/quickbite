@@ -63,7 +63,8 @@ fun Menu(
             restaurant.dishes.filter { dish ->
                 val matchesQuery =
                     query.isEmpty() || dish.name.contains(query, true) || dish.category.contains(
-                        query, true
+                        query,
+                        true,
                     )
                 val matchesVeg = !vegOnly || dish.isVeg
                 matchesQuery && matchesVeg
@@ -89,7 +90,7 @@ fun Menu(
                     onVegOnlyToggle = { vegOnly = !vegOnly },
                     query = dishQuery,
                     showVegFilter = hasNonVegDishes,
-                    vegOnly = vegOnly
+                    vegOnly = vegOnly,
                 )
             }
 
@@ -118,7 +119,8 @@ fun Menu(
                                 {
                                     dishQuery = ""
                                     vegOnly = false
-                                }, ButtonDefaults.shapes()
+                                },
+                                ButtonDefaults.shapes(),
                             ) {
                                 Text("Clear filters")
                             }
@@ -126,7 +128,7 @@ fun Menu(
                     }
                 }
             } else {
-                groupedDishes.forEach { [category, dishes] ->
+                groupedDishes.forEach { (category, dishes) ->
                     item(key = "category_$category") {
                         Text(
                             text = category,
@@ -148,7 +150,7 @@ fun Menu(
                                 onAddClick = { onAddDishClick(dish) },
                                 onDecrementClick = { onDecrementDish(dish.id) },
                                 onIncrementClick = { onIncrementDish(dish.id) },
-                                quantity = cartUiState.quantityOf(dish.id)
+                                quantity = cartUiState.quantityOf(dish.id),
                             )
                             if (index < dishes.lastIndex) {
                                 HorizontalDivider(
@@ -170,7 +172,7 @@ fun Menu(
                         Text("${cartUiState.totalItemCount} item(s)")
                         Text(
                             fontWeight = FontWeight.Bold,
-                            text = cartUiState.itemTotalPaise.formatAsRupees()
+                            text = cartUiState.itemTotalPaise.formatAsRupees(),
                         )
                     }
                     Button(onViewCartClick, ButtonDefaults.shapes(), Modifier.weight(1f)) {
@@ -186,14 +188,17 @@ fun Menu(
             title = { Text("The cart already has items from ${cartUiState.restaurantName}") },
             confirmButton = {
                 Button(
-                    onConfirmRestaurantSwitch, ButtonDefaults.shapes()
+                    onConfirmRestaurantSwitch,
+                    ButtonDefaults.shapes(),
                 ) { Text("Replace") }
             },
             dismissButton = {
                 OutlinedButton(
-                    onDismissRestaurantSwitch, ButtonDefaults.shapes()
+                    onDismissRestaurantSwitch,
+                    ButtonDefaults.shapes(),
                 ) { Text("Cancel") }
-            })
+            },
+        )
     }
 }
 

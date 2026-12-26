@@ -15,7 +15,7 @@ class FavoritesViewModel(application: Application) : AndroidViewModel(applicatio
     val favoriteIds: StateFlow<Set<String>> = repository.favoriteIds.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = emptySet()
+        initialValue = emptySet(),
     )
 
     fun toggleFavorite(restaurantId: String) {

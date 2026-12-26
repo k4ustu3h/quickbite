@@ -4,5 +4,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class MenuData(
-    val city: String, val restaurants: List<Restaurant>
+    val city: String,
+    val restaurants: List<Restaurant>,
 )

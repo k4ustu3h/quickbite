@@ -9,8 +9,8 @@ fun Int.formatAsRupees(): String {
     val paise = totalPaise % 100
 
     return if (paise == 0) {
-        "${sign}₹$rupees"
+        "$sign₹$rupees"
     } else {
-        "${sign}₹$rupees.${paise.toString().padStart(2, '0')}"
+        "$sign₹$rupees.${paise.toString().padStart(2, '0')}"
     }
 }

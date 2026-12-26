@@ -12,13 +12,14 @@ import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun BillRow(
-    bold: Boolean = false,
     label: String,
     value: String,
+    modifier: Modifier = Modifier,
+    bold: Boolean = false,
 ) {
     Row(
         horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

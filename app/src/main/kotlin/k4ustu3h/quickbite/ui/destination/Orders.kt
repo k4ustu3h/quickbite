@@ -1,6 +1,5 @@
 package k4ustu3h.quickbite.ui.destination
 
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,21 +38,22 @@ fun Orders(
                 .fillMaxSize()
                 .padding(horizontal = 32.dp),
             Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-            Alignment.CenterHorizontally
+            Alignment.CenterHorizontally,
         ) {
             Text(
                 "No orders yet",
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
             )
             Text(
                 "Your past orders will show up here.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
             Button(
-                onBrowseRestaurantsClick, ButtonDefaults.shapes()
+                onBrowseRestaurantsClick,
+                ButtonDefaults.shapes(),
             ) {
                 Text("Browse Restaurants")
             }
@@ -62,7 +62,7 @@ fun Orders(
         LazyColumn(
             modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             items(orders, { it.id }) { order ->
                 OrderCard(order, { onReorderClick(order) }, { onOrderClick(order.id) })
@@ -77,37 +77,41 @@ private fun OrdersPreview() {
     QuickBiteTheme {
         Orders(
             listOf(
-            Order(
-                "QB-4821",
-                "res_1",
-                "Biryani Junction",
-                listOf(
-                    OrderItem("dsh_1001", "Veg Dum Biryani", 24900, true, 2),
-                    OrderItem("dsh_1006", "Double Ka Meetha", 11000, true, 1)
+                Order(
+                    "QB-4821",
+                    "res_1",
+                    "Biryani Junction",
+                    listOf(
+                        OrderItem("dsh_1001", "Veg Dum Biryani", 24900, true, 2),
+                        OrderItem("dsh_1006", "Double Ka Meetha", 11000, true, 1),
+                    ),
+                    60800,
+                    0,
+                    63840,
+                    "Vijay Nagar, Jabalpur",
+                    PaymentMethod.UPI,
+                    1_766_680_000_000L,
                 ),
-                60800,
-                0,
-                63840,
-                "Vijay Nagar, Jabalpur",
-                PaymentMethod.UPI,
-                1_766_680_000_000L
-            ),
-            Order(
-                "QB-3914",
-                "res_2",
-                "Masala Republic",
-                listOf(
-                    OrderItem("dsh_2001", "Paneer Tikka", 22000, true, 1),
-                    OrderItem("dsh_2004", "Butter Naan", 5500, true, 3)
+                Order(
+                    "QB-3914",
+                    "res_2",
+                    "Masala Republic",
+                    listOf(
+                        OrderItem("dsh_2001", "Paneer Tikka", 22000, true, 1),
+                        OrderItem("dsh_2004", "Butter Naan", 5500, true, 3),
+                    ),
+                    38500,
+                    4000,
+                    44425,
+                    "Vijay Nagar, Jabalpur",
+                    PaymentMethod.CASH_ON_DELIVERY,
+                    1_766_590_000_000L,
                 ),
-                38500,
-                4000,
-                44425,
-                "Vijay Nagar, Jabalpur",
-                PaymentMethod.CASH_ON_DELIVERY,
-                1_766_590_000_000L
             ),
-        ), {}, {}, {})
+            {},
+            {},
+            {},
+        )
     }
 }
 

@@ -12,7 +12,10 @@ import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun SummaryBillRow(
-    label: String, value: String, modifier: Modifier = Modifier, emphasize: Boolean = false
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+    emphasize: Boolean = false,
 ) {
     val style = if (emphasize) {
         MaterialTheme.typography.titleSmall
@@ -22,17 +25,24 @@ fun SummaryBillRow(
     val weight = if (emphasize) FontWeight.Bold else FontWeight.Normal
 
     Row(
-        modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically
+        modifier.fillMaxWidth(),
+        Arrangement.SpaceBetween,
+        Alignment.CenterVertically,
     ) {
         Text(
-            label, style = style, fontWeight = weight, color = if (emphasize) {
+            label,
+            style = style,
+            fontWeight = weight,
+            color = if (emphasize) {
                 MaterialTheme.colorScheme.onSurface
             } else {
                 MaterialTheme.colorScheme.onSurfaceVariant
-            }
+            },
         )
         Text(
-            value, style = style, fontWeight = if (emphasize) FontWeight.Bold else FontWeight.Medium
+            value,
+            style = style,
+            fontWeight = if (emphasize) FontWeight.Bold else FontWeight.Medium,
         )
     }
 }

@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
 
 @Preview(showBackground = true)
 @Composable
-fun QuickBitePreview() {
+private fun QuickBitePreview() {
     QuickBiteTheme {
         QuickBite()
     }

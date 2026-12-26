@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.data.model.PaymentMethod
 import k4ustu3h.quickbite.util.formatAsRupees
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CheckoutBottomSheet(
@@ -49,12 +48,12 @@ fun CheckoutBottomSheet(
     grandTotalPaise: Int,
     onDismiss: () -> Unit,
     onConfirmOrder: (deliveryAddress: String, paymentMethod: PaymentMethod) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        modifier = modifier
+        modifier = modifier,
     ) {
         val textFieldState = rememberTextFieldState(initialText = "Vijay Nagar, Jabalpur")
         var selectedPayment by rememberSaveable { mutableStateOf(PaymentMethod.UPI) }
@@ -67,18 +66,18 @@ fun CheckoutBottomSheet(
                 .fillMaxWidth()
                 .padding(bottom = 24.dp)
                 .padding(horizontal = 20.dp),
-            Arrangement.spacedBy(16.dp)
+            Arrangement.spacedBy(16.dp),
         ) {
             Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
                 Text(
                     "Checkout",
                     fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
                 )
                 Text(
                     "$restaurantName · $itemCount item(s)",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
 
@@ -86,7 +85,7 @@ fun CheckoutBottomSheet(
                 Text(
                     "Delivery Address",
                     fontWeight = FontWeight.SemiBold,
-                    style = MaterialTheme.typography.titleSmall
+                    style = MaterialTheme.typography.titleSmall,
                 )
 
                 OutlinedTextField(
@@ -124,11 +123,13 @@ fun CheckoutBottomSheet(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(
-                            selectedPayment == method, null
+                            selectedPayment == method,
+                            null,
                         )
                         Spacer(Modifier.width(12.dp))
                         Text(
-                            method.label, style = MaterialTheme.typography.bodyLarge
+                            method.label,
+                            style = MaterialTheme.typography.bodyLarge,
                         )
                     }
                 }
@@ -137,7 +138,7 @@ fun CheckoutBottomSheet(
                 { onConfirmOrder(textFieldState.text.toString().trim(), selectedPayment) },
                 ButtonDefaults.shapes(),
                 Modifier.fillMaxWidth(),
-                !isAddressError
+                !isAddressError,
             ) { Text("Confirm Order · ${grandTotalPaise.formatAsRupees()}") }
         }
     }

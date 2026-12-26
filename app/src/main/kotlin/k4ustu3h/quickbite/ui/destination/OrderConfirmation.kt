@@ -45,7 +45,7 @@ fun OrderConfirmation(
     order: Order,
     onBackToHomeClick: () -> Unit,
     onViewOrdersClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val taxesPaise =
         (order.grandTotalPaise - order.itemTotalPaise - order.deliveryFeePaise).coerceAtLeast(0)
@@ -56,7 +56,7 @@ fun OrderConfirmation(
                 .weight(1f)
                 .fillMaxWidth(),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
                 Column(
@@ -64,17 +64,19 @@ fun OrderConfirmation(
                         .fillMaxWidth()
                         .padding(vertical = 8.dp),
                     Arrangement.spacedBy(8.dp),
-                    Alignment.CenterHorizontally
+                    Alignment.CenterHorizontally,
                 ) {
                     Surface(
                         Modifier.size(72.dp),
                         MaterialShapes.Cookie12Sided.toShape(),
                         MaterialTheme.colorScheme.primaryContainer,
-                        MaterialTheme.colorScheme.onPrimaryContainer
+                        MaterialTheme.colorScheme.onPrimaryContainer,
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                Check, null, Modifier.size(36.dp)
+                                Check,
+                                null,
+                                Modifier.size(36.dp),
                             )
                         }
                     }
@@ -82,20 +84,20 @@ fun OrderConfirmation(
                     Text(
                         "Order Placed!",
                         style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
 
                     Text(
                         "Order ${order.id}",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
                     )
 
                     Text(
                         "Estimated delivery: 30–35 mins",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -105,12 +107,13 @@ fun OrderConfirmation(
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .padding(16.dp), Arrangement.spacedBy(12.dp)
+                            .padding(16.dp),
+                        Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
                             "Delivery Details",
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
                         )
                         DetailRow("Restaurant", order.restaurantName)
                         DetailRow("Delivering to", order.deliveryAddress)
@@ -124,39 +127,40 @@ fun OrderConfirmation(
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .padding(16.dp), Arrangement.spacedBy(10.dp)
+                            .padding(16.dp),
+                        Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
                             "Order Summary",
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.SemiBold,
                         )
 
                         order.items.forEach { item ->
                             Row(
                                 Modifier.fillMaxWidth(),
                                 Arrangement.SpaceBetween,
-                                Alignment.CenterVertically
+                                Alignment.CenterVertically,
                             ) {
                                 Row(
                                     Modifier
                                         .weight(1f)
                                         .padding(end = 12.dp),
                                     Arrangement.spacedBy(8.dp),
-                                    Alignment.CenterVertically
+                                    Alignment.CenterVertically,
                                 ) {
                                     VegMarker(item.isVeg)
                                     Text(
                                         "${item.quantity} × ${item.name}",
                                         style = MaterialTheme.typography.bodyMedium,
                                         maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis
+                                        overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                                 Text(
                                     item.totalLinePaise.formatAsRupees(),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Medium
+                                    fontWeight = FontWeight.Medium,
                                 )
                             }
                         }
@@ -164,25 +168,30 @@ fun OrderConfirmation(
                         HorizontalDivider(Modifier.padding(vertical = 4.dp))
 
                         SummaryBillRow(
-                            "Item Total", order.itemTotalPaise.formatAsRupees()
+                            "Item Total",
+                            order.itemTotalPaise.formatAsRupees(),
                         )
                         SummaryBillRow(
-                            "Delivery Fee", if (order.deliveryFeePaise == 0) {
+                            "Delivery Fee",
+                            if (order.deliveryFeePaise == 0) {
                                 "FREE"
                             } else {
                                 order.deliveryFeePaise.formatAsRupees()
-                            }
+                            },
                         )
                         if (taxesPaise > 0) {
                             SummaryBillRow(
-                                "Taxes & Charges (5% GST)", taxesPaise.formatAsRupees()
+                                "Taxes & Charges (5% GST)",
+                                taxesPaise.formatAsRupees(),
                             )
                         }
 
                         HorizontalDivider(Modifier.padding(vertical = 4.dp))
 
                         SummaryBillRow(
-                            "Grand Total", order.grandTotalPaise.formatAsRupees(), emphasize = true
+                            "Grand Total",
+                            order.grandTotalPaise.formatAsRupees(),
+                            emphasize = true,
                         )
                     }
                 }
@@ -194,16 +203,21 @@ fun OrderConfirmation(
         Column(
             Modifier
                 .fillMaxWidth()
-                .padding(16.dp), Arrangement.spacedBy(4.dp)
+                .padding(16.dp),
+            Arrangement.spacedBy(4.dp),
         ) {
             Button(
-                onBackToHomeClick, ButtonDefaults.shapes(), Modifier.fillMaxWidth()
+                onBackToHomeClick,
+                ButtonDefaults.shapes(),
+                Modifier.fillMaxWidth(),
             ) {
                 Text("Back to Home")
             }
 
             OutlinedButton(
-                onViewOrdersClick, ButtonDefaults.shapes(), Modifier.fillMaxWidth()
+                onViewOrdersClick,
+                ButtonDefaults.shapes(),
+                Modifier.fillMaxWidth(),
             ) {
                 Text("View Orders")
             }
@@ -211,21 +225,33 @@ fun OrderConfirmation(
     }
 }
 
-
 @Preview(showBackground = true)
 @Composable
 private fun OrderConfirmationPreview() {
     QuickBiteTheme {
         OrderConfirmation(
             Order(
-            "QB-4821", "res_1", "Biryani Junction", listOf(
-                OrderItem(
-                    "dsh_1001", "Veg Dum Biryani", 24900, true, 2
+                "QB-4821", "res_1", "Biryani Junction",
+                listOf(
+                    OrderItem(
+                        "dsh_1001",
+                        "Veg Dum Biryani",
+                        24900,
+                        true,
+                        2,
+                    ),
+                    OrderItem(
+                        "dsh_1006",
+                        "Double Ka Meetha",
+                        11000,
+                        true,
+                        1,
+                    ),
                 ),
-                OrderItem(
-                    "dsh_1006", "Double Ka Meetha", 11000, true, 1
-                ),
-            ), 60800, 0, 63840, "Vijay Nagar, Jabalpur", PaymentMethod.UPI, 1_766_680_000_000L
-        ), {}, {})
+                60800, 0, 63840, "Vijay Nagar, Jabalpur", PaymentMethod.UPI, 1_766_680_000_000L,
+            ),
+            {},
+            {},
+        )
     }
 }

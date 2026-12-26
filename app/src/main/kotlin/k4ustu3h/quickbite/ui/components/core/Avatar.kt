@@ -11,12 +11,14 @@ import androidx.compose.ui.semantics.semantics
 
 @Composable
 fun Avatar(
-    onAvatarClick: () -> Unit, modifier: Modifier = Modifier
+    onAvatarClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     FilledIconButton(
         onAvatarClick,
         IconButtonDefaults.shapes(),
-        modifier.semantics { contentDescription = "Orders" }) {
+        modifier.semantics { contentDescription = "Orders" },
+    ) {
         Text("A", maxLines = 1, style = MaterialTheme.typography.titleLarge)
     }
 }

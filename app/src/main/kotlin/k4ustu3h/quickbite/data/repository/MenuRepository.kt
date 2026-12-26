@@ -7,7 +7,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 data class MenuRepository(
-    private val context: Context
+    private val context: Context,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 

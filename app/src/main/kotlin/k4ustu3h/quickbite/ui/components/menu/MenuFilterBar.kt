@@ -30,7 +30,7 @@ fun MenuFilterBar(
     query: String,
     showVegFilter: Boolean,
     vegOnly: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -38,7 +38,7 @@ fun MenuFilterBar(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         TextField(
             keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
@@ -55,7 +55,7 @@ fun MenuFilterBar(
                     IconButton({ onQueryChange("") }) { Icon(Close, null) }
                 }
             },
-            value = query
+            value = query,
         )
         if (showVegFilter) {
             FilterChip(
@@ -63,7 +63,7 @@ fun MenuFilterBar(
                 leadingIcon = { VegMarker(true) },
                 onClick = onVegOnlyToggle,
                 selected = vegOnly,
-                shapes = FilterChipDefaults.shapes()
+                shapes = FilterChipDefaults.shapes(),
             )
         }
     }

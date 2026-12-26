@@ -23,7 +23,6 @@ import k4ustu3h.quickbite.navigation.OrdersRoute
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Close
 
-
 @Composable
 fun QuickBiteAppBar(
     currentDestination: NavDestination?,
@@ -53,14 +52,17 @@ fun QuickBiteAppBar(
 
         currentDestination.hasRoute<OrdersRoute>() -> {
             AppBar(
-                "Orders", navigationIcon = {
+                "Orders",
+                navigationIcon = {
                     IconButton(onBackClick, IconButtonDefaults.shapes()) {
                         Icon(
                             imageVector = ArrowBack,
                             contentDescription = "Back",
                         )
                     }
-                }, scrollBehavior = scrollBehavior, modifier = modifier
+                },
+                scrollBehavior = scrollBehavior,
+                modifier = modifier,
             )
         }
 
@@ -101,7 +103,9 @@ fun QuickBiteAppBar(
                 actions = {
                     if (menuRestaurant != null) {
                         FavoriteIconButton(
-                            isMenuRestaurantFavorite, onToggleMenuFavorite, menuRestaurant.name
+                            isMenuRestaurantFavorite,
+                            onToggleMenuFavorite,
+                            menuRestaurant.name,
                         )
                     }
                 },
@@ -112,14 +116,17 @@ fun QuickBiteAppBar(
 
         currentDestination.hasRoute<OrderConfirmationRoute>() -> {
             AppBar(
-                "Order Confirmed", modifier, navigationIcon = {
+                "Order Confirmed",
+                modifier,
+                navigationIcon = {
                     IconButton(onBackClick, IconButtonDefaults.shapes()) {
                         Icon(
                             imageVector = Close,
                             contentDescription = "Close",
                         )
                     }
-                }, scrollBehavior = scrollBehavior
+                },
+                scrollBehavior = scrollBehavior,
             )
         }
     }

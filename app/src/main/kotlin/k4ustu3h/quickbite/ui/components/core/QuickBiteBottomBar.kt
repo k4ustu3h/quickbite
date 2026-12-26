@@ -8,12 +8,16 @@ import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 
 @Composable
 fun QuickBiteBottomBar(
-    cartItemCount: Int = 0, selectedTab: QuickBiteTab, onTabSelected: (QuickBiteTab) -> Unit
+    onTabSelect: (QuickBiteTab) -> Unit,
+    selectedTab: QuickBiteTab,
+    modifier: Modifier = Modifier,
+    cartItemCount: Int = 0,
 ) {
-    NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
+    NavigationBar(modifier, windowInsets = NavigationBarDefaults.windowInsets) {
         QuickBiteTab.entries.forEach { tab ->
             val isSelected = tab == selectedTab
             NavigationBarItem(
@@ -25,12 +29,12 @@ fun QuickBiteBottomBar(
                     }) {
                         Icon(
                             imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                            contentDescription = tab.label
+                            contentDescription = tab.label,
                         )
                     }
                 },
                 label = { Text(tab.label) },
-                onClick = { onTabSelected(tab) },
+                onClick = { onTabSelect(tab) },
                 selected = tab == selectedTab,
             )
         }

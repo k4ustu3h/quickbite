@@ -7,7 +7,7 @@ data class CartUiState(
     val restaurantId: String? = null,
     val restaurantName: String? = null,
     val items: List<CartItem> = emptyList(),
-    val pendingSwitch: PendingRestaurantSwitch? = null
+    val pendingSwitch: PendingRestaurantSwitch? = null,
 ) {
     val isEmpty: Boolean get() = items.isEmpty()
     val totalItemCount: Int get() = items.sumOf { it.quantity }

@@ -4,5 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class PaymentMethod(val label: String) {
-    UPI("UPI"), CASH_ON_DELIVERY("Cash on Delivery"), CARD("Card"),
+    UPI("UPI"),
+    CASH_ON_DELIVERY("Cash on Delivery"),
+    CARD("Card"),
 }

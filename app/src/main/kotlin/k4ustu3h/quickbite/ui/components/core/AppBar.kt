@@ -14,7 +14,7 @@ fun AppBar(
     actions: @Composable RowScope.() -> Unit = {},
     navigationIcon: @Composable () -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior? = null,
-    subtitle: String? = null
+    subtitle: String? = null,
 ) {
     if (!subtitle.isNullOrBlank()) {
         TopAppBar(
@@ -23,14 +23,15 @@ fun AppBar(
             actions = actions,
             navigationIcon = navigationIcon,
             scrollBehavior = scrollBehavior,
-            subtitle = { Text(subtitle) })
+            subtitle = { Text(subtitle) },
+        )
     } else {
         TopAppBar(
             title = { Text(title) },
             modifier = modifier,
             actions = actions,
             navigationIcon = navigationIcon,
-            scrollBehavior = scrollBehavior
+            scrollBehavior = scrollBehavior,
         )
     }
 }

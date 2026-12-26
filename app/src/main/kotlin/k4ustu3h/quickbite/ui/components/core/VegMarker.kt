@@ -32,7 +32,7 @@ fun VegMarker(isVeg: Boolean, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .size(8.dp)
                 .clip(CircleShape)
-                .background(color = markerColor)
+                .background(color = markerColor),
         )
     }
 }

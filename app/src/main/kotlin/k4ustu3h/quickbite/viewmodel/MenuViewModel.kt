@@ -25,10 +25,9 @@ class MenuViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.loadMenu().onSuccess { menuData ->
                 _uiState.value = MenuUiState.Success(menuData)
-
             }.onFailure { error ->
                 _uiState.value = MenuUiState.Error(
-                    error.message ?: "Could not load restaurants. Please try again."
+                    error.message ?: "Could not load restaurants. Please try again.",
                 )
             }
         }

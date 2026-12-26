@@ -7,10 +7,11 @@ plugins {
 android {
     namespace = "k4ustu3h.quickbite"
     compileSdk {
-        version = beta(37) {
-            minorApiLevel = 1
-            betaVersion = 3
-        }
+        version =
+            beta(37) {
+                minorApiLevel = 1
+                betaVersion = 3
+            }
     }
 
     defaultConfig {

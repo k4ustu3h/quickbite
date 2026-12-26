@@ -46,11 +46,12 @@ fun Cart(
     onConfirmOrder: (deliveryAddress: String, paymentMethod: PaymentMethod) -> Unit,
     onDecrementDish: (String) -> Unit,
     onIncrementDish: (String) -> Unit,
-    onRestaurantClick: (String) -> Unit
+    onRestaurantClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var showCheckoutSheet by rememberSaveable { mutableStateOf(false) }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         if (cartUiState.isEmpty) {
             Column(
                 modifier = Modifier
@@ -112,7 +113,7 @@ fun Cart(
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Column(
                                 modifier = Modifier

@@ -12,5 +12,5 @@ data class Dish(
     val isBestseller: Boolean,
     val rating: Double? = null,
     val category: String,
-    val imageUrl: String
+    val imageUrl: String,
 )

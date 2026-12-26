@@ -20,8 +20,9 @@ class CartViewModel : ViewModel() {
             if (state.items.isNotEmpty() && state.restaurantId != restaurant.id) {
                 return@update state.copy(
                     pendingSwitch = PendingRestaurantSwitch(
-                        newRestaurant = restaurant, dish = dish
-                    )
+                        newRestaurant = restaurant,
+                        dish = dish,
+                    ),
                 )
             }
             val existing = state.items.find { it.dish.id == dish.id }
@@ -36,10 +37,9 @@ class CartViewModel : ViewModel() {
                 restaurantId = restaurant.id,
                 restaurantName = restaurant.name,
                 items = updatedItems,
-                pendingSwitch = null
+                pendingSwitch = null,
             )
         }
-
     }
 
     fun incrementDish(dishId: String) {
@@ -47,7 +47,8 @@ class CartViewModel : ViewModel() {
             state.copy(
                 items = state.items.map { item ->
                     if (item.dish.id == dishId) item.copy(quantity = item.quantity + 1) else item
-                })
+                },
+            )
         }
     }
 
@@ -75,7 +76,7 @@ class CartViewModel : ViewModel() {
             CartUiState(
                 restaurantId = pending.newRestaurant.id,
                 restaurantName = pending.newRestaurant.name,
-                items = listOf(CartItem(dish = pending.dish, quantity = 1))
+                items = listOf(CartItem(dish = pending.dish, quantity = 1)),
             )
         }
     }

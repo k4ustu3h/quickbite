@@ -28,17 +28,18 @@ import k4ustu3h.quickbite.viewmodel.MenuUiState
 @Composable
 fun Favorites(
     favoritesIds: Set<String>,
-    modifier: Modifier = Modifier,
     onBrowseRestaurantsClick: () -> Unit,
     onFavoriteClick: (String) -> Unit,
     onRestaurantClick: (String) -> Unit,
     onRetry: () -> Unit,
-    uiState: MenuUiState
+    uiState: MenuUiState,
+    modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         when (uiState) {
             MenuUiState.Loading -> Box(
-                contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.fillMaxSize(),
             ) {
                 LoadingIndicator()
             }
@@ -48,7 +49,7 @@ fun Favorites(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
             ) {
                 Text(uiState.message)
                 Button(onRetry, ButtonDefaults.shapes()) { Text("Retry") }
@@ -56,7 +57,8 @@ fun Favorites(
 
             is MenuUiState.Success -> {
                 val favoriteRestaurants = remember(
-                    uiState.menuData.restaurants, favoritesIds
+                    uiState.menuData.restaurants,
+                    favoritesIds,
                 ) { uiState.menuData.restaurants.filter { it.id in favoritesIds } }
                 if (favoriteRestaurants.isEmpty()) {
                     Column(
@@ -65,8 +67,9 @@ fun Favorites(
                             .fillMaxSize()
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(
-                            12.dp, Alignment.CenterVertically
-                        )
+                            12.dp,
+                            Alignment.CenterVertically,
+                        ),
                     ) {
                         Text(
                             fontWeight = FontWeight.SemiBold,
@@ -80,23 +83,23 @@ fun Favorites(
                             textAlign = TextAlign.Center,
                         )
                         Button(
-                            onBrowseRestaurantsClick, ButtonDefaults.shapes()
+                            onBrowseRestaurantsClick,
+                            ButtonDefaults.shapes(),
                         ) { Text("Browse Restaurants") }
                     }
                 } else {
                     LazyColumn(
                         contentPadding = PaddingValues(16.dp, 8.dp),
                         modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        items(
-                            items = favoriteRestaurants, key = { it.id }) { restaurant ->
+                        items(items = favoriteRestaurants, key = { it.id }) { restaurant ->
                             RestaurantCard(
                                 isFavorite = restaurant.id in favoritesIds,
-                                modifier = modifier.animateItem(),
+                                modifier = Modifier.animateItem(),
                                 onClick = { onRestaurantClick(restaurant.id) },
                                 onFavoriteClick = { onFavoriteClick(restaurant.id) },
-                                restaurant = restaurant
+                                restaurant = restaurant,
                             )
                         }
                     }

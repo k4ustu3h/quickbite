@@ -23,7 +23,10 @@ import k4ustu3h.quickbite.ui.theme.icon.Remove
 
 @Composable
 fun QuantityStepper(
-    quantity: Int, onDecrement: () -> Unit, onIncrement: () -> Unit, modifier: Modifier = Modifier
+    quantity: Int,
+    onDecrement: () -> Unit,
+    onIncrement: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val decInteraction = remember { MutableInteractionSource() }
     val countInteraction = remember { MutableInteractionSource() }
