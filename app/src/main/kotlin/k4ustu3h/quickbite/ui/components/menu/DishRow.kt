@@ -1,5 +1,11 @@
 package k4ustu3h.quickbite.ui.components.menu
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -42,6 +48,7 @@ fun DishRow(
 ) {
     val placeholderColor = MaterialTheme.colorScheme.surfaceVariant
     val placeholderPainter = remember(placeholderColor) { ColorPainter(placeholderColor) }
+    val motionScheme = MaterialTheme.motionScheme
 
     Row(
         modifier = modifier
@@ -121,17 +128,39 @@ fun DishRow(
                     .clip(RoundedCornerShape(12.dp)),
             )
 
-            if (quantity == 0) {
-                FilledTonalButton(
-                    onClick = onAddClick,
-                    ButtonDefaults.shapes(),
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(text = "ADD")
+            AnimatedContent(
+                quantity > 0,
+                Modifier.fillMaxWidth(),
+                {
+                    val enter = fadeIn(motionScheme.fastEffectsSpec()) + scaleIn(
+                        animationSpec = motionScheme.fastSpatialSpec(),
+                        initialScale = 0.85f,
+                    )
+                    val exit = fadeOut(motionScheme.fastEffectsSpec()) + scaleOut(
+                        animationSpec = motionScheme.fastSpatialSpec(),
+                        targetScale = 0.85f,
+                    )
+                    enter togetherWith exit
+                },
+                Alignment.Center,
+                "AddToStepperTransition",
+            ) { inCart ->
+                if (inCart) {
+                    QuantityStepper(
+                        quantity.coerceAtLeast(1),
+                        onDecrementClick,
+                        onIncrementClick,
+                    )
+                } else {
+                    FilledTonalButton(
+                        onAddClick,
+                        ButtonDefaults.shapes(),
+                        Modifier.fillMaxWidth(),
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                    ) {
+                        Text("ADD")
+                    }
                 }
-            } else {
-                QuantityStepper(quantity = quantity, onDecrementClick, onIncrementClick)
             }
         }
     }
