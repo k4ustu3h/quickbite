@@ -2,4 +2,9 @@
 <resources>
 
     <style name="Theme.QuickBite" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.QuickBite.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.QuickBite</item>
+    </style>
 </resources>
