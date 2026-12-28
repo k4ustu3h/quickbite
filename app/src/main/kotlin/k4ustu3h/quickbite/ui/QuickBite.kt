@@ -15,6 +15,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -22,6 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -58,6 +63,7 @@ import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
 import k4ustu3h.quickbite.viewmodel.MenuUiState
 import k4ustu3h.quickbite.viewmodel.MenuViewModel
 import k4ustu3h.quickbite.viewmodel.OrdersViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun QuickBite(
@@ -143,6 +149,19 @@ fun QuickBite(
             ) + fadeOut(animationSpec = motionScheme.fastEffectsSpec())
         }
 
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    val showMessage: (String) -> Unit = { message ->
+        scope.launch {
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(
+                message = message,
+                duration = SnackbarDuration.Short,
+            )
+        }
+    }
+
     Scaffold(
         topBar = {
             QuickBiteAppBar(
@@ -153,7 +172,21 @@ fun QuickBite(
                 menuRestaurant = currentMenuRestaurant,
                 onBackClick = { navController.navigateUp() },
                 onAvatarClick = navigateToOrders,
-                onClearCart = cartViewModel::clearCart,
+                onClearCart = {
+                    val previousCart = cartUiState
+                    cartViewModel.clearCart()
+                    scope.launch {
+                        snackbarHostState.currentSnackbarData?.dismiss()
+                        val result = snackbarHostState.showSnackbar(
+                            message = "Cart cleared",
+                            actionLabel = "Undo",
+                            duration = SnackbarDuration.Short,
+                        )
+                        if (result == SnackbarResult.ActionPerformed) {
+                            cartViewModel.restoreCart(previousCart)
+                        }
+                    }
+                },
                 onToggleMenuFavorite = {
                     currentMenuRestaurant?.let {
                         favoritesViewModel.toggleFavorite(
@@ -186,6 +219,7 @@ fun QuickBite(
                 )
             }
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         modifier = modifier
             .fillMaxSize()
             .nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -220,21 +254,43 @@ fun QuickBite(
             ) {
                 var pendingReorder by remember { mutableStateOf<Pair<Restaurant, Order>?>(null) }
 
+                val performReorder: (Restaurant, Order) -> Unit = { restaurant, order ->
+                    val result = cartViewModel.reorder(restaurant, order)
+                    when {
+                        result.restoredCount == 0 -> {
+                            showMessage("These items are no longer available")
+                        }
+
+                        result.missingCount > 0 -> {
+                            navigateToTab(CartRoute)
+                            showMessage(
+                                "Added ${result.restoredCount} item(s) to cart (${result.missingCount} unavailable)",
+                            )
+                        }
+
+                        else -> {
+                            navigateToTab(CartRoute)
+                            showMessage("Added items from ${restaurant.name} to cart")
+                        }
+                    }
+                }
+
                 Orders(
                     orders,
                     { orderId ->
                         navController.navigate(OrderConfirmationRoute(orderId))
                     },
                     { order ->
-                        val restaurant =
-                            (menuUiState as? MenuUiState.Success)?.menuData?.restaurants?.find { it.id == order.restaurantId }
-                                ?: return@Orders
+                        val restaurant = restaurants.find { it.id == order.restaurantId }
+                        if (restaurant == null) {
+                            showMessage("${order.restaurantName} is no longer available")
+                            return@Orders
+                        }
 
                         if (cartUiState.items.isNotEmpty() && cartUiState.restaurantId != restaurant.id) {
                             pendingReorder = restaurant to order
                         } else {
-                            cartViewModel.reorder(restaurant, order)
-                            navigateToTab(CartRoute)
+                            performReorder(restaurant, order)
                         }
                     },
                     { navigateToTab(HomeRoute) },
@@ -252,9 +308,8 @@ fun QuickBite(
                         confirmButton = {
                             Button(
                                 {
-                                    cartViewModel.reorder(restaurant, order)
                                     pendingReorder = null
-                                    navigateToTab(CartRoute)
+                                    performReorder(restaurant, order)
                                 },
                                 ButtonDefaults.shapes(),
                             ) {

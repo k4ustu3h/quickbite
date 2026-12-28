@@ -8,6 +8,7 @@ import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Order
 import k4ustu3h.quickbite.data.model.PendingRestaurantSwitch
 import k4ustu3h.quickbite.data.model.PersistedCart
+import k4ustu3h.quickbite.data.model.ReorderResult
 import k4ustu3h.quickbite.data.model.Restaurant
 import k4ustu3h.quickbite.data.repository.CartRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -131,13 +132,27 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
         persistCurrentCart()
     }
 
-    fun reorder(restaurant: Restaurant, order: Order) {
+    fun restoreCart(snapshot: CartUiState) {
+        if (snapshot.isEmpty) return
+        _uiState.value = CartUiState(
+            snapshot.restaurantId,
+            snapshot.restaurantName,
+            snapshot.items,
+        )
+        persistCurrentCart()
+    }
+
+    fun reorder(restaurant: Restaurant, order: Order): ReorderResult {
         val dishesById = restaurant.dishes.associateBy { it.id }
         val restoredItems = order.items.mapNotNull { orderItem ->
             val dish = dishesById[orderItem.dishId] ?: return@mapNotNull null
             CartItem(dish, orderItem.quantity)
         }
-        if (restoredItems.isEmpty()) return
+
+        val missingCount = order.items.size - restoredItems.size
+        if (restoredItems.isEmpty()) {
+            return ReorderResult(0, missingCount)
+        }
 
         _uiState.value = CartUiState(
             restaurant.id,
@@ -145,5 +160,10 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
             restoredItems,
         )
         persistCurrentCart()
+
+        return ReorderResult(
+            restoredItems.size,
+            missingCount,
+        )
     }
 }
