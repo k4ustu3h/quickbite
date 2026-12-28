@@ -13,7 +13,8 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +33,7 @@ import k4ustu3h.quickbite.ui.components.home.HomeSearchBar
 import k4ustu3h.quickbite.ui.components.home.RestaurantCard
 import k4ustu3h.quickbite.viewmodel.MenuUiState
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun Home(
     favoritesIds: Set<String>,
@@ -41,19 +43,17 @@ fun Home(
     uiState: MenuUiState,
     modifier: Modifier = Modifier,
 ) {
-    val city = (uiState as? MenuUiState.Success)?.menuData?.city ?: ""
-
     val searchTextState = rememberTextFieldState()
     var pureVegOnly by rememberSaveable { mutableStateOf(false) }
     var topRatedOnly by rememberSaveable { mutableStateOf(false) }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         when (uiState) {
             MenuUiState.Loading -> Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center,
             ) {
-                CircularProgressIndicator()
+                LoadingIndicator()
             }
 
             is MenuUiState.Error -> Column(
@@ -136,11 +136,14 @@ fun Home(
                             textAlign = TextAlign.Center,
                         )
                         if (hasActiveFilters) {
-                            Button({
-                                searchTextState.clearText()
-                                pureVegOnly = false
-                                topRatedOnly = false
-                            }, ButtonDefaults.shapes()) { Text("Clear filters") }
+                            Button(
+                                {
+                                    searchTextState.clearText()
+                                    pureVegOnly = false
+                                    topRatedOnly = false
+                                },
+                                ButtonDefaults.shapes(),
+                            ) { Text("Clear filters") }
                         }
                     }
                 } else {
