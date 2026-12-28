@@ -3,9 +3,11 @@ package k4ustu3h.quickbite.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import k4ustu3h.quickbite.data.model.CheckoutPrefs
 import k4ustu3h.quickbite.data.model.Order
 import k4ustu3h.quickbite.data.model.OrderItem
 import k4ustu3h.quickbite.data.model.PaymentMethod
+import k4ustu3h.quickbite.data.repository.CheckoutPrefsRepository
 import k4ustu3h.quickbite.data.repository.OrdersRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -17,6 +19,14 @@ import kotlinx.coroutines.launch
 class OrdersViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = OrdersRepository(application)
+
+    private val checkoutPrefsRepository = CheckoutPrefsRepository(application.applicationContext)
+
+    val checkoutPrefs: StateFlow<CheckoutPrefs> = checkoutPrefsRepository.checkoutPrefs.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5_000),
+        CheckoutPrefs(),
+    )
 
     val orders: StateFlow<List<Order>> = repository.orders.stateIn(
         scope = viewModelScope,
@@ -60,6 +70,7 @@ class OrdersViewModel(application: Application) : AndroidViewModel(application) 
         _latestOrder.value = order
         viewModelScope.launch {
             repository.saveOrder(order)
+            checkoutPrefsRepository.save(deliveryAddress, paymentMethod)
         }
         return order
     }

@@ -106,6 +106,7 @@ fun QuickBite(
             launchSingleTop = true
         }
     }
+    val checkoutPrefs by ordersViewModel.checkoutPrefs.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -243,6 +244,7 @@ fun QuickBite(
             }
             composable<CartRoute> {
                 Cart(
+                    checkoutPrefs,
                     cartUiState = cartUiState,
                     onBrowseRestaurantsClick = {
                         navController.navigate(HomeRoute) {

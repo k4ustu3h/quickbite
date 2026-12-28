@@ -44,6 +44,8 @@ import k4ustu3h.quickbite.util.formatAsRupees
 @Composable
 fun CheckoutBottomSheet(
     restaurantName: String,
+    initialAddress: String,
+    initialPaymentMethod: PaymentMethod,
     itemCount: Int,
     grandTotalPaise: Int,
     onDismiss: () -> Unit,
@@ -55,8 +57,8 @@ fun CheckoutBottomSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         modifier = modifier,
     ) {
-        val textFieldState = rememberTextFieldState(initialText = "Vijay Nagar, Jabalpur")
-        var selectedPayment by rememberSaveable { mutableStateOf(PaymentMethod.UPI) }
+        val textFieldState = rememberTextFieldState(initialAddress)
+        var selectedPayment by rememberSaveable { mutableStateOf(initialPaymentMethod) }
 
         val focusManager = LocalFocusManager.current
         val isAddressError = textFieldState.text.isBlank()

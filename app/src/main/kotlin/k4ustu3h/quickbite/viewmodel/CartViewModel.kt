@@ -1,19 +1,54 @@
 package k4ustu3h.quickbite.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import k4ustu3h.quickbite.data.model.CartItem
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Order
 import k4ustu3h.quickbite.data.model.PendingRestaurantSwitch
+import k4ustu3h.quickbite.data.model.PersistedCart
 import k4ustu3h.quickbite.data.model.Restaurant
+import k4ustu3h.quickbite.data.repository.CartRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-class CartViewModel : ViewModel() {
+class CartViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(CartUiState())
     val uiState: StateFlow<CartUiState> = _uiState.asStateFlow()
+
+    private val repository = CartRepository(application.applicationContext)
+    private var hasUserMutated = false
+
+    init {
+        viewModelScope.launch {
+            val saved = repository.loadCart()
+            if (!hasUserMutated && saved.items.isNotEmpty()) {
+                _uiState.value = CartUiState(
+                    saved.restaurantId,
+                    saved.restaurantName,
+                    saved.items,
+                )
+            }
+        }
+    }
+
+    private fun persistCurrentCart() {
+        hasUserMutated = true
+        val snapshot = _uiState.value
+        viewModelScope.launch {
+            repository.saveCart(
+                PersistedCart(
+                    snapshot.restaurantId,
+                    snapshot.restaurantName,
+                    snapshot.items,
+                ),
+            )
+        }
+    }
 
     fun addDish(restaurant: Restaurant, dish: Dish) {
         _uiState.update { state ->
@@ -40,6 +75,7 @@ class CartViewModel : ViewModel() {
                 pendingSwitch = null,
             )
         }
+        persistCurrentCart()
     }
 
     fun incrementDish(dishId: String) {
@@ -50,6 +86,7 @@ class CartViewModel : ViewModel() {
                 },
             )
         }
+        persistCurrentCart()
     }
 
     fun decrementDish(dishId: String) {
@@ -68,6 +105,7 @@ class CartViewModel : ViewModel() {
                 state.copy(items = updatedItems)
             }
         }
+        persistCurrentCart()
     }
 
     fun confirmRestaurantSwitch() {
@@ -79,6 +117,7 @@ class CartViewModel : ViewModel() {
                 items = listOf(CartItem(dish = pending.dish, quantity = 1)),
             )
         }
+        persistCurrentCart()
     }
 
     fun dismissRestaurantSwitch() {
@@ -89,6 +128,7 @@ class CartViewModel : ViewModel() {
 
     fun clearCart() {
         _uiState.value = CartUiState()
+        persistCurrentCart()
     }
 
     fun reorder(restaurant: Restaurant, order: Order) {
@@ -104,5 +144,6 @@ class CartViewModel : ViewModel() {
             restaurant.name,
             restoredItems,
         )
+        persistCurrentCart()
     }
 }

@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.data.model.CartItem
+import k4ustu3h.quickbite.data.model.CheckoutPrefs
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.PaymentMethod
 import k4ustu3h.quickbite.ui.components.cart.BillRow
@@ -41,6 +42,7 @@ import k4ustu3h.quickbite.viewmodel.CartUiState
 
 @Composable
 fun Cart(
+    checkoutPrefs: CheckoutPrefs,
     cartUiState: CartUiState,
     onBrowseRestaurantsClick: () -> Unit,
     onConfirmOrder: (deliveryAddress: String, paymentMethod: PaymentMethod) -> Unit,
@@ -244,6 +246,8 @@ fun Cart(
     if (showCheckoutSheet && !cartUiState.isEmpty) {
         CheckoutBottomSheet(
             restaurantName = cartUiState.restaurantName.orEmpty(),
+            checkoutPrefs.deliveryAddress,
+            checkoutPrefs.paymentMethod,
             itemCount = cartUiState.totalItemCount,
             grandTotalPaise = cartUiState.grandTotalPaise,
             onDismiss = { showCheckoutSheet = false },
@@ -260,6 +264,7 @@ fun Cart(
 private fun EmptyCartPreview() {
     QuickBiteTheme {
         Cart(
+            CheckoutPrefs(),
             cartUiState = CartUiState(),
             onBrowseRestaurantsClick = {},
             onConfirmOrder = { _, _ -> },
@@ -275,6 +280,7 @@ private fun EmptyCartPreview() {
 private fun PopulatedCartPreview() {
     QuickBiteTheme {
         Cart(
+            CheckoutPrefs(),
             cartUiState = CartUiState(
                 restaurantId = "rst_101",
                 restaurantName = "Biryani Junction",
