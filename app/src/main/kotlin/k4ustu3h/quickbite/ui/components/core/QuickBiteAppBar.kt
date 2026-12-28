@@ -10,8 +10,6 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavDestination
-import androidx.navigation.NavDestination.Companion.hasRoute
 import k4ustu3h.quickbite.R
 import k4ustu3h.quickbite.data.model.Restaurant
 import k4ustu3h.quickbite.navigation.CartRoute
@@ -20,12 +18,13 @@ import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.navigation.OrdersRoute
+import k4ustu3h.quickbite.navigation.QuickBiteRoute
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Close
 
 @Composable
 fun QuickBiteAppBar(
-    currentDestination: NavDestination?,
+    currentRoute: QuickBiteRoute,
     city: String,
     isCartEmpty: Boolean,
     menuRestaurant: Restaurant?,
@@ -39,8 +38,8 @@ fun QuickBiteAppBar(
 ) {
     val isScrolled = scrollBehavior.state.overlappedFraction > 0.01f
 
-    when {
-        currentDestination == null || currentDestination.hasRoute<HomeRoute>() -> {
+    when (currentRoute) {
+        HomeRoute -> {
             AppBar(
                 title = stringResource(R.string.app_name),
                 actions = { Avatar(onAvatarClick) },
@@ -50,7 +49,7 @@ fun QuickBiteAppBar(
             )
         }
 
-        currentDestination.hasRoute<OrdersRoute>() -> {
+        OrdersRoute -> {
             AppBar(
                 "Orders",
                 navigationIcon = {
@@ -66,7 +65,7 @@ fun QuickBiteAppBar(
             )
         }
 
-        currentDestination.hasRoute<FavoritesRoute>() -> {
+        FavoritesRoute -> {
             AppBar(
                 title = "Favorites",
                 scrollBehavior = scrollBehavior,
@@ -74,7 +73,7 @@ fun QuickBiteAppBar(
             )
         }
 
-        currentDestination.hasRoute<CartRoute>() -> {
+        CartRoute -> {
             AppBar(
                 title = "Cart",
                 actions = {
@@ -89,7 +88,7 @@ fun QuickBiteAppBar(
             )
         }
 
-        currentDestination.hasRoute<MenuRoute>() -> {
+        is MenuRoute -> {
             AppBar(
                 title = if (isScrolled) menuRestaurant?.name.orEmpty() else "",
                 navigationIcon = {
@@ -114,7 +113,7 @@ fun QuickBiteAppBar(
             )
         }
 
-        currentDestination.hasRoute<OrderConfirmationRoute>() -> {
+        is OrderConfirmationRoute -> {
             AppBar(
                 "Order Confirmed",
                 modifier,

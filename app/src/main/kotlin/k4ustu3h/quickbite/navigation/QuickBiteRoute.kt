@@ -1,8 +1,9 @@
 package k4ustu3h.quickbite.navigation
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
-sealed interface QuickBiteRoute
+sealed interface QuickBiteRoute : NavKey
 
 @Serializable
 data object HomeRoute : QuickBiteRoute

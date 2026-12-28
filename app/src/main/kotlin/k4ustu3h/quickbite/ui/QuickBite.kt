@@ -1,12 +1,10 @@
 package k4ustu3h.quickbite.ui
 
-import androidx.compose.animation.AnimatedContentTransitionScope
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -32,14 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.ui.NavDisplay
 import k4ustu3h.quickbite.data.model.Order
 import k4ustu3h.quickbite.data.model.Restaurant
 import k4ustu3h.quickbite.navigation.CartRoute
@@ -48,7 +41,7 @@ import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.navigation.OrdersRoute
-import k4ustu3h.quickbite.navigation.QuickBiteRoute
+import k4ustu3h.quickbite.navigation.rememberQuickBiteNavigationState
 import k4ustu3h.quickbite.ui.components.core.QuickBiteAppBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteBottomBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteTab
@@ -73,81 +66,55 @@ fun QuickBite(
     favoritesViewModel: FavoritesViewModel = viewModel(),
     ordersViewModel: OrdersViewModel = viewModel(),
 ) {
-    val navController = rememberNavController()
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = backStackEntry?.destination
+    val navigationState = rememberQuickBiteNavigationState()
+    val currentRoute = navigationState.currentRoute
+    val selectedTab = navigationState.selectedBottomTab
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
-    LaunchedEffect(currentDestination?.route) {
+    LaunchedEffect(currentRoute) {
         scrollBehavior.state.contentOffset = 0f
-    }
-
-    val navigateToTab: (QuickBiteRoute) -> Unit = { route ->
-        navController.navigate(route) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
-    }
-
-    val selectedTab = when {
-        currentDestination == null || currentDestination.hasRoute<HomeRoute>() -> QuickBiteTab.HOME
-        currentDestination.hasRoute<FavoritesRoute>() -> QuickBiteTab.FAVORITES
-        currentDestination.hasRoute<CartRoute>() -> QuickBiteTab.CART
-        else -> null
     }
 
     val menuUiState by menuViewModel.uiState.collectAsStateWithLifecycle()
     val cartUiState by cartViewModel.uiState.collectAsStateWithLifecycle()
     val favoritesIds by favoritesViewModel.favoriteIds.collectAsStateWithLifecycle()
-
-    val city = (menuUiState as? MenuUiState.Success)?.menuData?.city ?: ""
-
-    val restaurants = (menuUiState as? MenuUiState.Success)?.menuData?.restaurants.orEmpty()
-    val currentMenuRestaurant = if (currentDestination?.hasRoute<MenuRoute>() == true) {
-        val restaurantId = backStackEntry?.toRoute<MenuRoute>()?.restaurantId
-        restaurants.find { it.id == restaurantId }
-    } else {
-        null
-    }
-
     val orders by ordersViewModel.orders.collectAsStateWithLifecycle()
     val latestOrder by ordersViewModel.latestOrder.collectAsStateWithLifecycle()
-
-    val navigateToOrders: () -> Unit = {
-        navController.navigate(OrdersRoute) {
-            launchSingleTop = true
-        }
-    }
     val checkoutPrefs by ordersViewModel.checkoutPrefs.collectAsStateWithLifecycle()
 
+    val city = (menuUiState as? MenuUiState.Success)?.menuData?.city ?: ""
+    val restaurants = (menuUiState as? MenuUiState.Success)?.menuData?.restaurants.orEmpty()
+    val currentMenuRestaurant = (currentRoute as? MenuRoute)?.let { route ->
+        restaurants.find { it.id == route.restaurantId }
+    }
+
     val motionScheme = MaterialTheme.motionScheme
-
-    val tabEnterTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
-        {
-            fadeIn(animationSpec = motionScheme.fastEffectsSpec())
+    val detailMetadata = remember(motionScheme) {
+        NavDisplay.transitionSpec {
+            (
+                slideInHorizontally(
+                    animationSpec = motionScheme.defaultSpatialSpec(),
+                    initialOffsetX = { it / 6 },
+                ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec())
+                ) togetherWith fadeOut(
+                animationSpec = motionScheme.fastEffectsSpec(),
+            )
+        } + NavDisplay.popTransitionSpec {
+            fadeIn(animationSpec = motionScheme.fastEffectsSpec()) togetherWith (
+                slideOutHorizontally(
+                    animationSpec = motionScheme.defaultSpatialSpec(),
+                    targetOffsetX = { it / 6 },
+                ) + fadeOut(animationSpec = motionScheme.fastEffectsSpec())
+                )
+        } + NavDisplay.predictivePopTransitionSpec {
+            fadeIn(animationSpec = motionScheme.fastEffectsSpec()) togetherWith (
+                slideOutHorizontally(
+                    animationSpec = motionScheme.defaultSpatialSpec(),
+                    targetOffsetX = { it / 6 },
+                ) + fadeOut(animationSpec = motionScheme.fastEffectsSpec())
+                )
         }
-    val tabExitTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
-        {
-            fadeOut(animationSpec = motionScheme.fastEffectsSpec())
-        }
-
-    val detailEnterTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
-        {
-            slideInHorizontally(
-                animationSpec = motionScheme.defaultSpatialSpec(),
-                initialOffsetX = { it / 6 },
-            ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec())
-        }
-    val detailPopExitTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
-        {
-            slideOutHorizontally(
-                animationSpec = motionScheme.defaultSpatialSpec(),
-                targetOffsetX = { it / 6 },
-            ) + fadeOut(animationSpec = motionScheme.fastEffectsSpec())
-        }
+    }
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -162,16 +129,172 @@ fun QuickBite(
         }
     }
 
+    val entryProvider = entryProvider<NavKey> {
+        entry<HomeRoute> {
+            Home(
+                favoritesIds = favoritesIds,
+                uiState = menuUiState,
+                onFavoriteClick = favoritesViewModel::toggleFavorite,
+                onRetry = menuViewModel::loadMenu,
+                onRestaurantClick = { restaurantId ->
+                    navigationState.navigate(MenuRoute(restaurantId))
+                },
+            )
+        }
+
+        entry<OrdersRoute>(metadata = detailMetadata) {
+            var pendingReorder by remember { mutableStateOf<Pair<Restaurant, Order>?>(null) }
+
+            val performReorder: (Restaurant, Order) -> Unit = { restaurant, order ->
+                val result = cartViewModel.reorder(restaurant, order)
+                when {
+                    result.restoredCount == 0 -> {
+                        showMessage("These items are no longer available")
+                    }
+
+                    result.missingCount > 0 -> {
+                        navigationState.selectTab(QuickBiteTab.CART)
+                        showMessage(
+                            "Added ${result.restoredCount} item(s) to cart (${result.missingCount} unavailable)",
+                        )
+                    }
+
+                    else -> {
+                        navigationState.selectTab(QuickBiteTab.CART)
+                        showMessage("Added items from ${restaurant.name} to cart")
+                    }
+                }
+            }
+
+            Orders(
+                orders = orders,
+                onOrderClick = { orderId ->
+                    navigationState.navigate(OrderConfirmationRoute(orderId))
+                },
+                onReorderClick = { order ->
+                    val restaurant = restaurants.find { it.id == order.restaurantId }
+                    if (restaurant == null) {
+                        showMessage("${order.restaurantName} is no longer available")
+                        return@Orders
+                    }
+
+                    if (cartUiState.items.isNotEmpty() && cartUiState.restaurantId != restaurant.id) {
+                        pendingReorder = restaurant to order
+                    } else {
+                        performReorder(restaurant, order)
+                    }
+                },
+                onBrowseRestaurantsClick = { navigationState.selectTab(QuickBiteTab.HOME) },
+            )
+
+            pendingReorder?.let { (restaurant, order) ->
+                AlertDialog(
+                    onDismissRequest = { pendingReorder = null },
+                    title = { Text("Replace cart items?") },
+                    text = {
+                        Text(
+                            "Your cart contains items from ${cartUiState.restaurantName}. " + "Reordering will replace them with items from ${restaurant.name}.",
+                        )
+                    },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                pendingReorder = null
+                                performReorder(restaurant, order)
+                            },
+                            shapes = ButtonDefaults.shapes(),
+                        ) {
+                            Text("Replace")
+                        }
+                    },
+                    dismissButton = {
+                        OutlinedButton(
+                            onClick = { pendingReorder = null },
+                            shapes = ButtonDefaults.shapes(),
+                        ) {
+                            Text("Cancel")
+                        }
+                    },
+                )
+            }
+        }
+
+        entry<FavoritesRoute> {
+            Favorites(
+                favoritesIds = favoritesIds,
+                onBrowseRestaurantsClick = { navigationState.selectTab(QuickBiteTab.HOME) },
+                onFavoriteClick = favoritesViewModel::toggleFavorite,
+                onRestaurantClick = { restaurantId ->
+                    navigationState.navigate(MenuRoute(restaurantId))
+                },
+                onRetry = menuViewModel::loadMenu,
+                uiState = menuUiState,
+            )
+        }
+
+        entry<CartRoute> {
+            Cart(
+                checkoutPrefs,
+                cartUiState = cartUiState,
+                onBrowseRestaurantsClick = { navigationState.selectTab(QuickBiteTab.HOME) },
+                onDecrementDish = cartViewModel::decrementDish,
+                onIncrementDish = cartViewModel::incrementDish,
+                onConfirmOrder = { address, paymentMethod ->
+                    val order = ordersViewModel.placeOrder(
+                        cartUiState = cartUiState,
+                        deliveryAddress = address,
+                        paymentMethod = paymentMethod,
+                    )
+                    if (order != null) {
+                        cartViewModel.clearCart()
+                        navigationState.navigateAfterCheckout(order.id)
+                    }
+                },
+                onRestaurantClick = { restaurantId ->
+                    navigationState.navigate(MenuRoute(restaurantId))
+                },
+            )
+        }
+
+        entry<MenuRoute>(metadata = detailMetadata) { route ->
+            val restaurant = restaurants.find { it.id == route.restaurantId }
+            if (restaurant != null) {
+                Menu(
+                    cartUiState = cartUiState,
+                    restaurant = restaurant,
+                    onAddDishClick = { dish -> cartViewModel.addDish(restaurant, dish) },
+                    onConfirmRestaurantSwitch = cartViewModel::confirmRestaurantSwitch,
+                    onDecrementDish = cartViewModel::decrementDish,
+                    onDismissRestaurantSwitch = cartViewModel::dismissRestaurantSwitch,
+                    onIncrementDish = cartViewModel::incrementDish,
+                    onViewCartClick = { navigationState.selectTab(QuickBiteTab.CART) },
+                )
+            }
+        }
+
+        entry<OrderConfirmationRoute>(metadata = detailMetadata) { route ->
+            val order = orders.find { it.id == route.orderId }
+                ?: latestOrder?.takeIf { it.id == route.orderId }
+            if (order != null) {
+                OrderConfirmation(
+                    order = order,
+                    onBackToHomeClick = { navigationState.selectTab(QuickBiteTab.HOME) },
+                    onViewOrdersClick = navigationState::navigateToOrdersFromConfirmation,
+                )
+            }
+        }
+    }
+
     Scaffold(
         topBar = {
             QuickBiteAppBar(
                 city = city,
-                currentDestination = currentDestination,
+                currentRoute = currentRoute,
                 isCartEmpty = cartUiState.isEmpty,
                 isMenuRestaurantFavorite = currentMenuRestaurant != null && currentMenuRestaurant.id in favoritesIds,
                 menuRestaurant = currentMenuRestaurant,
-                onBackClick = { navController.navigateUp() },
-                onAvatarClick = navigateToOrders,
+                onBackClick = navigationState::goBack,
+                onAvatarClick = { navigationState.navigate(OrdersRoute) },
                 onClearCart = {
                     val previousCart = cartUiState
                     cartViewModel.clearCart()
@@ -189,238 +312,41 @@ fun QuickBite(
                 },
                 onToggleMenuFavorite = {
                     currentMenuRestaurant?.let {
-                        favoritesViewModel.toggleFavorite(
-                            it.id,
-                        )
+                        favoritesViewModel.toggleFavorite(it.id)
                     }
                 },
                 scrollBehavior = scrollBehavior,
             )
         },
+        modifier = modifier
+            .fillMaxSize()
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
         bottomBar = {
             if (selectedTab != null) {
                 QuickBiteBottomBar(
                     cartItemCount = cartUiState.totalItemCount,
                     selectedTab = selectedTab,
-                    onTabSelect = { tab ->
-                        val route: QuickBiteRoute = when (tab) {
-                            QuickBiteTab.HOME -> HomeRoute
-                            QuickBiteTab.FAVORITES -> FavoritesRoute
-                            QuickBiteTab.CART -> CartRoute
-                        }
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
+                    onTabSelect = navigationState::selectTab,
                 )
             }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        modifier = modifier
-            .fillMaxSize()
-            .nestedScroll(scrollBehavior.nestedScrollConnection),
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = HomeRoute,
-            modifier = Modifier
+        NavDisplay(
+            navigationState.toDecoratedEntries(entryProvider),
+            Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            enterTransition = tabEnterTransition,
-            exitTransition = tabExitTransition,
-            popEnterTransition = tabEnterTransition,
-            popExitTransition = tabExitTransition,
-        ) {
-            composable<HomeRoute> {
-                Home(
-                    favoritesIds = favoritesIds,
-                    uiState = menuUiState,
-                    onFavoriteClick = favoritesViewModel::toggleFavorite,
-                    onRetry = menuViewModel::loadMenu,
-                    onRestaurantClick = { restaurantId ->
-                        navController.navigate(
-                            MenuRoute(restaurantId),
-                        )
-                    },
-                )
-            }
-            composable<OrdersRoute>(
-                enterTransition = detailEnterTransition,
-                popExitTransition = detailPopExitTransition,
-            ) {
-                var pendingReorder by remember { mutableStateOf<Pair<Restaurant, Order>?>(null) }
-
-                val performReorder: (Restaurant, Order) -> Unit = { restaurant, order ->
-                    val result = cartViewModel.reorder(restaurant, order)
-                    when {
-                        result.restoredCount == 0 -> {
-                            showMessage("These items are no longer available")
-                        }
-
-                        result.missingCount > 0 -> {
-                            navigateToTab(CartRoute)
-                            showMessage(
-                                "Added ${result.restoredCount} item(s) to cart (${result.missingCount} unavailable)",
-                            )
-                        }
-
-                        else -> {
-                            navigateToTab(CartRoute)
-                            showMessage("Added items from ${restaurant.name} to cart")
-                        }
-                    }
-                }
-
-                Orders(
-                    orders,
-                    { orderId ->
-                        navController.navigate(OrderConfirmationRoute(orderId))
-                    },
-                    { order ->
-                        val restaurant = restaurants.find { it.id == order.restaurantId }
-                        if (restaurant == null) {
-                            showMessage("${order.restaurantName} is no longer available")
-                            return@Orders
-                        }
-
-                        if (cartUiState.items.isNotEmpty() && cartUiState.restaurantId != restaurant.id) {
-                            pendingReorder = restaurant to order
-                        } else {
-                            performReorder(restaurant, order)
-                        }
-                    },
-                    { navigateToTab(HomeRoute) },
-                )
-
-                pendingReorder?.let { (restaurant, order) ->
-                    AlertDialog(
-                        { pendingReorder = null },
-                        title = { Text("Replace cart items?") },
-                        text = {
-                            Text(
-                                "Your cart contains items from ${cartUiState.restaurantName}. " + "Reordering will replace them with items from ${restaurant.name}.",
-                            )
-                        },
-                        confirmButton = {
-                            Button(
-                                {
-                                    pendingReorder = null
-                                    performReorder(restaurant, order)
-                                },
-                                ButtonDefaults.shapes(),
-                            ) {
-                                Text("Replace")
-                            }
-                        },
-                        dismissButton = {
-                            OutlinedButton(
-                                { pendingReorder = null },
-                                ButtonDefaults.shapes(),
-                            ) {
-                                Text("Cancel")
-                            }
-                        },
-                    )
-                }
-            }
-            composable<FavoritesRoute> {
-                Favorites(
-                    favoritesIds = favoritesIds,
-                    onBrowseRestaurantsClick = { navigateToTab(HomeRoute) },
-                    onFavoriteClick = favoritesViewModel::toggleFavorite,
-                    onRestaurantClick = { restaurantId ->
-                        navController.navigate(MenuRoute(restaurantId))
-                    },
-                    onRetry = menuViewModel::loadMenu,
-                    uiState = menuUiState,
-                )
-            }
-            composable<CartRoute> {
-                Cart(
-                    checkoutPrefs,
-                    cartUiState = cartUiState,
-                    onBrowseRestaurantsClick = {
-                        navController.navigate(HomeRoute) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onDecrementDish = cartViewModel::decrementDish,
-                    onIncrementDish = cartViewModel::incrementDish,
-                    onConfirmOrder = { address, paymentMethod ->
-                        val order = ordersViewModel.placeOrder(
-                            cartUiState = cartUiState,
-                            deliveryAddress = address,
-                            paymentMethod = paymentMethod,
-                        )
-                        if (order != null) {
-                            cartViewModel.clearCart()
-                            navController.navigate(OrderConfirmationRoute(order.id)) {
-                                popUpTo<CartRoute> { inclusive = true }
-                            }
-                        }
-                    },
-                    onRestaurantClick = { restaurantId ->
-                        navController.navigate(MenuRoute(restaurantId))
-                    },
-                )
-            }
-            composable<MenuRoute>(
-                enterTransition = detailEnterTransition,
-                popExitTransition = detailPopExitTransition,
-            ) { entry ->
-                val args = entry.toRoute<MenuRoute>()
-                val restaurant = restaurants.find { it.id == args.restaurantId }
-                if (restaurant != null) {
-                    Menu(
-                        cartUiState = cartUiState,
-                        restaurant = restaurant,
-                        onAddDishClick = { dish -> cartViewModel.addDish(restaurant, dish) },
-                        onConfirmRestaurantSwitch = cartViewModel::confirmRestaurantSwitch,
-                        onDecrementDish = cartViewModel::decrementDish,
-                        onDismissRestaurantSwitch = cartViewModel::dismissRestaurantSwitch,
-                        onIncrementDish = cartViewModel::incrementDish,
-                        onViewCartClick = {
-                            navController.navigate(CartRoute) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                    )
-                }
-            }
-            composable<OrderConfirmationRoute>(
-                enterTransition = detailEnterTransition,
-                popExitTransition = detailPopExitTransition,
-            ) { entry ->
-                val args = entry.toRoute<OrderConfirmationRoute>()
-                val order = orders.find { it.id == args.orderId }
-                    ?: latestOrder?.takeIf { it.id == args.orderId }
-                if (order != null) {
-                    OrderConfirmation(
-                        order,
-                        { navigateToTab(HomeRoute) },
-                        {
-                            if (!navController.popBackStack<OrdersRoute>(false)) {
-                                navController.navigate(OrdersRoute) {
-                                    popUpTo<OrderConfirmationRoute> { inclusive = true }
-                                    launchSingleTop = true
-                                }
-                            }
-                        },
-                    )
-                }
-            }
-        }
+            onBack = navigationState::goBack,
+            transitionSpec = {
+                fadeIn(motionScheme.fastEffectsSpec()) togetherWith fadeOut(motionScheme.fastEffectsSpec())
+            },
+            popTransitionSpec = {
+                fadeIn(motionScheme.fastEffectsSpec()) togetherWith fadeOut(motionScheme.fastEffectsSpec())
+            },
+            predictivePopTransitionSpec = {
+                fadeIn(motionScheme.fastEffectsSpec()) togetherWith fadeOut(motionScheme.fastEffectsSpec())
+            },
+        )
     }
 }
