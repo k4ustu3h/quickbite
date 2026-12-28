@@ -1,10 +1,18 @@
 package k4ustu3h.quickbite.ui
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -19,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -108,6 +117,32 @@ fun QuickBite(
     }
     val checkoutPrefs by ordersViewModel.checkoutPrefs.collectAsStateWithLifecycle()
 
+    val motionScheme = MaterialTheme.motionScheme
+
+    val tabEnterTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
+        {
+            fadeIn(animationSpec = motionScheme.fastEffectsSpec())
+        }
+    val tabExitTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
+        {
+            fadeOut(animationSpec = motionScheme.fastEffectsSpec())
+        }
+
+    val detailEnterTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition =
+        {
+            slideInHorizontally(
+                animationSpec = motionScheme.defaultSpatialSpec(),
+                initialOffsetX = { it / 6 },
+            ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec())
+        }
+    val detailPopExitTransition: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition =
+        {
+            slideOutHorizontally(
+                animationSpec = motionScheme.defaultSpatialSpec(),
+                targetOffsetX = { it / 6 },
+            ) + fadeOut(animationSpec = motionScheme.fastEffectsSpec())
+        }
+
     Scaffold(
         topBar = {
             QuickBiteAppBar(
@@ -161,6 +196,10 @@ fun QuickBite(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
+            enterTransition = tabEnterTransition,
+            exitTransition = tabExitTransition,
+            popEnterTransition = tabEnterTransition,
+            popExitTransition = tabExitTransition,
         ) {
             composable<HomeRoute> {
                 Home(
@@ -175,7 +214,10 @@ fun QuickBite(
                     },
                 )
             }
-            composable<OrdersRoute> {
+            composable<OrdersRoute>(
+                enterTransition = detailEnterTransition,
+                popExitTransition = detailPopExitTransition,
+            ) {
                 var pendingReorder by remember { mutableStateOf<Pair<Restaurant, Order>?>(null) }
 
                 Orders(
@@ -275,7 +317,10 @@ fun QuickBite(
                     },
                 )
             }
-            composable<MenuRoute> { entry ->
+            composable<MenuRoute>(
+                enterTransition = detailEnterTransition,
+                popExitTransition = detailPopExitTransition,
+            ) { entry ->
                 val args = entry.toRoute<MenuRoute>()
                 val restaurant = restaurants.find { it.id == args.restaurantId }
                 if (restaurant != null) {
@@ -299,7 +344,10 @@ fun QuickBite(
                     )
                 }
             }
-            composable<OrderConfirmationRoute> { entry ->
+            composable<OrderConfirmationRoute>(
+                enterTransition = detailEnterTransition,
+                popExitTransition = detailPopExitTransition,
+            ) { entry ->
                 val args = entry.toRoute<OrderConfirmationRoute>()
                 val order = orders.find { it.id == args.orderId }
                     ?: latestOrder?.takeIf { it.id == args.orderId }
