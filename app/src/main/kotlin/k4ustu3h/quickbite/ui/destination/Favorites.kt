@@ -27,7 +27,7 @@ import k4ustu3h.quickbite.viewmodel.MenuUiState
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun Favorites(
-    favoritesIds: Set<String>,
+    favoritesIds: List<String>,
     onBrowseRestaurantsClick: () -> Unit,
     onFavoriteClick: (String) -> Unit,
     onRestaurantClick: (String) -> Unit,
@@ -56,10 +56,10 @@ fun Favorites(
             }
 
             is MenuUiState.Success -> {
-                val favoriteRestaurants = remember(
-                    uiState.menuData.restaurants,
-                    favoritesIds,
-                ) { uiState.menuData.restaurants.filter { it.id in favoritesIds } }
+                val favoriteRestaurants = remember(uiState.menuData.restaurants, favoritesIds) {
+                    val restaurantsById = uiState.menuData.restaurants.associateBy { it.id }
+                    favoritesIds.mapNotNull { id -> restaurantsById[id] }
+                }
                 if (favoriteRestaurants.isEmpty()) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,

@@ -46,7 +46,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 @Composable
 fun Home(
     cartUiState: CartUiState,
-    favoritesIds: Set<String>,
+    favoritesIds: List<String>,
     onFavoriteClick: (String) -> Unit,
     onRestaurantClick: (String) -> Unit,
     onRetry: () -> Unit,
