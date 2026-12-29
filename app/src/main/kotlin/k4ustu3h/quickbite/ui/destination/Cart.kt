@@ -37,6 +37,7 @@ import k4ustu3h.quickbite.ui.components.cart.CheckoutBottomSheet
 import k4ustu3h.quickbite.ui.components.core.QuantityStepper
 import k4ustu3h.quickbite.ui.components.core.VegMarker
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
+import k4ustu3h.quickbite.util.FREE_DELIVERY_THRESHOLD_PAISE
 import k4ustu3h.quickbite.util.formatAsRupees
 import k4ustu3h.quickbite.viewmodel.CartUiState
 
@@ -165,8 +166,7 @@ fun Cart(
                 }
 
                 item(key = "delivery_banner") {
-                    val remaining =
-                        CartUiState.FREE_DELIVERY_THRESHOLD_PAISE - cartUiState.itemTotalPaise
+                    val remaining = FREE_DELIVERY_THRESHOLD_PAISE - cartUiState.itemTotalPaise
                     Text(
                         text = if (remaining > 0) {
                             "Add ${remaining.formatAsRupees()} more for free delivery"
