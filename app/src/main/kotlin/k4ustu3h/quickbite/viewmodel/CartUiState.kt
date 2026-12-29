@@ -21,4 +21,8 @@ data class CartUiState(
     val grandTotalPaise: Int get() = bill.toPayPaise
 
     fun quantityOf(dishId: String): Int = items.find { it.dish.id == dishId }?.quantity ?: 0
+
+    companion object {
+        const val MAX_ITEM_QUANTITY = 10
+    }
 }

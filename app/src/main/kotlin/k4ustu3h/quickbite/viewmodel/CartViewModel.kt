@@ -64,7 +64,11 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
             val existing = state.items.find { it.dish.id == dish.id }
             val updatedItems = if (existing != null) {
                 state.items.map { item ->
-                    if (item.dish.id == dish.id) item.copy(quantity = item.quantity + 1) else item
+                    if (item.dish.id == dish.id) {
+                        item.copy(quantity = (item.quantity + 1).coerceAtMost(CartUiState.MAX_ITEM_QUANTITY))
+                    } else {
+                        item
+                    }
                 }
             } else {
                 state.items + CartItem(dish = dish, quantity = 1)
@@ -79,15 +83,23 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
         persistCurrentCart()
     }
 
-    fun incrementDish(dishId: String) {
+    fun incrementDish(dishId: String): Int {
+        var updatedQuantity = 0
         _uiState.update { state ->
             state.copy(
                 items = state.items.map { item ->
-                    if (item.dish.id == dishId) item.copy(quantity = item.quantity + 1) else item
+                    if (item.dish.id == dishId) {
+                        val next = (item.quantity + 1).coerceAtMost(CartUiState.MAX_ITEM_QUANTITY)
+                        updatedQuantity = next
+                        item.copy(quantity = next)
+                    } else {
+                        item
+                    }
                 },
             )
         }
         persistCurrentCart()
+        return updatedQuantity
     }
 
     fun decrementDish(dishId: String) {
@@ -146,7 +158,7 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
         val dishesById = restaurant.dishes.associateBy { it.id }
         val restoredItems = order.items.mapNotNull { orderItem ->
             val dish = dishesById[orderItem.dishId] ?: return@mapNotNull null
-            CartItem(dish, orderItem.quantity)
+            CartItem(dish, orderItem.quantity.coerceIn(1, CartUiState.MAX_ITEM_QUANTITY))
         }
 
         val missingCount = order.items.size - restoredItems.size

@@ -51,6 +51,7 @@ import k4ustu3h.quickbite.ui.destination.Home
 import k4ustu3h.quickbite.ui.destination.Menu
 import k4ustu3h.quickbite.ui.destination.OrderConfirmation
 import k4ustu3h.quickbite.ui.destination.Orders
+import k4ustu3h.quickbite.viewmodel.CartUiState
 import k4ustu3h.quickbite.viewmodel.CartViewModel
 import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
 import k4ustu3h.quickbite.viewmodel.MenuUiState
@@ -126,6 +127,13 @@ fun QuickBite(
                 message = message,
                 duration = SnackbarDuration.Short,
             )
+        }
+    }
+
+    val handleIncrementDish: (String) -> Unit = { dishId ->
+        val newQuantity = cartViewModel.incrementDish(dishId)
+        if (newQuantity >= CartUiState.MAX_ITEM_QUANTITY) {
+            showMessage("Maximum ${CartUiState.MAX_ITEM_QUANTITY} per item")
         }
     }
 
@@ -238,7 +246,7 @@ fun QuickBite(
                 cartUiState = cartUiState,
                 onBrowseRestaurantsClick = { navigationState.selectTab(QuickBiteTab.HOME) },
                 onDecrementDish = cartViewModel::decrementDish,
-                onIncrementDish = cartViewModel::incrementDish,
+                onIncrementDish = handleIncrementDish,
                 onConfirmOrder = { address, paymentMethod ->
                     val order = ordersViewModel.placeOrder(
                         cartUiState = cartUiState,
@@ -266,7 +274,7 @@ fun QuickBite(
                     onConfirmRestaurantSwitch = cartViewModel::confirmRestaurantSwitch,
                     onDecrementDish = cartViewModel::decrementDish,
                     onDismissRestaurantSwitch = cartViewModel::dismissRestaurantSwitch,
-                    onIncrementDish = cartViewModel::incrementDish,
+                    onIncrementDish = handleIncrementDish,
                     onViewCartClick = { navigationState.selectTab(QuickBiteTab.CART) },
                 )
             }

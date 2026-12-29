@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.ui.theme.icon.Add
 import k4ustu3h.quickbite.ui.theme.icon.Remove
+import k4ustu3h.quickbite.viewmodel.CartUiState
 
 @Composable
 fun QuantityStepper(
@@ -27,7 +28,9 @@ fun QuantityStepper(
     onDecrement: () -> Unit,
     onIncrement: () -> Unit,
     modifier: Modifier = Modifier,
+    maxQuantity: Int = CartUiState.MAX_ITEM_QUANTITY,
 ) {
+    val canIncrement = quantity < maxQuantity
     val decInteraction = remember { MutableInteractionSource() }
     val countInteraction = remember { MutableInteractionSource() }
     val incInteraction = remember { MutableInteractionSource() }
@@ -85,6 +88,7 @@ fun QuantityStepper(
                         ShapeDefaults.ExtraSmall,
                     ),
                     Modifier.animateWidth(incInteraction),
+                    canIncrement,
                     interactionSource = incInteraction,
                 ) {
                     Icon(Add, "Increase")

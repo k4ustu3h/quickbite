@@ -38,6 +38,7 @@ import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.ui.components.core.QuantityStepper
 import k4ustu3h.quickbite.ui.components.core.VegMarker
 import k4ustu3h.quickbite.util.formatAsRupees
+import k4ustu3h.quickbite.viewmodel.CartUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -183,6 +184,14 @@ fun DishDetailBottomSheet(
                         }
                     }
                 }
+            }
+            if (quantity >= CartUiState.MAX_ITEM_QUANTITY) {
+                Text(
+                    "Maximum ${CartUiState.MAX_ITEM_QUANTITY} per item",
+                    Modifier.align(Alignment.End),
+                    MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium,
+                )
             }
         }
     }
