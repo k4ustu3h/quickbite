@@ -3,8 +3,6 @@ package k4ustu3h.quickbite.ui.destination
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -13,7 +11,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FlexibleBottomAppBar
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -32,12 +29,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant
+import k4ustu3h.quickbite.ui.components.core.ViewCartBar
 import k4ustu3h.quickbite.ui.components.menu.DishDetailBottomSheet
 import k4ustu3h.quickbite.ui.components.menu.DishRow
 import k4ustu3h.quickbite.ui.components.menu.MenuFilterBar
 import k4ustu3h.quickbite.ui.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
-import k4ustu3h.quickbite.util.formatAsRupees
 import k4ustu3h.quickbite.viewmodel.CartUiState
 
 @Composable
@@ -169,25 +166,13 @@ fun Menu(
                 }
             }
         }
-        if (!cartUiState.isEmpty) {
-            FlexibleBottomAppBar(windowInsets = WindowInsets(0)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("${cartUiState.totalItemCount} item(s)")
-                        Text(
-                            fontWeight = FontWeight.Bold,
-                            text = cartUiState.itemTotalPaise.formatAsRupees(),
-                        )
-                    }
-                    Button(onViewCartClick, ButtonDefaults.shapes(), Modifier.weight(1f)) {
-                        Text("View Cart")
-                    }
-                }
-            }
-        }
+        ViewCartBar(
+            !cartUiState.isEmpty,
+            cartUiState.totalItemCount,
+            cartUiState.itemTotalPaise,
+            onViewCartClick,
+            restaurantName = cartUiState.restaurantName,
+        )
     }
     selectedDish?.let { dish ->
         DishDetailBottomSheet(

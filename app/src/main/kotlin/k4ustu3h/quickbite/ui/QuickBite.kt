@@ -140,7 +140,9 @@ fun QuickBite(
     val entryProvider = entryProvider<NavKey> {
         entry<HomeRoute> {
             Home(
+                cartUiState,
                 favoritesIds = favoritesIds,
+                onViewCartClick = { navigationState.selectTab(QuickBiteTab.CART) },
                 uiState = menuUiState,
                 onFavoriteClick = favoritesViewModel::toggleFavorite,
                 onRetry = menuViewModel::loadMenu,
