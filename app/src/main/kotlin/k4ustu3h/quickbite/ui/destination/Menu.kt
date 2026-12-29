@@ -32,6 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant
+import k4ustu3h.quickbite.ui.components.menu.DishDetailBottomSheet
 import k4ustu3h.quickbite.ui.components.menu.DishRow
 import k4ustu3h.quickbite.ui.components.menu.MenuFilterBar
 import k4ustu3h.quickbite.ui.components.menu.RestaurantHeader
@@ -53,6 +54,11 @@ fun Menu(
 ) {
     var dishQuery by rememberSaveable { mutableStateOf("") }
     var vegOnly by rememberSaveable { mutableStateOf(false) }
+    var selectedDishId by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val selectedDish = remember(restaurant.dishes, selectedDishId) {
+        restaurant.dishes.find { it.id == selectedDishId }
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         val hasNonVegDishes = remember(restaurant.dishes) { restaurant.dishes.any { !it.isVeg } }
@@ -147,6 +153,7 @@ fun Menu(
                         Column(modifier = Modifier.animateItem()) {
                             DishRow(
                                 dish = dish,
+                                { selectedDishId = dish.id },
                                 onAddClick = { onAddDishClick(dish) },
                                 onDecrementClick = { onDecrementDish(dish.id) },
                                 onIncrementClick = { onIncrementDish(dish.id) },
@@ -181,6 +188,16 @@ fun Menu(
                 }
             }
         }
+    }
+    selectedDish?.let { dish ->
+        DishDetailBottomSheet(
+            dish,
+            cartUiState.quantityOf(dish.id),
+            { selectedDishId = null },
+            { onAddDishClick(dish) },
+            { onDecrementDish(dish.id) },
+            { onIncrementDish(dish.id) },
+        )
     }
     if (cartUiState.pendingSwitch != null) {
         AlertDialog(

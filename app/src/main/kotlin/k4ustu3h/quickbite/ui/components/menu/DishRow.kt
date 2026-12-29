@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -40,6 +41,7 @@ import k4ustu3h.quickbite.util.formatAsRupees
 @Composable
 fun DishRow(
     dish: Dish,
+    onClick: () -> Unit,
     onAddClick: () -> Unit,
     onDecrementClick: () -> Unit,
     onIncrementClick: () -> Unit,
@@ -53,6 +55,7 @@ fun DishRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
@@ -183,6 +186,7 @@ private fun DishRowPreview() {
                     category = "Biryani",
                     imageUrl = "",
                 ),
+                {},
                 onAddClick = {},
                 onDecrementClick = {},
                 onIncrementClick = {},
@@ -191,6 +195,7 @@ private fun DishRowPreview() {
             DishRow(
                 dish = Dish(
                     id = "dsh_1006",
+
                     name = "Double Ka Meetha",
                     description = "Hyderabadi bread pudding soaked in saffron cardamom syrup and topped with khoya.",
                     pricePaise = 11000,
@@ -200,6 +205,7 @@ private fun DishRowPreview() {
                     category = "Desserts",
                     imageUrl = "",
                 ),
+                {},
                 onAddClick = {},
                 onDecrementClick = {},
                 onIncrementClick = {},
