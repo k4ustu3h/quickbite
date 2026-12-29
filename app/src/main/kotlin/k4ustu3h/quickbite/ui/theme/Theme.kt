@@ -41,8 +41,7 @@ fun QuickBiteTheme(
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
+        colorScheme,
         content = content,
     )
 }

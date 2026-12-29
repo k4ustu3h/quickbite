@@ -57,88 +57,88 @@ fun Cart(
     Column(modifier.fillMaxSize()) {
         if (cartUiState.isEmpty) {
             Column(
-                modifier = Modifier
+                Modifier
                     .fillMaxSize()
                     .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "Your cart is empty",
-                    style = MaterialTheme.typography.titleMedium,
+                    "Your cart is empty",
                     fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleMedium,
                 )
                 Text(
-                    text = "Add dishes from a restaurant to get started.",
-                    style = MaterialTheme.typography.bodyMedium,
+                    "Add dishes from a restaurant to get started.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
                 Button(onBrowseRestaurantsClick, ButtonDefaults.shapes()) {
-                    Text(text = "Browse Restaurants")
+                    Text("Browse Restaurants")
                 }
             }
         } else {
             LazyColumn(
-                modifier = Modifier
+                Modifier
                     .fillMaxWidth()
                     .weight(1f),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                contentPadding = PaddingValues(16.dp, 8.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val restaurantId = cartUiState.restaurantId
                 val restaurantName = cartUiState.restaurantName
                 if (restaurantId != null && restaurantName != null) {
-                    item(key = "restaurant_header") {
+                    item("restaurant_header") {
                         Column(
-                            modifier = Modifier
+                            Modifier
                                 .fillMaxWidth()
                                 .clickable { onRestaurantClick(restaurantId) }
                                 .padding(vertical = 4.dp),
                         ) {
                             Text(
-                                text = "Ordering from",
-                                style = MaterialTheme.typography.labelMedium,
+                                "Ordering from",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.labelMedium,
                             )
                             Text(
-                                text = restaurantName,
-                                style = MaterialTheme.typography.titleMedium,
+                                restaurantName,
                                 fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.titleMedium,
                             )
                         }
                     }
                 }
 
                 itemsIndexed(
-                    items = cartUiState.items,
-                    key = { _, item -> item.dish.id },
+                    cartUiState.items,
+                    { _, item -> item.dish.id },
                 ) { index, item ->
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            Modifier.fillMaxWidth(),
+                            Arrangement.SpaceBetween,
                         ) {
                             Column(
-                                modifier = Modifier
+                                Modifier
                                     .weight(1f)
                                     .padding(end = 12.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                                Arrangement.spacedBy(12.dp),
                             ) {
                                 Row(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    VegMarker(isVeg = item.dish.isVeg)
+                                    VegMarker(item.dish.isVeg)
                                     Text(
-                                        text = item.dish.name,
-                                        style = MaterialTheme.typography.titleSmall,
+                                        item.dish.name,
                                         fontWeight = FontWeight.SemiBold,
+                                        style = MaterialTheme.typography.titleSmall,
                                     )
                                 }
                                 Text(
-                                    text = item.dish.pricePaise.formatAsRupees(),
-                                    style = MaterialTheme.typography.bodySmall,
+                                    item.dish.pricePaise.formatAsRupees(),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    style = MaterialTheme.typography.bodySmall,
                                 )
                             }
 
@@ -147,14 +147,14 @@ fun Cart(
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 QuantityStepper(
-                                    quantity = item.quantity,
-                                    onDecrement = { onDecrementDish(item.dish.id) },
-                                    onIncrement = { onIncrementDish(item.dish.id) },
+                                    item.quantity,
+                                    { onDecrementDish(item.dish.id) },
+                                    { onIncrementDish(item.dish.id) },
                                 )
                                 Text(
-                                    text = item.lineTotalPaise.formatAsRupees(),
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    item.lineTotalPaise.formatAsRupees(),
                                     fontWeight = FontWeight.Medium,
+                                    style = MaterialTheme.typography.bodyMedium,
                                 )
                             }
                         }
@@ -165,52 +165,52 @@ fun Cart(
                     }
                 }
 
-                item(key = "delivery_banner") {
+                item("delivery_banner") {
                     val remaining = FREE_DELIVERY_THRESHOLD_PAISE - cartUiState.itemTotalPaise
                     Text(
-                        text = if (remaining > 0) {
+                        if (remaining > 0) {
                             "Add ${remaining.formatAsRupees()} more for free delivery"
                         } else {
                             "You've unlocked free delivery!"
                         },
-                        style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.labelMedium,
                     )
                 }
 
-                item(key = "bill_summary") {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                item("bill_summary") {
+                    Card(Modifier.fillMaxWidth()) {
                         Column(
-                            modifier = Modifier
+                            Modifier
                                 .fillMaxWidth()
                                 .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            Arrangement.spacedBy(8.dp),
                         ) {
                             Text(
-                                text = "Bill Summary",
-                                style = MaterialTheme.typography.titleSmall,
+                                "Bill Summary",
                                 fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.titleSmall,
                             )
                             BillRow(
-                                label = "Item Total",
-                                value = cartUiState.itemTotalPaise.formatAsRupees(),
+                                "Item Total",
+                                cartUiState.itemTotalPaise.formatAsRupees(),
                             )
                             BillRow(
-                                label = "Delivery Fee",
-                                value = if (cartUiState.deliveryFeePaise == 0) {
+                                "Delivery Fee",
+                                if (cartUiState.deliveryFeePaise == 0) {
                                     "FREE"
                                 } else {
                                     cartUiState.deliveryFeePaise.formatAsRupees()
                                 },
                             )
                             BillRow(
-                                label = "Taxes & Charges (5% GST)",
-                                value = cartUiState.taxPaise.formatAsRupees(),
+                                "Taxes & Charges (5% GST)",
+                                cartUiState.taxPaise.formatAsRupees(),
                             )
                             HorizontalDivider()
                             BillRow(
-                                label = "Grand Total",
-                                value = cartUiState.grandTotalPaise.formatAsRupees(),
+                                "Grand Total",
+                                cartUiState.grandTotalPaise.formatAsRupees(),
                                 bold = true,
                             )
                         }
@@ -220,20 +220,20 @@ fun Cart(
 
             FlexibleBottomAppBar(windowInsets = WindowInsets(0)) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                    Modifier.fillMaxWidth(),
+                    Arrangement.SpaceBetween,
+                    Alignment.CenterVertically,
                 ) {
                     Column {
                         Text(
-                            text = "To Pay",
-                            style = MaterialTheme.typography.labelSmall,
+                            "To Pay",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.labelSmall,
                         )
                         Text(
-                            text = cartUiState.grandTotalPaise.formatAsRupees(),
-                            style = MaterialTheme.typography.titleMedium,
+                            cartUiState.grandTotalPaise.formatAsRupees(),
                             fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleMedium,
                         )
                     }
                     Button({ showCheckoutSheet = true }, ButtonDefaults.shapes()) {
@@ -245,13 +245,13 @@ fun Cart(
     }
     if (showCheckoutSheet && !cartUiState.isEmpty) {
         CheckoutBottomSheet(
-            restaurantName = cartUiState.restaurantName.orEmpty(),
+            cartUiState.restaurantName.orEmpty(),
             checkoutPrefs.deliveryAddress,
             checkoutPrefs.paymentMethod,
-            itemCount = cartUiState.totalItemCount,
-            grandTotalPaise = cartUiState.grandTotalPaise,
-            onDismiss = { showCheckoutSheet = false },
-            onConfirmOrder = { address, paymentMethod ->
+            cartUiState.totalItemCount,
+            cartUiState.grandTotalPaise,
+            { showCheckoutSheet = false },
+            { address, paymentMethod ->
                 showCheckoutSheet = false
                 onConfirmOrder(address, paymentMethod)
             },
@@ -265,12 +265,12 @@ private fun EmptyCartPreview() {
     QuickBiteTheme {
         Cart(
             CheckoutPrefs(),
-            cartUiState = CartUiState(),
-            onBrowseRestaurantsClick = {},
-            onConfirmOrder = { _, _ -> },
-            onDecrementDish = {},
-            onIncrementDish = {},
-            onRestaurantClick = {},
+            CartUiState(),
+            {},
+            { _, _ -> },
+            {},
+            {},
+            {},
         )
     }
 }
@@ -281,45 +281,45 @@ private fun PopulatedCartPreview() {
     QuickBiteTheme {
         Cart(
             CheckoutPrefs(),
-            cartUiState = CartUiState(
-                restaurantId = "rst_101",
-                restaurantName = "Biryani Junction",
-                items = listOf(
+            CartUiState(
+                "rst_101",
+                "Biryani Junction",
+                listOf(
                     CartItem(
-                        dish = Dish(
-                            id = "dsh_1001",
-                            name = "Veg Dum Biryani",
-                            description = "",
-                            pricePaise = 24900,
+                        Dish(
+                            "dsh_1001",
+                            "Veg Dum Biryani",
+                            "",
+                            24900,
                             isVeg = true,
-                            isBestseller = true,
-                            rating = 4.3,
-                            category = "Biryani",
-                            imageUrl = "",
+                            true,
+                            4.3,
+                            "Biryani",
+                            "",
                         ),
-                        quantity = 2,
+                        2,
                     ),
                     CartItem(
-                        dish = Dish(
-                            id = "dsh_1006",
-                            name = "Double Ka Meetha",
-                            description = "",
-                            pricePaise = 11000,
+                        Dish(
+                            "dsh_1006",
+                            "Double Ka Meetha",
+                            "",
+                            11000,
                             isVeg = true,
-                            isBestseller = false,
-                            rating = null,
-                            category = "Desserts",
-                            imageUrl = "",
+                            false,
+                            null,
+                            "Desserts",
+                            "",
                         ),
-                        quantity = 1,
+                        1,
                     ),
                 ),
             ),
-            onBrowseRestaurantsClick = {},
-            onConfirmOrder = { _, _ -> },
-            onDecrementDish = {},
-            onIncrementDish = {},
-            onRestaurantClick = {},
+            {},
+            { _, _ -> },
+            {},
+            {},
+            {},
         )
     }
 }

@@ -21,21 +21,23 @@ fun QuickBiteBottomBar(
         QuickBiteTab.entries.forEach { tab ->
             val isSelected = tab == selectedTab
             NavigationBarItem(
-                icon = {
-                    BadgedBox(badge = {
-                        if (tab == QuickBiteTab.CART && cartItemCount > 0) {
-                            Badge { Text(if (cartItemCount > 99) "99+" else cartItemCount.toString()) }
-                        }
-                    }) {
+                tab == selectedTab,
+                { onTabSelect(tab) },
+                {
+                    BadgedBox(
+                        {
+                            if (tab == QuickBiteTab.CART && cartItemCount > 0) {
+                                Badge { Text(if (cartItemCount > 99) "99+" else cartItemCount.toString()) }
+                            }
+                        },
+                    ) {
                         Icon(
-                            imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                            contentDescription = tab.label,
+                            if (isSelected) tab.selectedIcon else tab.unselectedIcon,
+                            tab.label,
                         )
                     }
                 },
                 label = { Text(tab.label) },
-                onClick = { onTabSelect(tab) },
-                selected = tab == selectedTab,
             )
         }
     }

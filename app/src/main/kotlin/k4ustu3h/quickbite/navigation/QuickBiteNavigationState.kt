@@ -107,9 +107,9 @@ class QuickBiteNavigationState(
     ): List<NavEntry<NavKey>> {
         val decorated = backStacks.mapValues { (_, stack) ->
             rememberDecoratedNavEntries(
-                backStack = stack,
-                entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator()),
-                entryProvider = entryProvider,
+                stack,
+                listOf(rememberSaveableStateHolderNavEntryDecorator()),
+                entryProvider,
             )
         }
         return if (currentTab == QuickBiteTab.HOME) {

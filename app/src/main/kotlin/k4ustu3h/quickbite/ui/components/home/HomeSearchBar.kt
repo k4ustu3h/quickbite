@@ -39,34 +39,34 @@ fun HomeSearchBar(
 
     val inputField = @Composable {
         SearchBarDefaults.InputField(
+            textFieldState,
+            searchBarState,
+            {
+                scope.launch { searchBarState.animateToCollapsed() }
+            },
+            placeholder = {
+                Text(
+                    "Search restaurants, cuisines, or dishes",
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                )
+            },
             leadingIcon = {
                 if (searchBarState.currentValue == SearchBarValue.Expanded) {
                     IconButton(
                         { scope.launch { searchBarState.animateToCollapsed() } },
                         IconButtonDefaults.shapes(),
                     ) {
-                        Icon(imageVector = ArrowBack, contentDescription = "Back")
+                        Icon(ArrowBack, "Back")
                     }
                 } else {
-                    Icon(imageVector = Search, contentDescription = null)
+                    Icon(Search, null)
                 }
             },
-            onSearch = {
-                scope.launch { searchBarState.animateToCollapsed() }
-            },
-            placeholder = {
-                Text(
-                    "Search restaurants, cuisines, or dishes",
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
-            searchBarState = searchBarState,
-            textFieldState = textFieldState,
             trailingIcon = {
                 if (searchBarState.targetValue == SearchBarValue.Expanded) {
                     IconButton({ textFieldState.clearText() }, IconButtonDefaults.shapes()) {
-                        Icon(imageVector = Close, contentDescription = "Clear search")
+                        Icon(Close, "Clear search")
                     }
                 }
             },
@@ -74,15 +74,12 @@ fun HomeSearchBar(
     }
 
     SearchBar(
-        inputField = inputField,
-        modifier = modifier.fillMaxWidth(),
-        state = searchBarState,
+        searchBarState,
+        inputField,
+        modifier.fillMaxWidth(),
     )
 
-    ExpandedFullScreenSearchBar(
-        inputField = inputField,
-        state = searchBarState,
-    ) {
+    ExpandedFullScreenSearchBar(searchBarState, inputField) {
         val query = textFieldState.text.toString().trim()
         val matches = remember(restaurants, query) {
             if (query.isEmpty()) {
@@ -91,24 +88,24 @@ fun HomeSearchBar(
                 restaurants.filter { restaurant ->
                     restaurant.name.contains(
                         query,
-                        ignoreCase = true,
+                        true,
                     ) || restaurant.area.contains(
                         query,
-                        ignoreCase = true,
+                        true,
                     ) || restaurant.cuisines.any {
                         it.contains(
                             query,
-                            ignoreCase = true,
+                            true,
                         )
-                    } || restaurant.dishes.any { it.name.contains(query, ignoreCase = true) }
+                    } || restaurant.dishes.any { it.name.contains(query, true) }
                 }
             }
         }
         LazyColumn {
-            items(matches, key = { it.id }) { restaurant ->
+            items(matches, { it.id }) { restaurant ->
                 ListItem(
-                    headlineContent = { Text(restaurant.name) },
-                    modifier = Modifier.clickable {
+                    { Text(restaurant.name) },
+                    Modifier.clickable {
                         scope.launch { searchBarState.animateToCollapsed() }
                         onRestaurantClick(restaurant.id)
                     },

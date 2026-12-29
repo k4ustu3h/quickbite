@@ -31,18 +31,18 @@ fun SummaryBillRow(
     ) {
         Text(
             label,
-            style = style,
-            fontWeight = weight,
             color = if (emphasize) {
                 MaterialTheme.colorScheme.onSurface
             } else {
                 MaterialTheme.colorScheme.onSurfaceVariant
             },
+            fontWeight = weight,
+            style = style,
         )
         Text(
             value,
-            style = style,
             fontWeight = if (emphasize) FontWeight.Bold else FontWeight.Medium,
+            style = style,
         )
     }
 }

@@ -76,7 +76,7 @@ fun Menu(
         restaurant.dishes.find { it.id == selectedDishId }
     }
 
-    Column(modifier = modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         val hasVegDishes = remember(restaurant.dishes) { restaurant.dishes.any { it.isVeg } }
         val hasNonVegDishes = remember(restaurant.dishes) { restaurant.dishes.any { !it.isVeg } }
         val hasActiveFilters =
@@ -86,8 +86,8 @@ fun Menu(
             restaurant.dishes.filter { dish ->
                 val matchesQuery = debouncedQuery.isEmpty() || dish.name.contains(
                     debouncedQuery,
-                    ignoreCase = true,
-                ) || dish.category.contains(debouncedQuery, ignoreCase = true)
+                    true,
+                ) || dish.category.contains(debouncedQuery, true)
                 val matchesDiet = when (dietFilter) {
                     DietFilter.ALL -> true
                     DietFilter.VEG -> dish.isVeg
@@ -98,36 +98,36 @@ fun Menu(
         }
 
         LazyColumn(
-            modifier = Modifier
+            Modifier
                 .fillMaxWidth()
                 .weight(1f),
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
-            item(key = "header") {
+            item("header") {
                 RestaurantHeader(
-                    restaurant = restaurant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    restaurant,
+                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
             }
 
-            item(key = "menu_filters") {
+            item("menu_filters") {
                 MenuFilterBar(
                     dietFilter,
                     toggleDietFilter,
                     { dishQuery = it },
-                    query = dishQuery,
+                    dishQuery,
                     hasVegDishes && hasNonVegDishes,
                 )
             }
 
             if (groupedDishes.isEmpty()) {
-                item(key = "empty_dishes") {
+                item("empty_dishes") {
                     Column(
-                        modifier = Modifier
+                        Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 32.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                            .padding(24.dp, 32.dp),
+                        Arrangement.spacedBy(12.dp),
+                        Alignment.CenterHorizontally,
                     ) {
                         Text(
                             if (debouncedQuery.isNotEmpty()) {
@@ -135,15 +135,15 @@ fun Menu(
                             } else {
                                 "No matching dishes"
                             },
-                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
-                            text = "Try a different search or clear your filters.",
-                            style = MaterialTheme.typography.bodyMedium,
+                            "Try a different search or clear your filters.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                         if (hasActiveFilters) {
                             Button(
@@ -161,33 +161,33 @@ fun Menu(
                 }
             } else {
                 groupedDishes.forEach { (category, dishes) ->
-                    item(key = "category_$category") {
+                    item("category_$category") {
                         Text(
-                            text = category,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier
+                            category,
+                            Modifier
                                 .fillMaxWidth()
-                                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
+                                .padding(16.dp, 16.dp, 16.dp, 4.dp),
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleMedium,
                         )
                     }
 
                     itemsIndexed(
-                        items = dishes,
-                        key = { _, dish -> dish.id },
+                        dishes,
+                        { _, dish -> dish.id },
                     ) { index, dish ->
-                        Column(modifier = Modifier.animateItem()) {
+                        Column(Modifier.animateItem()) {
                             DishRow(
-                                dish = dish,
+                                dish,
                                 { selectedDishId = dish.id },
-                                onAddClick = { onAddDishClick(dish) },
-                                onDecrementClick = { onDecrementDish(dish.id) },
-                                onIncrementClick = { onIncrementDish(dish.id) },
-                                quantity = cartUiState.quantityOf(dish.id),
+                                { onAddDishClick(dish) },
+                                { onDecrementDish(dish.id) },
+                                { onIncrementDish(dish.id) },
+                                cartUiState.quantityOf(dish.id),
                             )
                             if (index < dishes.lastIndex) {
                                 HorizontalDivider(
-                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    Modifier.padding(horizontal = 16.dp),
                                 )
                             }
                         }
@@ -215,9 +215,8 @@ fun Menu(
     }
     if (cartUiState.pendingSwitch != null) {
         AlertDialog(
-            onDismissRequest = onDismissRestaurantSwitch,
-            title = { Text("The cart already has items from ${cartUiState.restaurantName}") },
-            confirmButton = {
+            onDismissRestaurantSwitch,
+            {
                 Button(
                     onConfirmRestaurantSwitch,
                     ButtonDefaults.shapes(),
@@ -229,6 +228,7 @@ fun Menu(
                     ButtonDefaults.shapes(),
                 ) { Text("Cancel") }
             },
+            title = { Text("The cart already has items from ${cartUiState.restaurantName}") },
         )
     }
 }
@@ -238,61 +238,61 @@ fun Menu(
 private fun MenuPreview() {
     QuickBiteTheme {
         Menu(
-            restaurant = Restaurant(
-                id = "rst_101",
-                name = "Biryani Junction",
-                cuisines = listOf("Biryani", "Mughlai", "North Indian"),
-                rating = 4.4,
-                ratingCount = "5K+",
-                deliveryTimeMins = "30-35",
-                costForTwo = 400,
-                area = "Civil Lines",
-                imageUrl = "",
-                isPureVeg = false,
-                dishes = listOf(
+            CartUiState(),
+            Restaurant(
+                "rst_101",
+                "Biryani Junction",
+                listOf("Biryani", "Mughlai", "North Indian"),
+                4.4,
+                "5K+",
+                "30-35",
+                400,
+                "Civil Lines",
+                "",
+                false,
+                listOf(
                     Dish(
-                        id = "dsh_1001",
-                        name = "Veg Dum Biryani",
-                        description = "Basmati rice slow-cooked with seasonal vegetables, mint and saffron. Served with raita.",
-                        pricePaise = 24900,
+                        "dsh_1001",
+                        "Veg Dum Biryani",
+                        "Basmati rice slow-cooked with seasonal vegetables, mint and saffron. Served with raita.",
+                        24900,
                         isVeg = true,
-                        isBestseller = true,
-                        rating = 4.3,
-                        category = "Biryani",
-                        imageUrl = "",
+                        true,
+                        4.3,
+                        "Biryani",
+                        "",
                     ),
                     Dish(
-                        id = "dsh_1002",
-                        name = "Chicken 65",
-                        description = "Crispy, spicy fried chicken tossed with curry leaves and green chillies.",
-                        pricePaise = 19900,
-                        isVeg = false,
-                        isBestseller = false,
-                        rating = 4.1,
-                        category = "Starters",
-                        imageUrl = "",
+                        "dsh_1002",
+                        "Chicken 65",
+                        "Crispy, spicy fried chicken tossed with curry leaves and green chillies.",
+                        19900,
+                        false,
+                        false,
+                        4.1,
+                        "Starters",
+                        "",
                     ),
                     Dish(
-                        id = "dsh_1006",
-                        name = "Double Ka Meetha",
-                        description = "Hyderabadi bread pudding soaked in saffron cardamom syrup and topped with khoya.",
-                        pricePaise = 11000,
+                        "dsh_1006",
+                        "Double Ka Meetha",
+                        "Hyderabadi bread pudding soaked in saffron cardamom syrup and topped with khoya.",
+                        11000,
                         isVeg = true,
-                        isBestseller = false,
-                        rating = null,
-                        category = "Desserts",
-                        imageUrl = "",
+                        false,
+                        null,
+                        "Desserts",
+                        "",
                     ),
                 ),
             ),
-            cartUiState = CartUiState(),
-            modifier = Modifier,
-            onAddDishClick = {},
-            onConfirmRestaurantSwitch = {},
-            onDecrementDish = {},
-            onDismissRestaurantSwitch = {},
-            onIncrementDish = {},
-            onViewCartClick = {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            Modifier,
         )
     }
 }

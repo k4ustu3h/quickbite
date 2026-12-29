@@ -38,18 +38,18 @@ fun Favorites(
     Column(modifier.fillMaxSize()) {
         when (uiState) {
             MenuUiState.Loading -> Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.fillMaxSize(),
+                Modifier.fillMaxSize(),
+                Alignment.Center,
             ) {
                 LoadingIndicator()
             }
 
             is MenuUiState.Error -> Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
+                Modifier
                     .fillMaxSize()
                     .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                Alignment.CenterHorizontally,
             ) {
                 Text(uiState.message)
                 Button(onRetry, ButtonDefaults.shapes()) { Text("Retry") }
@@ -62,25 +62,25 @@ fun Favorites(
                 }
                 if (favoriteRestaurants.isEmpty()) {
                     Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier
+                        Modifier
                             .fillMaxSize()
                             .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(
+                        Arrangement.spacedBy(
                             12.dp,
                             Alignment.CenterVertically,
                         ),
+                        Alignment.CenterHorizontally,
                     ) {
                         Text(
+                            "No favorites yet",
                             fontWeight = FontWeight.SemiBold,
                             style = MaterialTheme.typography.titleMedium,
-                            text = "No favorites yet",
                         )
                         Text(
+                            "Tap the heart button on a restaurant to add it here.",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodyMedium,
-                            text = "Tap the heart button on a restaurant to add it here.",
                             textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                         Button(
                             onBrowseRestaurantsClick,
@@ -89,17 +89,17 @@ fun Favorites(
                     }
                 } else {
                     LazyColumn(
+                        Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(16.dp, 8.dp),
-                        modifier = Modifier.fillMaxSize(),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        items(items = favoriteRestaurants, key = { it.id }) { restaurant ->
+                        items(favoriteRestaurants, { it.id }) { restaurant ->
                             RestaurantCard(
-                                isFavorite = restaurant.id in favoritesIds,
-                                modifier = Modifier.animateItem(),
-                                onClick = { onRestaurantClick(restaurant.id) },
-                                onFavoriteClick = { onFavoriteClick(restaurant.id) },
-                                restaurant = restaurant,
+                                restaurant,
+                                restaurant.id in favoritesIds,
+                                { onFavoriteClick(restaurant.id) },
+                                { onRestaurantClick(restaurant.id) },
+                                Modifier.animateItem(),
                             )
                         }
                     }

@@ -11,26 +11,26 @@ import androidx.compose.ui.Modifier
 fun AppBar(
     title: String,
     modifier: Modifier = Modifier,
+    scrollBehavior: TopAppBarScrollBehavior? = null,
     actions: @Composable RowScope.() -> Unit = {},
     navigationIcon: @Composable () -> Unit = {},
-    scrollBehavior: TopAppBarScrollBehavior? = null,
     subtitle: String? = null,
 ) {
     if (!subtitle.isNullOrBlank()) {
         TopAppBar(
-            title = { Text(title) },
-            modifier = modifier,
-            actions = actions,
-            navigationIcon = navigationIcon,
+            { Text(title) },
+            { Text(subtitle) },
+            modifier,
+            navigationIcon,
+            actions,
             scrollBehavior = scrollBehavior,
-            subtitle = { Text(subtitle) },
         )
     } else {
         TopAppBar(
-            title = { Text(title) },
+            { Text(title) },
             modifier = modifier,
-            actions = actions,
             navigationIcon = navigationIcon,
+            actions = actions,
             scrollBehavior = scrollBehavior,
         )
     }

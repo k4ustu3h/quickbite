@@ -42,14 +42,14 @@ fun Orders(
         ) {
             Text(
                 "No orders yet",
-                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMedium,
             )
             Text(
                 "Your past orders will show up here.",
-                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium,
             )
             Button(
                 onBrowseRestaurantsClick,

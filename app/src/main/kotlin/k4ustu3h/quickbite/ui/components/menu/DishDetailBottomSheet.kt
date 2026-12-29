@@ -88,22 +88,22 @@ fun DishDetailBottomSheet(
                 if (dish.isBestseller) {
                     Text(
                         "Bestseller",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.tertiary,
+                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelMedium,
                     )
                 }
                 Text(
                     dish.category,
-                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium,
                 )
             }
 
             Text(
                 dish.name,
-                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleLarge,
             )
 
             Row(
@@ -112,14 +112,14 @@ fun DishDetailBottomSheet(
             ) {
                 Text(
                     dish.pricePaise.formatAsRupees(),
-                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.titleMedium,
                 )
                 dish.rating?.let { rating ->
                     Text(
                         "★ $rating",
-                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
             }
@@ -127,8 +127,8 @@ fun DishDetailBottomSheet(
             if (dish.description.isNotBlank()) {
                 Text(
                     dish.description,
-                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
 
@@ -142,13 +142,13 @@ fun DishDetailBottomSheet(
                 Column {
                     Text(
                         if (quantity > 0) "Item total" else "Price",
-                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall,
                     )
                     Text(
                         (dish.pricePaise * quantity.coerceAtLeast(1)).formatAsRupees(),
-                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleMedium,
                     )
                 }
 
@@ -156,12 +156,12 @@ fun DishDetailBottomSheet(
                     quantity > 0,
                     transitionSpec = {
                         val enter = fadeIn(motionScheme.fastEffectsSpec()) + scaleIn(
-                            animationSpec = motionScheme.fastSpatialSpec(),
-                            initialScale = 0.85f,
+                            motionScheme.fastSpatialSpec(),
+                            0.85f,
                         )
                         val exit = fadeOut(motionScheme.fastEffectsSpec()) + scaleOut(
-                            animationSpec = motionScheme.fastSpatialSpec(),
-                            targetScale = 0.85f,
+                            motionScheme.fastSpatialSpec(),
+                            0.85f,
                         )
                         enter togetherWith exit
                     },

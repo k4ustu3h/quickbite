@@ -41,65 +41,56 @@ fun QuickBiteAppBar(
     when (currentRoute) {
         HomeRoute -> {
             AppBar(
-                title = stringResource(R.string.app_name),
-                actions = { Avatar(onAvatarClick) },
+                stringResource(R.string.app_name),
+                modifier,
+                scrollBehavior,
+                { Avatar(onAvatarClick) },
                 subtitle = city,
-                scrollBehavior = scrollBehavior,
-                modifier = modifier,
             )
         }
 
         OrdersRoute -> {
             AppBar(
                 "Orders",
+                modifier,
+                scrollBehavior,
                 navigationIcon = {
                     IconButton(onBackClick, IconButtonDefaults.shapes()) {
-                        Icon(
-                            imageVector = ArrowBack,
-                            contentDescription = "Back",
-                        )
+                        Icon(ArrowBack, "Back")
                     }
                 },
-                scrollBehavior = scrollBehavior,
-                modifier = modifier,
             )
         }
 
         FavoritesRoute -> {
             AppBar(
-                title = "Favorites",
-                scrollBehavior = scrollBehavior,
-                modifier = modifier,
+                "Favorites",
+                modifier,
+                scrollBehavior,
             )
         }
 
         CartRoute -> {
             AppBar(
-                title = "Cart",
-                actions = {
+                "Cart",
+                modifier,
+                scrollBehavior,
+                {
                     if (!isCartEmpty) {
                         FilledTonalButton(onClearCart, ButtonDefaults.shapes()) {
                             Text("Clear")
                         }
                     }
                 },
-                scrollBehavior = scrollBehavior,
-                modifier = modifier,
             )
         }
 
         is MenuRoute -> {
             AppBar(
-                title = if (isScrolled) menuRestaurant?.name.orEmpty() else "",
-                navigationIcon = {
-                    IconButton(onBackClick, IconButtonDefaults.shapes()) {
-                        Icon(
-                            imageVector = ArrowBack,
-                            contentDescription = "Back",
-                        )
-                    }
-                },
-                actions = {
+                if (isScrolled) menuRestaurant?.name.orEmpty() else "",
+                modifier,
+                scrollBehavior,
+                {
                     if (menuRestaurant != null) {
                         FavoriteIconButton(
                             isMenuRestaurantFavorite,
@@ -108,8 +99,11 @@ fun QuickBiteAppBar(
                         )
                     }
                 },
-                scrollBehavior = scrollBehavior,
-                modifier = modifier,
+                {
+                    IconButton(onBackClick, IconButtonDefaults.shapes()) {
+                        Icon(ArrowBack, "Back")
+                    }
+                },
             )
         }
 
@@ -117,15 +111,12 @@ fun QuickBiteAppBar(
             AppBar(
                 "Order Confirmed",
                 modifier,
+                scrollBehavior,
                 navigationIcon = {
                     IconButton(onBackClick, IconButtonDefaults.shapes()) {
-                        Icon(
-                            imageVector = Close,
-                            contentDescription = "Close",
-                        )
+                        Icon(Close, "Close")
                     }
                 },
-                scrollBehavior = scrollBehavior,
             )
         }
     }

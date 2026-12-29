@@ -55,16 +55,16 @@ fun ViewCartBar(
                 ) {
                     Text(
                         "$itemLabel · ${itemTotalPaise.formatAsRupees()}",
-                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleSmall,
                     )
                     if (!restaurantName.isNullOrBlank()) {
                         Text(
                             restaurantName,
-                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            maxLines = 1,
+                            style = MaterialTheme.typography.bodySmall,
                         )
                     }
                 }

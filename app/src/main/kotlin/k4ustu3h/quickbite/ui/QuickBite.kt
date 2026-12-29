@@ -94,25 +94,24 @@ fun QuickBite(
         NavDisplay.transitionSpec {
             (
                 slideInHorizontally(
-                    animationSpec = motionScheme.defaultSpatialSpec(),
-                    initialOffsetX = { it / 6 },
-                ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec())
+                    motionScheme.defaultSpatialSpec(),
+                ) { it / 6 } + fadeIn(motionScheme.defaultEffectsSpec())
                 ) togetherWith fadeOut(
-                animationSpec = motionScheme.fastEffectsSpec(),
+                motionScheme.fastEffectsSpec(),
             )
         } + NavDisplay.popTransitionSpec {
-            fadeIn(animationSpec = motionScheme.fastEffectsSpec()) togetherWith (
+            fadeIn(motionScheme.fastEffectsSpec()) togetherWith (
                 slideOutHorizontally(
-                    animationSpec = motionScheme.defaultSpatialSpec(),
-                    targetOffsetX = { it / 6 },
-                ) + fadeOut(animationSpec = motionScheme.fastEffectsSpec())
+                    motionScheme.defaultSpatialSpec(),
+                    { it / 6 },
+                ) + fadeOut(motionScheme.fastEffectsSpec())
                 )
         } + NavDisplay.predictivePopTransitionSpec {
-            fadeIn(animationSpec = motionScheme.fastEffectsSpec()) togetherWith (
+            fadeIn(motionScheme.fastEffectsSpec()) togetherWith (
                 slideOutHorizontally(
-                    animationSpec = motionScheme.defaultSpatialSpec(),
-                    targetOffsetX = { it / 6 },
-                ) + fadeOut(animationSpec = motionScheme.fastEffectsSpec())
+                    motionScheme.defaultSpatialSpec(),
+                    { it / 6 },
+                ) + fadeOut(motionScheme.fastEffectsSpec())
                 )
         }
     }
@@ -124,7 +123,7 @@ fun QuickBite(
         scope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(
-                message = message,
+                message,
                 duration = SnackbarDuration.Short,
             )
         }
@@ -141,14 +140,14 @@ fun QuickBite(
         entry<HomeRoute> {
             Home(
                 cartUiState,
-                favoritesIds = favoritesIds,
-                onViewCartClick = { navigationState.selectTab(QuickBiteTab.CART) },
-                uiState = menuUiState,
-                onFavoriteClick = favoritesViewModel::toggleFavorite,
-                onRetry = menuViewModel::loadMenu,
-                onRestaurantClick = { restaurantId ->
+                favoritesIds,
+                favoritesViewModel::toggleFavorite,
+                { restaurantId ->
                     navigationState.navigate(MenuRoute(restaurantId))
                 },
+                menuViewModel::loadMenu,
+                { navigationState.selectTab(QuickBiteTab.CART) },
+                menuUiState,
             )
         }
 
@@ -177,11 +176,11 @@ fun QuickBite(
             }
 
             Orders(
-                orders = orders,
-                onOrderClick = { orderId ->
+                orders,
+                { orderId ->
                     navigationState.navigate(OrderConfirmationRoute(orderId))
                 },
-                onReorderClick = { order ->
+                { order ->
                     val restaurant = restaurants.find { it.id == order.restaurantId }
                     if (restaurant == null) {
                         showMessage("${order.restaurantName} is no longer available")
@@ -194,36 +193,36 @@ fun QuickBite(
                         performReorder(restaurant, order)
                     }
                 },
-                onBrowseRestaurantsClick = { navigationState.selectTab(QuickBiteTab.HOME) },
+                { navigationState.selectTab(QuickBiteTab.HOME) },
             )
 
             pendingReorder?.let { (restaurant, order) ->
                 AlertDialog(
-                    onDismissRequest = { pendingReorder = null },
-                    title = { Text("Replace cart items?") },
-                    text = {
-                        Text(
-                            "Your cart contains items from ${cartUiState.restaurantName}. " + "Reordering will replace them with items from ${restaurant.name}.",
-                        )
-                    },
-                    confirmButton = {
+                    { pendingReorder = null },
+                    {
                         Button(
-                            onClick = {
+                            {
                                 pendingReorder = null
                                 performReorder(restaurant, order)
                             },
-                            shapes = ButtonDefaults.shapes(),
+                            ButtonDefaults.shapes(),
                         ) {
                             Text("Replace")
                         }
                     },
                     dismissButton = {
                         OutlinedButton(
-                            onClick = { pendingReorder = null },
-                            shapes = ButtonDefaults.shapes(),
+                            { pendingReorder = null },
+                            ButtonDefaults.shapes(),
                         ) {
                             Text("Cancel")
                         }
+                    },
+                    title = { Text("Replace cart items?") },
+                    text = {
+                        Text(
+                            "Your cart contains items from ${cartUiState.restaurantName}. " + "Reordering will replace them with items from ${restaurant.name}.",
+                        )
                     },
                 )
             }

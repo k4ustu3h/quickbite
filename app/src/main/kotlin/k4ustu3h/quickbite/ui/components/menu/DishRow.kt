@@ -53,38 +53,38 @@ fun DishRow(
     val motionScheme = MaterialTheme.motionScheme
 
     Row(
-        modifier = modifier
+        modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.Top,
+            .padding(16.dp, 12.dp),
+        Arrangement.spacedBy(12.dp),
+        Alignment.Top,
     ) {
         Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            Modifier.weight(1f),
+            Arrangement.spacedBy(4.dp),
         ) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                VegMarker(isVeg = dish.isVeg)
+                VegMarker(dish.isVeg)
                 if (dish.isBestseller) {
                     Text(
-                        text = "Bestseller",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
+                        "Bestseller",
                         color = MaterialTheme.colorScheme.tertiary,
+                        fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.labelSmall,
                     )
                 }
             }
 
             Text(
-                text = dish.name,
-                style = MaterialTheme.typography.titleMedium,
+                dish.name,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                maxLines = 2,
+                style = MaterialTheme.typography.titleMedium,
             )
 
             Row(
@@ -92,43 +92,43 @@ fun DishRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = dish.pricePaise.formatAsRupees(),
-                    style = MaterialTheme.typography.bodyMedium,
+                    dish.pricePaise.formatAsRupees(),
                     fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
                 dish.rating?.let { rating ->
                     Text(
-                        text = "★ $rating",
-                        style = MaterialTheme.typography.bodySmall,
+                        "★ $rating",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
                     )
                 }
             }
 
             Text(
-                text = dish.description,
-                style = MaterialTheme.typography.bodySmall,
+                dish.description,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                maxLines = 2,
+                style = MaterialTheme.typography.bodySmall,
             )
         }
 
         Column(
             Modifier.width(158.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            Arrangement.spacedBy(8.dp),
+            Alignment.CenterHorizontally,
         ) {
             AsyncImage(
-                model = dish.imageUrl,
-                contentDescription = dish.name,
-                placeholder = placeholderPainter,
-                error = placeholderPainter,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
+                dish.imageUrl,
+                dish.name,
+                Modifier
                     .fillMaxWidth()
                     .height(100.dp)
                     .clip(RoundedCornerShape(12.dp)),
+                placeholderPainter,
+                placeholderPainter,
+                contentScale = ContentScale.Crop,
             )
 
             AnimatedContent(
@@ -136,12 +136,12 @@ fun DishRow(
                 Modifier.fillMaxWidth(),
                 {
                     val enter = fadeIn(motionScheme.fastEffectsSpec()) + scaleIn(
-                        animationSpec = motionScheme.fastSpatialSpec(),
-                        initialScale = 0.85f,
+                        motionScheme.fastSpatialSpec(),
+                        0.85f,
                     )
                     val exit = fadeOut(motionScheme.fastEffectsSpec()) + scaleOut(
-                        animationSpec = motionScheme.fastSpatialSpec(),
-                        targetScale = 0.85f,
+                        motionScheme.fastSpatialSpec(),
+                        0.85f,
                     )
                     enter togetherWith exit
                 },
@@ -175,41 +175,40 @@ private fun DishRowPreview() {
     QuickBiteTheme {
         Column {
             DishRow(
-                dish = Dish(
-                    id = "dsh_1001",
-                    name = "Veg Dum Biryani",
-                    description = "Basmati rice slow-cooked with seasonal vegetables, mint and saffron. Served with raita.",
-                    pricePaise = 24900,
-                    isVeg = true,
-                    isBestseller = true,
-                    rating = 4.3,
-                    category = "Biryani",
-                    imageUrl = "",
+                Dish(
+                    "dsh_1001",
+                    "Veg Dum Biryani",
+                    "Basmati rice slow-cooked with seasonal vegetables, mint and saffron. Served with raita.",
+                    24900,
+                    true,
+                    true,
+                    4.3,
+                    "Biryani",
+                    "",
                 ),
                 {},
-                onAddClick = {},
-                onDecrementClick = {},
-                onIncrementClick = {},
-                quantity = 2,
+                {},
+                {},
+                {},
+                2,
             )
             DishRow(
-                dish = Dish(
-                    id = "dsh_1006",
-
-                    name = "Double Ka Meetha",
-                    description = "Hyderabadi bread pudding soaked in saffron cardamom syrup and topped with khoya.",
-                    pricePaise = 11000,
-                    isVeg = false,
-                    isBestseller = false,
-                    rating = null,
-                    category = "Desserts",
-                    imageUrl = "",
+                Dish(
+                    "dsh_1006",
+                    "Double Ka Meetha",
+                    "Hyderabadi bread pudding soaked in saffron cardamom syrup and topped with khoya.",
+                    11000,
+                    false,
+                    false,
+                    null,
+                    "Desserts",
+                    "",
                 ),
                 {},
-                onAddClick = {},
-                onDecrementClick = {},
-                onIncrementClick = {},
-                quantity = 0,
+                {},
+                {},
+                {},
+                0,
             )
         }
     }

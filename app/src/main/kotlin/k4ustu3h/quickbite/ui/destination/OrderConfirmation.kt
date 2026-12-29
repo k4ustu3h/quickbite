@@ -83,21 +83,21 @@ fun OrderConfirmation(
 
                     Text(
                         "Order Placed!",
-                        style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineSmall,
                     )
 
                     Text(
                         "Order ${order.id}",
-                        style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.SemiBold,
+                        style = MaterialTheme.typography.titleSmall,
                     )
 
                     Text(
                         "Estimated delivery: 30–35 mins",
-                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
             }
@@ -112,8 +112,8 @@ fun OrderConfirmation(
                     ) {
                         Text(
                             "Delivery Details",
-                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.titleMedium,
                         )
                         DetailRow("Restaurant", order.restaurantName)
                         DetailRow("Delivering to", order.deliveryAddress)
@@ -132,8 +132,8 @@ fun OrderConfirmation(
                     ) {
                         Text(
                             "Order Summary",
-                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.titleMedium,
                         )
 
                         order.items.forEach { item ->
@@ -152,15 +152,15 @@ fun OrderConfirmation(
                                     VegMarker(item.isVeg)
                                     Text(
                                         "${item.quantity} × ${item.name}",
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        maxLines = 2,
                                         overflow = TextOverflow.Ellipsis,
+                                        maxLines = 2,
+                                        style = MaterialTheme.typography.bodyMedium,
                                     )
                                 }
                                 Text(
                                     item.totalLinePaise.formatAsRupees(),
-                                    style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Medium,
+                                    style = MaterialTheme.typography.bodyMedium,
                                 )
                             }
                         }

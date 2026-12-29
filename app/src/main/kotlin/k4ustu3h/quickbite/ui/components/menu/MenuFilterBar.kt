@@ -27,24 +27,24 @@ fun MenuFilterBar(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
+        modifier
             .fillMaxWidth()
             .padding(16.dp, 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        Arrangement.spacedBy(8.dp),
     ) {
         OutlinedTextField(
             query,
-            onValueChange = onQueryChange,
+            onQueryChange,
             Modifier.fillMaxWidth(),
             placeholder = { Text("Search dishes") },
-            singleLine = true,
-            shape = TextFieldDefaults.roundedShape,
-            colors = TextFieldDefaults.tonalColors(),
             trailingIcon = {
                 if (query.isNotEmpty()) {
                     IconButton({ onQueryChange("") }) { Icon(Close, "Clear search") }
                 }
             },
+            singleLine = true,
+            shape = TextFieldDefaults.roundedShape,
+            colors = TextFieldDefaults.tonalColors(),
         )
 
         if (showDietFilters) {

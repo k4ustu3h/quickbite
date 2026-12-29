@@ -14,18 +14,18 @@ enum class QuickBiteTab(
     val unselectedIcon: ImageVector,
 ) {
     HOME(
-        label = "Home",
-        selectedIcon = HomeFilled,
-        unselectedIcon = Home,
+        "Home",
+        HomeFilled,
+        Home,
     ),
     FAVORITES(
-        label = "Favorites",
-        selectedIcon = FavoritesFilled,
-        unselectedIcon = Favorites,
+        "Favorites",
+        FavoritesFilled,
+        Favorites,
     ),
     CART(
-        label = "Cart",
-        selectedIcon = CartFilled,
-        unselectedIcon = Cart,
+        "Cart",
+        CartFilled,
+        Cart,
     ),
 }

@@ -18,19 +18,19 @@ fun BillRow(
     bold: Boolean = false,
 ) {
     Row(
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
+        modifier.fillMaxWidth(),
+        Arrangement.SpaceBetween,
+        Alignment.CenterVertically,
     ) {
         Text(
+            label,
             fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
             style = if (bold) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
-            text = label,
         )
         Text(
+            value,
             fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium,
             style = if (bold) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyMedium,
-            text = value,
         )
     }
 }

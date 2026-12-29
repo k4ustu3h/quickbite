@@ -21,49 +21,49 @@ fun RestaurantHeader(
     restaurant: Restaurant,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier.fillMaxWidth()) {
+    Card(modifier.fillMaxWidth()) {
         Column(
-            modifier = Modifier
+            Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            Arrangement.spacedBy(6.dp),
         ) {
             Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
+                Modifier.fillMaxWidth(),
+                Arrangement.SpaceBetween,
+                Alignment.CenterVertically,
             ) {
                 Text(
+                    restaurant.name,
+                    Modifier.weight(1f),
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.headlineSmall,
-                    text = restaurant.name,
                 )
                 if (restaurant.isPureVeg) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        VegMarker(isVeg = true)
+                        VegMarker(true)
                         Text(
+                            "Pure Veg",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.labelMedium,
-                            text = "Pure Veg",
                         )
                     }
                 }
             }
 
             Text(
+                "${restaurant.cuisines.joinToString(", ")} · ${restaurant.area}",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
-                text = "${restaurant.cuisines.joinToString(", ")} · ${restaurant.area}",
             )
 
             Text(
+                "★ ${restaurant.rating} (${restaurant.ratingCount}) · ${restaurant.deliveryTimeMins} mins · ₹${restaurant.costForTwo} for two",
                 fontWeight = FontWeight.Medium,
                 style = MaterialTheme.typography.bodySmall,
-                text = "★ ${restaurant.rating} (${restaurant.ratingCount}) · ${restaurant.deliveryTimeMins} mins · ₹${restaurant.costForTwo} for two",
             )
         }
     }

@@ -22,13 +22,13 @@ fun DetailRow(
     ) {
         Text(
             label,
-            style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.labelMedium,
         )
         Text(
             value,
-            style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Medium,
+            style = MaterialTheme.typography.bodyMedium,
         )
     }
 }

@@ -21,19 +21,19 @@ fun VegMarker(isVeg: Boolean, modifier: Modifier = Modifier) {
     val accessibilityLabel = if (isVeg) "Vegetarian" else "Non-vegetarian"
 
     Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier
+        modifier
             .size(16.dp)
-            .border(width = 1.5.dp, color = markerColor, shape = RoundedCornerShape(3.dp))
+            .border(1.5.dp, markerColor, RoundedCornerShape(3.dp))
             .clearAndSetSemantics {
                 contentDescription = accessibilityLabel
             },
+        Alignment.Center,
     ) {
         Box(
-            modifier = Modifier
+            Modifier
                 .size(8.dp)
                 .clip(CircleShape)
-                .background(color = markerColor),
+                .background(markerColor),
         )
     }
 }

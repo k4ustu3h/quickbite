@@ -55,10 +55,7 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { state ->
             if (state.items.isNotEmpty() && state.restaurantId != restaurant.id) {
                 return@update state.copy(
-                    pendingSwitch = PendingRestaurantSwitch(
-                        newRestaurant = restaurant,
-                        dish = dish,
-                    ),
+                    pendingSwitch = PendingRestaurantSwitch(restaurant, dish),
                 )
             }
             val existing = state.items.find { it.dish.id == dish.id }
@@ -71,7 +68,7 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
             } else {
-                state.items + CartItem(dish = dish, quantity = 1)
+                state.items + CartItem(dish, 1)
             }
             state.copy(
                 restaurantId = restaurant.id,
@@ -125,9 +122,9 @@ class CartViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { state ->
             val pending = state.pendingSwitch ?: return@update state
             CartUiState(
-                restaurantId = pending.newRestaurant.id,
-                restaurantName = pending.newRestaurant.name,
-                items = listOf(CartItem(dish = pending.dish, quantity = 1)),
+                pending.newRestaurant.id,
+                pending.newRestaurant.name,
+                listOf(CartItem(pending.dish, 1)),
             )
         }
         persistCurrentCart()

@@ -22,8 +22,8 @@ fun FavoriteIconButton(
         modifier,
     ) {
         Icon(
-            imageVector = if (isFavorite) FavoritesFilled else Favorites,
-            contentDescription = if (isFavorite) {
+            if (isFavorite) FavoritesFilled else Favorites,
+            if (isFavorite) {
                 "Remove $restaurantName from favorites"
             } else {
                 "Add $restaurantName to favorites"

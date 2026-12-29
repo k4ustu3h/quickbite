@@ -29,9 +29,9 @@ class OrdersViewModel(application: Application) : AndroidViewModel(application) 
     )
 
     val orders: StateFlow<List<Order>> = repository.orders.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = emptyList(),
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5_000),
+        emptyList(),
     )
 
     private val _latestOrder = MutableStateFlow<Order?>(null)
@@ -47,24 +47,24 @@ class OrdersViewModel(application: Application) : AndroidViewModel(application) 
         if (cartUiState.isEmpty) return null
 
         val order = Order(
-            id = "QB-${(1000..9999).random()}",
-            restaurantId = restaurantId,
-            restaurantName = restaurantName,
-            items = cartUiState.items.map { cartItem ->
+            "QB-${(1000..9999).random()}",
+            restaurantId,
+            restaurantName,
+            cartUiState.items.map { cartItem ->
                 OrderItem(
-                    dishId = cartItem.dish.id,
-                    name = cartItem.dish.name,
-                    pricePaise = cartItem.dish.pricePaise,
-                    isVeg = cartItem.dish.isVeg,
-                    quantity = cartItem.quantity,
+                    cartItem.dish.id,
+                    cartItem.dish.name,
+                    cartItem.dish.pricePaise,
+                    cartItem.dish.isVeg,
+                    cartItem.quantity,
                 )
             },
-            itemTotalPaise = cartUiState.itemTotalPaise,
-            deliveryFeePaise = cartUiState.deliveryFeePaise,
-            grandTotalPaise = cartUiState.grandTotalPaise,
-            deliveryAddress = deliveryAddress.trim(),
-            paymentMethod = paymentMethod,
-            placedAtMillis = System.currentTimeMillis(),
+            cartUiState.itemTotalPaise,
+            cartUiState.deliveryFeePaise,
+            cartUiState.grandTotalPaise,
+            deliveryAddress.trim(),
+            paymentMethod,
+            System.currentTimeMillis(),
         )
 
         _latestOrder.value = order

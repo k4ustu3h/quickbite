@@ -34,11 +34,11 @@ fun HomeFilterRow(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier
+        modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Arrangement.spacedBy(8.dp),
         Alignment.CenterVertically,
     ) {
         FilterChip(

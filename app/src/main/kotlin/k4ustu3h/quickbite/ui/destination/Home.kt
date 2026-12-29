@@ -78,29 +78,29 @@ fun Home(
         topRatedOnly = false
     }
 
-    Column(modifier = modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier
+            Modifier
                 .fillMaxWidth()
                 .weight(1f),
         ) {
             when (uiState) {
                 MenuUiState.Loading -> Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center,
+                    Modifier.fillMaxSize(),
+                    Alignment.Center,
                 ) {
                     LoadingIndicator()
                 }
 
                 is MenuUiState.Error -> Column(
-                    modifier = Modifier
+                    Modifier
                         .fillMaxSize()
                         .padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                    Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                    Alignment.CenterHorizontally,
                 ) {
-                    Text(text = uiState.message)
-                    Button(onRetry, ButtonDefaults.shapes()) { Text(text = "Retry") }
+                    Text(uiState.message)
+                    Button(onRetry, ButtonDefaults.shapes()) { Text("Retry") }
                 }
 
                 is MenuUiState.Success -> {
@@ -116,14 +116,14 @@ fun Home(
                         uiState.menuData.restaurants.filter { restaurant ->
                             val matchesQuery = debouncedQuery.isEmpty() || restaurant.name.contains(
                                 debouncedQuery,
-                                ignoreCase = true,
+                                true,
                             ) || restaurant.area.contains(
                                 debouncedQuery,
-                                ignoreCase = true,
+                                true,
                             ) || restaurant.cuisines.any {
-                                it.contains(debouncedQuery, ignoreCase = true)
+                                it.contains(debouncedQuery, true)
                             } || restaurant.dishes.any {
-                                it.name.contains(debouncedQuery, ignoreCase = true)
+                                it.name.contains(debouncedQuery, true)
                             }
 
                             val matchesDiet = when (dietFilter) {
@@ -138,33 +138,33 @@ fun Home(
                     }
 
                     HomeSearchBar(
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        onRestaurantClick = onRestaurantClick,
-                        restaurants = uiState.menuData.restaurants,
-                        textFieldState = searchTextState,
+                        onRestaurantClick,
+                        uiState.menuData.restaurants,
+                        searchTextState,
+                        Modifier.padding(horizontal = 16.dp),
                     )
 
                     HomeFilterRow(
-                        dietFilter = dietFilter,
-                        hasActiveFilters = hasActiveFilters,
-                        onClearFilters = clearFilters,
-                        onDietFilterSelect = toggleDietFilter,
-                        onTopRatedToggle = { topRatedOnly = !topRatedOnly },
-                        topRatedOnly = topRatedOnly,
+                        dietFilter,
+                        hasActiveFilters,
+                        clearFilters,
+                        toggleDietFilter,
+                        { topRatedOnly = !topRatedOnly },
+                        topRatedOnly,
                         Modifier.padding(top = 8.dp),
                     )
 
                     if (filteredRestaurants.isEmpty()) {
                         Column(
-                            modifier = Modifier
+                            Modifier
                                 .fillMaxWidth()
                                 .weight(1f)
                                 .padding(24.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(
+                            Arrangement.spacedBy(
                                 12.dp,
                                 Alignment.CenterVertically,
                             ),
+                            Alignment.CenterHorizontally,
                         ) {
                             Text(
                                 if (debouncedQuery.isNotEmpty()) {
@@ -173,14 +173,14 @@ fun Home(
                                     "No matching restaurants"
                                 },
                                 fontWeight = FontWeight.SemiBold,
-                                style = MaterialTheme.typography.titleMedium,
                                 textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.titleMedium,
                             )
                             Text(
+                                "Try a different search or clear your filters.",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodyMedium,
-                                text = "Try a different search or clear your filters.",
                                 textAlign = TextAlign.Center,
+                                style = MaterialTheme.typography.bodyMedium,
                             )
                             if (hasActiveFilters) {
                                 Button(clearFilters, ButtonDefaults.shapes()) {
@@ -190,19 +190,19 @@ fun Home(
                         }
                     } else {
                         LazyColumn(
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                            modifier = Modifier
+                            Modifier
                                 .fillMaxWidth()
                                 .weight(1f),
+                            contentPadding = PaddingValues(16.dp, 8.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            items(items = filteredRestaurants, key = { it.id }) { restaurant ->
+                            items(filteredRestaurants, { it.id }) { restaurant ->
                                 RestaurantCard(
-                                    isFavorite = restaurant.id in favoritesIds,
-                                    modifier = Modifier.animateItem(),
-                                    onClick = { onRestaurantClick(restaurant.id) },
-                                    onFavoriteClick = { onFavoriteClick(restaurant.id) },
-                                    restaurant = restaurant,
+                                    restaurant,
+                                    restaurant.id in favoritesIds,
+                                    { onFavoriteClick(restaurant.id) },
+                                    { onRestaurantClick(restaurant.id) },
+                                    Modifier.animateItem(),
                                 )
                             }
                         }

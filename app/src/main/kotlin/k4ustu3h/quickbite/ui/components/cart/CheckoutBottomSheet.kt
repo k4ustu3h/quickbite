@@ -53,9 +53,9 @@ fun CheckoutBottomSheet(
     modifier: Modifier = Modifier,
 ) {
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        modifier = modifier,
+        onDismiss,
+        modifier,
+        rememberModalBottomSheetState(true),
     ) {
         val textFieldState = rememberTextFieldState(initialAddress)
         var selectedPayment by rememberSaveable { mutableStateOf(initialPaymentMethod) }
@@ -91,9 +91,8 @@ fun CheckoutBottomSheet(
                 )
 
                 OutlinedTextField(
-                    state = textFieldState,
-                    modifier = Modifier.fillMaxWidth(),
-                    isError = isAddressError,
+                    textFieldState,
+                    Modifier.fillMaxWidth(),
                     labelPosition = TextFieldLabelPosition.Inside(),
                     placeholder = { Text("House no., street, landmark") },
                     supportingText = if (isAddressError) {
@@ -101,6 +100,7 @@ fun CheckoutBottomSheet(
                     } else {
                         null
                     },
+                    isError = isAddressError,
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Words,
                         imeAction = ImeAction.Done,
@@ -117,9 +117,9 @@ fun CheckoutBottomSheet(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
                             .selectable(
-                                selected = selectedPayment == method,
-                                onClick = { selectedPayment = method },
+                                selectedPayment == method,
                                 role = Role.RadioButton,
+                                onClick = { selectedPayment = method },
                             )
                             .padding(4.dp, 8.dp),
                         verticalAlignment = Alignment.CenterVertically,

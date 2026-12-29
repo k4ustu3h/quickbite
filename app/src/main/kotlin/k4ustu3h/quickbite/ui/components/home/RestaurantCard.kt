@@ -40,72 +40,72 @@ fun RestaurantCard(
     val placeholderPainter = remember(placeholderColor) { ColorPainter(placeholderColor) }
 
     Card(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
+        onClick,
+        modifier.fillMaxWidth(),
     ) {
         Row(
-            modifier = Modifier
+            Modifier
                 .fillMaxWidth()
                 .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            Arrangement.spacedBy(12.dp),
+            Alignment.CenterVertically,
         ) {
             AsyncImage(
-                model = restaurant.imageUrl,
-                contentDescription = restaurant.name,
-                placeholder = placeholderPainter,
-                error = placeholderPainter,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
+                restaurant.imageUrl,
+                restaurant.name,
+                Modifier
                     .size(96.dp)
                     .clip(RoundedCornerShape(12.dp)),
+                placeholderPainter,
+                placeholderPainter,
+                contentScale = ContentScale.Crop,
             )
 
             Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                Modifier.weight(1f),
+                Arrangement.spacedBy(4.dp),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = restaurant.name,
-                        style = MaterialTheme.typography.titleMedium,
+                        restaurant.name,
+                        Modifier.weight(1f),
                         fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        style = MaterialTheme.typography.titleMedium,
                     )
                     FavoriteIconButton(isFavorite, onFavoriteClick, restaurant.name)
                 }
 
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = restaurant.cuisines.joinToString(", "),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        restaurant.cuisines.joinToString(", "),
+                        Modifier.weight(1f),
+                        MaterialTheme.colorScheme.onSurfaceVariant,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "★ ${restaurant.rating}",
+                        maxLines = 1,
                         style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        "★ ${restaurant.rating}",
                         fontWeight = FontWeight.Medium,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
 
                 Text(
-                    text = "${restaurant.deliveryTimeMins} mins · ₹${restaurant.costForTwo} for two",
-                    style = MaterialTheme.typography.bodySmall,
+                    "${restaurant.deliveryTimeMins} mins · ₹${restaurant.costForTwo} for two",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
         }
@@ -117,23 +117,23 @@ fun RestaurantCard(
 private fun RestaurantCardPreview() {
     QuickBiteTheme {
         RestaurantCard(
-            restaurant = Restaurant(
-                id = "rst_101",
-                name = "Biryani Junction",
-                cuisines = listOf("Biryani", "Mughlai", "North Indian"),
-                rating = 4.4,
-                ratingCount = "5K+",
-                deliveryTimeMins = "30-35",
-                costForTwo = 400,
-                area = "Civil Lines",
-                imageUrl = "",
-                isPureVeg = false,
-                dishes = emptyList(),
+            Restaurant(
+                "rst_101",
+                "Biryani Junction",
+                listOf("Biryani", "Mughlai", "North Indian"),
+                4.4,
+                "5K+",
+                "30-35",
+                400,
+                "Civil Lines",
+                "",
+                false,
+                emptyList(),
             ),
-            isFavorite = false,
-            onFavoriteClick = {},
-            onClick = {},
-            modifier = Modifier.padding(16.dp),
+            false,
+            {},
+            {},
+            Modifier.padding(16.dp),
         )
     }
 }

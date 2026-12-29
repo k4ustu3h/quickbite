@@ -59,22 +59,22 @@ fun OrderCard(
                         Modifier
                             .weight(1f)
                             .padding(end = 12.dp),
-                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
                         order.grandTotalPaise.formatAsRupees(),
-                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleSmall,
                     )
                 }
 
                 Text(
                     "${order.id} · ${order.placedAtMillis.formatOrderTimestamp()}",
-                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
 
@@ -88,9 +88,9 @@ fun OrderCard(
                         VegMarker(item.isVeg)
                         Text(
                             "${item.quantity} × ${item.name}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            maxLines = 1,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                     }
                 }
@@ -98,8 +98,8 @@ fun OrderCard(
                 if (remainingCount > 0) {
                     Text(
                         "+$remainingCount more ${if (remainingCount == 1) "item" else "items"}",
-                        style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelMedium,
                     )
                 }
             }
@@ -113,8 +113,8 @@ fun OrderCard(
             ) {
                 Text(
                     order.paymentMethod.label,
-                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium,
                 )
 
                 FilledTonalButton(

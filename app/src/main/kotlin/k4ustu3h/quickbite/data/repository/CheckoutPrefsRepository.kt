@@ -9,7 +9,7 @@ import k4ustu3h.quickbite.data.model.PaymentMethod
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-private val Context.checkoutPrefsDataStore by preferencesDataStore(name = "checkout_prefs")
+private val Context.checkoutPrefsDataStore by preferencesDataStore("checkout_prefs")
 
 class CheckoutPrefsRepository(
     private val context: Context,
@@ -23,8 +23,8 @@ class CheckoutPrefsRepository(
                 ?: PaymentMethod.UPI
 
         CheckoutPrefs(
-            deliveryAddress = address,
-            paymentMethod = paymentMethod,
+            address,
+            paymentMethod,
         )
     }
 

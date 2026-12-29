@@ -68,7 +68,7 @@ fun QuantityStepper(
                         ShapeDefaults.ExtraSmall,
                     ),
                     Modifier
-                        .widthIn(min = 40.dp)
+                        .widthIn(40.dp)
                         .animateWidth(countInteraction),
                     contentPadding = PaddingValues(horizontal = 12.dp),
                     interactionSource = countInteraction,
