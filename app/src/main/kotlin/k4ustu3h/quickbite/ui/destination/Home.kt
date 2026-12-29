@@ -18,22 +18,29 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import k4ustu3h.quickbite.data.model.DietFilter
 import k4ustu3h.quickbite.ui.components.core.ViewCartBar
 import k4ustu3h.quickbite.ui.components.home.HomeFilterRow
 import k4ustu3h.quickbite.ui.components.home.HomeSearchBar
 import k4ustu3h.quickbite.ui.components.home.RestaurantCard
 import k4ustu3h.quickbite.viewmodel.CartUiState
 import k4ustu3h.quickbite.viewmodel.MenuUiState
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -48,8 +55,28 @@ fun Home(
     modifier: Modifier = Modifier,
 ) {
     val searchTextState = rememberTextFieldState()
-    var pureVegOnly by rememberSaveable { mutableStateOf(false) }
+    var debouncedQuery by rememberSaveable { mutableStateOf("") }
+    var dietFilter by rememberSaveable { mutableStateOf(DietFilter.ALL) }
     var topRatedOnly by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(searchTextState) {
+        snapshotFlow { searchTextState.text.toString().trim() }.distinctUntilChanged()
+            .collectLatest { query ->
+                if (query.isNotEmpty()) delay(300L.milliseconds)
+                debouncedQuery = query
+            }
+    }
+
+    val toggleDietFilter: (DietFilter) -> Unit = { selected ->
+        dietFilter = if (dietFilter == selected) DietFilter.ALL else selected
+    }
+
+    val clearFilters: () -> Unit = {
+        searchTextState.clearText()
+        debouncedQuery = ""
+        dietFilter = DietFilter.ALL
+        topRatedOnly = false
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         Column(
@@ -77,33 +104,36 @@ fun Home(
                 }
 
                 is MenuUiState.Success -> {
-                    val query = searchTextState.text.toString().trim()
-                    val hasActiveFilters = query.isNotEmpty() || pureVegOnly || topRatedOnly
+                    val hasActiveFilters =
+                        searchTextState.text.isNotBlank() || debouncedQuery.isNotEmpty() || dietFilter != DietFilter.ALL || topRatedOnly
 
                     val filteredRestaurants = remember(
                         uiState.menuData.restaurants,
-                        query,
-                        pureVegOnly,
+                        debouncedQuery,
+                        dietFilter,
                         topRatedOnly,
                     ) {
                         uiState.menuData.restaurants.filter { restaurant ->
-                            val matchesQuery = query.isEmpty() || restaurant.name.contains(
-                                query,
-                                true,
+                            val matchesQuery = debouncedQuery.isEmpty() || restaurant.name.contains(
+                                debouncedQuery,
+                                ignoreCase = true,
                             ) || restaurant.area.contains(
-                                query,
-                                true,
+                                debouncedQuery,
+                                ignoreCase = true,
                             ) || restaurant.cuisines.any {
-                                it.contains(
-                                    query,
-                                    true,
-                                )
-                            } || restaurant.dishes.any { it.name.contains(query, true) }
+                                it.contains(debouncedQuery, ignoreCase = true)
+                            } || restaurant.dishes.any {
+                                it.name.contains(debouncedQuery, ignoreCase = true)
+                            }
 
-                            val matchesVeg = !pureVegOnly || restaurant.isPureVeg
+                            val matchesDiet = when (dietFilter) {
+                                DietFilter.ALL -> true
+                                DietFilter.VEG -> restaurant.dishes.any { it.isVeg }
+                                DietFilter.NON_VEG -> restaurant.dishes.any { !it.isVeg }
+                            }
                             val matchesRating = !topRatedOnly || restaurant.rating >= 4.0
 
-                            matchesQuery && matchesVeg && matchesRating
+                            matchesQuery && matchesDiet && matchesRating
                         }
                     }
 
@@ -115,12 +145,15 @@ fun Home(
                     )
 
                     HomeFilterRow(
-                        modifier = Modifier.padding(top = 8.dp),
-                        onPureVegToggle = { pureVegOnly = !pureVegOnly },
+                        dietFilter = dietFilter,
+                        hasActiveFilters = hasActiveFilters,
+                        onClearFilters = clearFilters,
+                        onDietFilterSelect = toggleDietFilter,
                         onTopRatedToggle = { topRatedOnly = !topRatedOnly },
-                        pureVegOnly = pureVegOnly,
                         topRatedOnly = topRatedOnly,
+                        Modifier.padding(top = 8.dp),
                     )
+
                     if (filteredRestaurants.isEmpty()) {
                         Column(
                             modifier = Modifier
@@ -134,9 +167,14 @@ fun Home(
                             ),
                         ) {
                             Text(
+                                if (debouncedQuery.isNotEmpty()) {
+                                    "No results for ‘$debouncedQuery’"
+                                } else {
+                                    "No matching restaurants"
+                                },
                                 fontWeight = FontWeight.SemiBold,
                                 style = MaterialTheme.typography.titleMedium,
-                                text = "No matching restaurants",
+                                textAlign = TextAlign.Center,
                             )
                             Text(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -145,14 +183,9 @@ fun Home(
                                 textAlign = TextAlign.Center,
                             )
                             if (hasActiveFilters) {
-                                Button(
-                                    {
-                                        searchTextState.clearText()
-                                        pureVegOnly = false
-                                        topRatedOnly = false
-                                    },
-                                    ButtonDefaults.shapes(),
-                                ) { Text("Clear filters") }
+                                Button(clearFilters, ButtonDefaults.shapes()) {
+                                    Text("Clear filters")
+                                }
                             }
                         }
                     } else {

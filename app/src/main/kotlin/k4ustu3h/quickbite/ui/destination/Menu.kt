@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import k4ustu3h.quickbite.data.model.DietFilter
 import k4ustu3h.quickbite.data.model.Dish
 import k4ustu3h.quickbite.data.model.Restaurant
 import k4ustu3h.quickbite.ui.components.core.ViewCartBar
@@ -36,6 +38,8 @@ import k4ustu3h.quickbite.ui.components.menu.MenuFilterBar
 import k4ustu3h.quickbite.ui.components.menu.RestaurantHeader
 import k4ustu3h.quickbite.ui.theme.QuickBiteTheme
 import k4ustu3h.quickbite.viewmodel.CartUiState
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 
 @Composable
 fun Menu(
@@ -50,27 +54,46 @@ fun Menu(
     modifier: Modifier = Modifier,
 ) {
     var dishQuery by rememberSaveable { mutableStateOf("") }
-    var vegOnly by rememberSaveable { mutableStateOf(false) }
+    var debouncedQuery by rememberSaveable { mutableStateOf("") }
+    var dietFilter by rememberSaveable { mutableStateOf(DietFilter.ALL) }
     var selectedDishId by rememberSaveable { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(dishQuery) {
+        val trimmed = dishQuery.trim()
+        if (trimmed.isEmpty()) {
+            debouncedQuery = ""
+        } else {
+            delay(300L.milliseconds)
+            debouncedQuery = trimmed
+        }
+    }
+
+    val toggleDietFilter: (DietFilter) -> Unit = { selected ->
+        dietFilter = if (dietFilter == selected) DietFilter.ALL else selected
+    }
 
     val selectedDish = remember(restaurant.dishes, selectedDishId) {
         restaurant.dishes.find { it.id == selectedDishId }
     }
 
     Column(modifier = modifier.fillMaxSize()) {
+        val hasVegDishes = remember(restaurant.dishes) { restaurant.dishes.any { it.isVeg } }
         val hasNonVegDishes = remember(restaurant.dishes) { restaurant.dishes.any { !it.isVeg } }
-        val query = dishQuery.trim()
-        val hasActiveFilters = query.isNotEmpty() || vegOnly
+        val hasActiveFilters =
+            dishQuery.isNotBlank() || debouncedQuery.isNotEmpty() || dietFilter != DietFilter.ALL
 
-        val groupedDishes = remember(restaurant.dishes, query, vegOnly) {
+        val groupedDishes = remember(restaurant.dishes, debouncedQuery, dietFilter) {
             restaurant.dishes.filter { dish ->
-                val matchesQuery =
-                    query.isEmpty() || dish.name.contains(query, true) || dish.category.contains(
-                        query,
-                        true,
-                    )
-                val matchesVeg = !vegOnly || dish.isVeg
-                matchesQuery && matchesVeg
+                val matchesQuery = debouncedQuery.isEmpty() || dish.name.contains(
+                    debouncedQuery,
+                    ignoreCase = true,
+                ) || dish.category.contains(debouncedQuery, ignoreCase = true)
+                val matchesDiet = when (dietFilter) {
+                    DietFilter.ALL -> true
+                    DietFilter.VEG -> dish.isVeg
+                    DietFilter.NON_VEG -> !dish.isVeg
+                }
+                matchesQuery && matchesDiet
             }.groupBy { it.category }
         }
 
@@ -89,11 +112,11 @@ fun Menu(
 
             item(key = "menu_filters") {
                 MenuFilterBar(
-                    onQueryChange = { dishQuery = it },
-                    onVegOnlyToggle = { vegOnly = !vegOnly },
+                    dietFilter,
+                    toggleDietFilter,
+                    { dishQuery = it },
                     query = dishQuery,
-                    showVegFilter = hasNonVegDishes,
-                    vegOnly = vegOnly,
+                    hasVegDishes && hasNonVegDishes,
                 )
             }
 
@@ -107,9 +130,14 @@ fun Menu(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
-                            text = "No matching dishes",
+                            if (debouncedQuery.isNotEmpty()) {
+                                "No results for ‘$debouncedQuery’"
+                            } else {
+                                "No matching dishes"
+                            },
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center,
                         )
                         Text(
                             text = "Try a different search or clear your filters.",
@@ -121,7 +149,8 @@ fun Menu(
                             Button(
                                 {
                                     dishQuery = ""
-                                    vegOnly = false
+                                    debouncedQuery = ""
+                                    dietFilter = DietFilter.ALL
                                 },
                                 ButtonDefaults.shapes(),
                             ) {
