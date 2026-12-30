@@ -18,6 +18,7 @@ import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.navigation.OrdersRoute
+import k4ustu3h.quickbite.navigation.ProfileRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Close
@@ -46,6 +47,19 @@ fun QuickBiteAppBar(
                 scrollBehavior,
                 { Avatar(onAvatarClick) },
                 subtitle = city,
+            )
+        }
+
+        ProfileRoute -> {
+            AppBar(
+                "Profile",
+                modifier,
+                scrollBehavior,
+                navigationIcon = {
+                    IconButton(onBackClick, IconButtonDefaults.shapes()) {
+                        Icon(ArrowBack, "Back")
+                    }
+                },
             )
         }
 

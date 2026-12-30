@@ -21,4 +21,7 @@ data class MenuRoute(val restaurantId: String) : QuickBiteRoute
 data class OrderConfirmationRoute(val orderId: String) : QuickBiteRoute
 
 @Serializable
+data object ProfileRoute : QuickBiteRoute
+
+@Serializable
 data object OrdersRoute : QuickBiteRoute

@@ -41,6 +41,7 @@ import k4ustu3h.quickbite.navigation.HomeRoute
 import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.navigation.OrdersRoute
+import k4ustu3h.quickbite.navigation.ProfileRoute
 import k4ustu3h.quickbite.navigation.rememberQuickBiteNavigationState
 import k4ustu3h.quickbite.ui.components.core.QuickBiteAppBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteBottomBar
@@ -51,6 +52,7 @@ import k4ustu3h.quickbite.ui.destination.Home
 import k4ustu3h.quickbite.ui.destination.Menu
 import k4ustu3h.quickbite.ui.destination.OrderConfirmation
 import k4ustu3h.quickbite.ui.destination.Orders
+import k4ustu3h.quickbite.ui.destination.Profile
 import k4ustu3h.quickbite.viewmodel.CartUiState
 import k4ustu3h.quickbite.viewmodel.CartViewModel
 import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
@@ -149,6 +151,10 @@ fun QuickBite(
                 { navigationState.selectTab(QuickBiteTab.CART) },
                 menuUiState,
             )
+        }
+
+        entry<ProfileRoute>(metadata = detailMetadata) {
+            Profile({ navigationState.navigate(OrdersRoute) }, {})
         }
 
         entry<OrdersRoute>(metadata = detailMetadata) {
@@ -303,7 +309,7 @@ fun QuickBite(
                 isMenuRestaurantFavorite = currentMenuRestaurant != null && currentMenuRestaurant.id in favoritesIds,
                 menuRestaurant = currentMenuRestaurant,
                 onBackClick = navigationState::goBack,
-                onAvatarClick = { navigationState.navigate(OrdersRoute) },
+                onAvatarClick = { navigationState.navigate(ProfileRoute) },
                 onClearCart = {
                     val previousCart = cartUiState
                     cartViewModel.clearCart()
