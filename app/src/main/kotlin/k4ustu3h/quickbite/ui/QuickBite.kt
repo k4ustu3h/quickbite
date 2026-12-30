@@ -66,6 +66,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun QuickBite(
     modifier: Modifier = Modifier,
+    dynamicColorEnabled: Boolean = true,
+    onDynamicColorChange: (Boolean) -> Unit = {},
     menuViewModel: MenuViewModel = viewModel(),
     cartViewModel: CartViewModel = viewModel(),
     favoritesViewModel: FavoritesViewModel = viewModel(),
@@ -244,7 +246,10 @@ fun QuickBite(
         }
 
         entry<SettingsRoute>(metadata = detailMetadata) {
-            Settings({})
+            Settings(
+                dynamicColorEnabled,
+                onDynamicColorChange,
+            )
         }
 
         entry<FavoritesRoute> {

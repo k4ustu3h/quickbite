@@ -1,5 +1,6 @@
 package k4ustu3h.quickbite.ui.destination
 
+import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -13,7 +14,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun Settings(onThemeClick: () -> Unit, modifier: Modifier = Modifier) {
+fun Settings(
+    dynamicColorEnabled: Boolean,
+    onDynamicColorChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val isDynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val isChecked = dynamicColorEnabled && isDynamicColorSupported
+
     Column(
         modifier
             .fillMaxSize()
@@ -26,10 +34,24 @@ fun Settings(onThemeClick: () -> Unit, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.labelLarge,
         )
         SegmentedListItem(
-            onThemeClick,
+            { onDynamicColorChange(!dynamicColorEnabled) },
             ListItemDefaults.segmentedShapes(0, 1),
-            trailingContent = { Switch(false, { onThemeClick }) },
+            enabled = isDynamicColorSupported,
+            trailingContent = {
+                Switch(
+                    checked = isChecked,
+                    onCheckedChange = onDynamicColorChange,
+                    enabled = isDynamicColorSupported,
+                )
+            },
+            supportingContent = if (!isDynamicColorSupported) {
+                { Text("Requires Android 12 or higher") }
+            } else {
+                null
+            },
             colors = ListItemDefaults.segmentedColors(MaterialTheme.colorScheme.surfaceContainerHigh),
-        ) { Text("Enable Dynamic colors") }
+        ) {
+            Text("Enable dynamic colors")
+        }
     }
 }
