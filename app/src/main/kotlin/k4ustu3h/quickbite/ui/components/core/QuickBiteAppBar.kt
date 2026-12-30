@@ -20,6 +20,7 @@ import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.navigation.OrdersRoute
 import k4ustu3h.quickbite.navigation.ProfileRoute
 import k4ustu3h.quickbite.navigation.QuickBiteRoute
+import k4ustu3h.quickbite.navigation.SettingsRoute
 import k4ustu3h.quickbite.ui.theme.icon.ArrowBack
 import k4ustu3h.quickbite.ui.theme.icon.Close
 
@@ -66,6 +67,19 @@ fun QuickBiteAppBar(
         OrdersRoute -> {
             AppBar(
                 "Orders",
+                modifier,
+                scrollBehavior,
+                navigationIcon = {
+                    IconButton(onBackClick, IconButtonDefaults.shapes()) {
+                        Icon(ArrowBack, "Back")
+                    }
+                },
+            )
+        }
+
+        SettingsRoute -> {
+            AppBar(
+                "Settings",
                 modifier,
                 scrollBehavior,
                 navigationIcon = {

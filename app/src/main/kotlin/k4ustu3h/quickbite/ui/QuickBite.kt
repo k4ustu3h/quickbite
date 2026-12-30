@@ -42,6 +42,7 @@ import k4ustu3h.quickbite.navigation.MenuRoute
 import k4ustu3h.quickbite.navigation.OrderConfirmationRoute
 import k4ustu3h.quickbite.navigation.OrdersRoute
 import k4ustu3h.quickbite.navigation.ProfileRoute
+import k4ustu3h.quickbite.navigation.SettingsRoute
 import k4ustu3h.quickbite.navigation.rememberQuickBiteNavigationState
 import k4ustu3h.quickbite.ui.components.core.QuickBiteAppBar
 import k4ustu3h.quickbite.ui.components.core.QuickBiteBottomBar
@@ -53,6 +54,7 @@ import k4ustu3h.quickbite.ui.destination.Menu
 import k4ustu3h.quickbite.ui.destination.OrderConfirmation
 import k4ustu3h.quickbite.ui.destination.Orders
 import k4ustu3h.quickbite.ui.destination.Profile
+import k4ustu3h.quickbite.ui.destination.Settings
 import k4ustu3h.quickbite.viewmodel.CartUiState
 import k4ustu3h.quickbite.viewmodel.CartViewModel
 import k4ustu3h.quickbite.viewmodel.FavoritesViewModel
@@ -154,7 +156,14 @@ fun QuickBite(
         }
 
         entry<ProfileRoute>(metadata = detailMetadata) {
-            Profile({ navigationState.navigate(OrdersRoute) }, {})
+            Profile(
+                { navigationState.navigate(OrdersRoute) },
+                {
+                    navigationState.navigate(
+                        SettingsRoute,
+                    )
+                },
+            )
         }
 
         entry<OrdersRoute>(metadata = detailMetadata) {
@@ -232,6 +241,10 @@ fun QuickBite(
                     },
                 )
             }
+        }
+
+        entry<SettingsRoute>(metadata = detailMetadata) {
+            Settings({})
         }
 
         entry<FavoritesRoute> {

@@ -25,3 +25,6 @@ data object ProfileRoute : QuickBiteRoute
 
 @Serializable
 data object OrdersRoute : QuickBiteRoute
+
+@Serializable
+data object SettingsRoute : QuickBiteRoute
